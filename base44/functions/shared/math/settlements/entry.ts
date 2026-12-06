@@ -1,14 +1,17 @@
 /**
  * Settlement Calculations
  * For driver and owner-operator pay
+ *
+ * Money primitives come from the shared module at base44/shared/math/money.ts —
+ * relative imports cannot leave a function's own folder on this runtime.
  */
 
-import * as Money from './money';
+import * as Money from '../../../../shared/math/money.ts';
 
 export interface SettlementInput {
-  loadPays: Money.Cents[];           // Pay for each load
-  advances?: Money.Cents[];          // Cash advances given
-  fuelAdvances?: Money.Cents[];     // Fuel card advances
+  loadPays: Money.Cents[];
+  advances?: Money.Cents[];
+  fuelAdvances?: Money.Cents[];
   deductions?: {
     type: string;
     amount: Money.Cents;
@@ -27,36 +30,26 @@ export interface Settlement {
   };
 }
 
-/**
- * Calculate driver/owner-operator settlement
- * 
- * @param input - Settlement calculation inputs
- * @returns Complete settlement with gross, deductions, and net
- */
 export function calculateSettlement(input: SettlementInput): Settlement {
-  // Gross pay = sum of all load payments
   const grossPay = Money.sum(input.loadPays || []);
-  
-  // Total advances
+
   const advances = input.advances || [];
   const fuelAdvances = input.fuelAdvances || [];
   const totalAdvances = Money.add(
     Money.sum(advances),
     Money.sum(fuelAdvances)
   );
-  
-  // Total deductions
+
   const deductions = input.deductions || [];
   const totalDeductions = Money.sum(
     deductions.map(d => d.amount)
   );
-  
-  // Net pay
+
   const netPay = Money.subtract(
     grossPay,
     Money.add(totalAdvances, totalDeductions)
   );
-  
+
   return {
     grossPay,
     totalAdvances,
@@ -70,9 +63,6 @@ export function calculateSettlement(input: SettlementInput): Settlement {
   };
 }
 
-/**
- * Validate settlement
- */
 export function validateSettlement(
   settlement: Settlement,
   options?: {
@@ -81,13 +71,11 @@ export function validateSettlement(
   }
 ): { valid: boolean; errors: string[] } {
   const errors: string[] = [];
-  
-  // Check for negative gross pay
+
   if (settlement.grossPay < 0) {
     errors.push('Gross pay cannot be negative');
   }
-  
-  // Check for negative net pay (unless allowed)
+
   if (settlement.netPay < 0) {
     if (!options?.allowNegativeNet) {
       errors.push(
@@ -101,41 +89,12 @@ export function validateSettlement(
       );
     }
   }
-  
+
   return {
     valid: errors.length === 0,
     errors
   };
 }
 
-/**
- * Calculate percentage-based pay (for percentage of load)
- */
-export function calculatePercentagePay(
-  loadRevenue: Money.Cents,
-  percentage: number
-): Money.Cents {
-  if (percentage < 0 || percentage > 100) {
-    throw new Error(`Invalid percentage: ${percentage}%`);
-  }
-  
-  return Money.percentage(loadRevenue, percentage);
-}
-
-/**
- * Calculate per-mile pay
- */
-export function calculatePerMilePay(
-  miles: number,
-  centsPerMile: number
-): Money.Cents {
-  if (miles < 0) {
-    throw new Error('Miles cannot be negative');
-  }
-  
-  if (centsPerMile < 0) {
-    throw new Error('Rate per mile cannot be negative');
-  }
-  
-  return Math.round(miles * centsPerMile);
-}
+// Note: calculatePercentagePay and calculatePerMilePay have been removed.
+// Use calcDriverPayPercent and calcDriverPayCPM from '../driverPay/entry' instead.
