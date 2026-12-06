@@ -1,3 +1,4 @@
+/*
 # Load / Shipment Import Fields Reference
 
 ## Overview
@@ -65,4 +66,4 @@ reference_numbers (comma-separated: PO-12345,BOL-67890)
 ```csv
 load_reference,customer_name,origin_city,origin_state,destination_city,destination_state,pickup_date,delivery_date,equipment_type,weight_lbs,customer_rate,carrier_pay,distance_miles,status
 LD-001,XYZ Manufacturing,Chicago,IL,Detroit,MI,2025-12-15,2025-12-16,dry_van,42000,1500,1200,280,available
-``
+*/ export default null; // ``

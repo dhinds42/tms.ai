@@ -1,3 +1,4 @@
+/*
 # Standard Enterprise Security Responses – TMS.ai
 **Prepared Answers for RFPs and Security Questionnaires**  
 **Version:** 1.0  
@@ -443,4 +444,4 @@ For questions not covered in this document:
 **Document Owner:** Security Team  
 **Version:** 1.0  
 **Status:** ✅ Active  
-**Next Review:** March 31, 2026
+*/ export default null; // **Next Review:** March 31, 2026

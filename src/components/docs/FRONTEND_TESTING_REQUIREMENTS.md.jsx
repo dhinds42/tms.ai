@@ -1,3 +1,4 @@
+/*
 # Frontend Testing Requirements
 
 ## Overview
@@ -168,4 +169,4 @@ describe('Drag & Drop Security', () => {
 
 **Estimated Effort**: 6-8 weeks for full implementation
 
-**Priority**: P1 (Required for enterprise certification)
+*/ export default null; // **Priority**: P1 (Required for enterprise certification)

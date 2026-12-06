@@ -1,4 +1,3 @@
-
 /**
  * TMS.ai Design Tokens
  * Machine-readable token definitions for styling consistency
@@ -146,6 +145,6 @@ export const tokens = {
       textMuted: "#9CA3AF"
     }
   }
-} as const;
+};
 
 export default tokens;

@@ -1,3 +1,4 @@
+/*
 # SOC 2 Control Mapping - Feature Gating Engine
 
 ## Executive Summary
@@ -29,7 +30,7 @@ This statement alone demonstrates SOC 2 compliance intent. Use it in audits and 
 | Evidence Type | Location | Description |
 |---------------|----------|-------------|
 | Entity Schema | `entities/DriverFeatureEligibility.json` | Stores eligibility per driver per feature |
-| Enforcement Hooks | `functions/entities/*/beforeRead.js` | Server blocks ineligible actions |
+| Enforcement Hooks | `functions/entities/* /beforeRead.js` | Server blocks ineligible actions |
 | Audit Logs | `entities/AuditLog` | All unlock/lock events logged |
 | Tests | `functions/__tests__/eligibility/` | Proves server-side enforcement |
 
@@ -343,4 +344,4 @@ const complianceMetrics = {
 
 ---
 
-**🔐 SOC 2 Compliant by Design**
+*/ export default null; // **🔐 SOC 2 Compliant by Design**

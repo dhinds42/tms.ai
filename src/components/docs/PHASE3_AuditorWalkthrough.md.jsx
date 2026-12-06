@@ -1,3 +1,4 @@
+/*
 # PHASE 3 — AUDITOR WALKTHROUGH SCRIPT
 ## Customer Pricing Module - SOC-2 Evidence
 
@@ -830,4 +831,4 @@ For detailed code review or live demonstration:
 **End of Auditor Walkthrough**  
 **Prepared by:** TMS.ai Engineering  
 **Version:** 1.0  
-**Last Updated:** January 2, 2026
+*/ export default null; // **Last Updated:** January 2, 2026

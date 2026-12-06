@@ -1,3 +1,4 @@
+/*
 # TMS.ai Codebase Audit Report
 **Date:** 2025-12-30  
 **Auditor:** Principal Software Engineer & QA Lead  
@@ -1432,3 +1433,5 @@ See separate document: `FixRoadmap.md`
 
 **Report Version:** 1.0  
 **Next Review:** After P0 fixes applied
+*/
+export default null;

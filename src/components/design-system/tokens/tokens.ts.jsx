@@ -369,7 +369,7 @@ export const tokens = {
       height: '56px',
     },
   },
-} as const;
+};
 
 // ============================================
 // CSS VARIABLE DEFINITIONS

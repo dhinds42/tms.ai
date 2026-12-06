@@ -1,3 +1,4 @@
+/*
 # Vendor Risk Management Policy
 
 **System:** TMS.ai  
@@ -407,4 +408,4 @@ Use this questionnaire for High and Medium risk vendors:
 **Approved By:** [CTO/CEO Name]  
 **Effective Date:** December 30, 2025  
 **Next Review:** December 30, 2026  
-**Status:** ✅ Active
+*/ export default null; // **Status:** ✅ Active

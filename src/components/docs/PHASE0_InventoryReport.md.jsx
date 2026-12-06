@@ -1,3 +1,4 @@
+/*
 # PHASE 0 - FULL SYSTEM INVENTORY REPORT
 **Date**: 2026-01-01
 **System**: TMS.ai Driver Portal + Feature Gating
@@ -246,4 +247,4 @@
 
 ---
 
-**RECOMMENDATION**: Proceed to PHASE 1 to implement missing driver portal enhancements and wire up new components.
+*/ export default null; // **RECOMMENDATION**: Proceed to PHASE 1 to implement missing driver portal enhancements and wire up new components.

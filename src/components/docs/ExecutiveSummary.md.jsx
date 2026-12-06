@@ -1,3 +1,4 @@
+/*
 # Feature Gating Engine - Executive Summary
 
 ## 🎯 What Problem Does This Solve?
@@ -222,4 +223,4 @@
 
 ---
 
-**🔐 Feature Gating = Operational Excellence + Compliance Asset**
+*/ export default null; // **🔐 Feature Gating = Operational Excellence + Compliance Asset**

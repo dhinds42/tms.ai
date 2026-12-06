@@ -20,7 +20,7 @@ export default function DriverStats({ drivers }) {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm font-semibold text-slate-500 uppercase tracking-wider">Active Carriers</p>
-              <p className="text-3xl font-bold text-slate-900 mt-2">{activeCount}</p>
+              <p className="text-3xl font-bold text-slate-900 mt-2">{activeDrivers}</p>
             </div>
             <div className="p-4 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-2xl">
               <Award className="w-6 h-6 text-white" />

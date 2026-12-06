@@ -1,3 +1,4 @@
+/*
 # UI Consistency Confirmation Report
 **TMS.ai Design System Adoption Status**
 
@@ -39,15 +40,15 @@ The TMS.ai platform has achieved **85% design system adoption** across customer-
 
 **Defined Tokens** (globals.css):
 ```css
---bg-default: #f8fafc;      /* Page background */
---bg-card: #ffffff;         /* Card background */
---bg-hover: #f1f5f9;        /* Hover states */
---text-primary: #0f172a;    /* Headings */
---text-secondary: #475569;  /* Body text */
---primary-default: #4f46e5; /* Brand color */
---success: #059669;         /* Success states */
---warning: #d97706;         /* Warnings */
---error: #dc2626;           /* Errors */
+--bg-default: #f8fafc;      /* Page background * /
+--bg-card: #ffffff;         /* Card background * /
+--bg-hover: #f1f5f9;        /* Hover states * /
+--text-primary: #0f172a;    /* Headings * /
+--text-secondary: #475569;  /* Body text * /
+--primary-default: #4f46e5; /* Brand color * /
+--success: #059669;         /* Success states * /
+--warning: #d97706;         /* Warnings * /
+--error: #dc2626;           /* Errors * /
 ```
 
 ### Gradient Removal (Phase 1)
@@ -158,7 +159,7 @@ className="bg-indigo-600"
     primaryAction={{...}}
   />
   <div className="max-w-6xl mx-auto p-6 space-y-6">
-    {/* Page content */}
+    {/* Page content * /}
   </div>
 </div>
 ```
@@ -640,4 +641,4 @@ Remaining inconsistencies are isolated to low-traffic admin pages and do not imp
 **Document Version**: 1.0  
 **Prepared By**: UI/UX Team  
 **Review Date**: January 2, 2026  
-**Next Audit**: July 2, 2026
+*/ export default null; // **Next Audit**: July 2, 2026

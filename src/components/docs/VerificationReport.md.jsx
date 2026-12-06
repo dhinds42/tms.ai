@@ -1,3 +1,4 @@
+/*
 # TMS.ai Math System - Enterprise Verification Report
 **Date:** 2025-12-31  
 **Verified By:** Senior Platform Engineer  
@@ -365,4 +366,4 @@ RBAC security enforced server-side.
 **Sign-Off:**  
 Senior Platform Engineer  
 Date: 2025-12-31  
-Certification: Enterprise-Grade Financial System - Production Ready ✅
+*/ export default null; // Certification: Enterprise-Grade Financial System - Production Ready ✅

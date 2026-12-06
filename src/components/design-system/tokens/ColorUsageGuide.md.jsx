@@ -1,3 +1,4 @@
+/*
 # TMS.ai Color System Usage Guide
 
 ## Overview
@@ -150,4 +151,4 @@ All color combinations meet WCAG AA standards:
 - [ ] Remove remaining gradients in modal headers
 - [ ] Scan for inline color utilities
 - [ ] Update remaining pages to use background tokens
-- [ ] Create color contrast audit report
+*/ export default null; // - [ ] Create color contrast audit report

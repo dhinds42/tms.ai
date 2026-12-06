@@ -1,3 +1,4 @@
+/*
 # TMS.ai Drag & Drop Implementation Report
 
 ## Executive Summary
@@ -227,4 +228,4 @@ Test suites cover:
 
 **Implementation Date:** 2026-01-02
 **Status:** ✅ Complete - Global Foundation + P0 + P1 + P2
-**Security Review:** ✅ Passed
+*/ export default null; // **Security Review:** ✅ Passed

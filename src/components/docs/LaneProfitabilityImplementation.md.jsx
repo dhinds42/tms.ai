@@ -1,3 +1,4 @@
+/*
 # Lane Profitability Module - Implementation Report
 **TMS.ai Platform**  
 **Date:** 2025-12-31  
@@ -318,4 +319,4 @@ All requirements met:
 
 **Completed By:** Base44 AI  
 **Verified:** Senior Platform Engineer  
-**Certification:** ✅ Enterprise-Grade Financial Module
+*/ export default null; // **Certification:** ✅ Enterprise-Grade Financial Module

@@ -1,3 +1,4 @@
+/*
 # UI/UX Consistency Implementation Report
 **TMS.ai Design System - January 2026**
 
@@ -356,4 +357,4 @@ import {
 
 **Status:** Phase 1 Complete, Phase 2 In Progress (12%), Phases 3-4 Pending
 **Impact:** Immediate visual consistency, reduced maintenance, improved UX
-**Risk:** Low (non-breaking changes only)
+*/ export default null; // **Risk:** Low (non-breaking changes only)

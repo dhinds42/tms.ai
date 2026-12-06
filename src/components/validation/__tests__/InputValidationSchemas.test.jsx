@@ -1,3 +1,4 @@
+/* global jest, describe, test, it, expect, beforeEach, afterEach, beforeAll, afterAll */
 /**
  * Tests for Input Validation Schemas
  */

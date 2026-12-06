@@ -1,3 +1,4 @@
+/*
 # RBAC MODULE - FINAL DELIVERABLES
 ## Multi-Tenant Identity & Authorization System
 
@@ -418,4 +419,4 @@ return { ok: true, data: redacted };
 **End of Deliverables Report**  
 **Total Files Created/Modified:** 25  
 **Total Lines of Code:** ~2,500  
-**Status:** ✅ Production-Ready Foundation
+*/ export default null; // **Status:** ✅ Production-Ready Foundation

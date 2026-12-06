@@ -1,3 +1,4 @@
+/*
 # P1 FRONTEND CRITICAL PATH TESTS
 ## TMS.AI Automated UI Test Suite
 
@@ -110,7 +111,7 @@ your-tms-project/
 | T4.2 | Carrier cannot see customer rate | Pricing confidentiality enforced |
 | T4.3 | Broker admin sees all fields | Internal users have full visibility |
 
-**Backend Enforcement**: `functions/entities/*/beforeRead.js` + `functions/shared/security/financialRedaction.js`
+**Backend Enforcement**: `functions/entities/* /beforeRead.js` + `functions/shared/security/financialRedaction.js`
 
 ### Suite 5: Driver Workflow
 | Test ID | Description | Validates |
@@ -255,7 +256,7 @@ retries: process.env.CI ? 2 : 0
 
 ```javascript
 // ❌ WRONG - Mocking security
-await page.route('**/api/authorize', route => {
+await page.route('** /api/authorize', route => {
   route.fulfill({ status: 200, body: '{"authorized": true}' });
 });
 
@@ -406,4 +407,4 @@ INV-* = Invoice-related tests
 
 **Last Updated**: 2026-01-02  
 **Test Suite Version**: 1.0  
-**Playwright Version**: ^1.40.0
+*/ export default null; // **Playwright Version**: ^1.40.0

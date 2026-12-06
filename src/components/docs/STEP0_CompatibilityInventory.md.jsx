@@ -1,3 +1,4 @@
+/*
 # STEP 0 - Compatibility Inventory & Plan
 **TMS.ai Lane Profitability Module**  
 **Date:** 2025-12-31
@@ -127,4 +128,4 @@ if (user.role === 'carrier') {
 
 ---
 
-**STATUS:** ✅ INVENTORY COMPLETE - PROCEEDING TO IMPLEMENTATION
+*/ export default null; // **STATUS:** ✅ INVENTORY COMPLETE - PROCEEDING TO IMPLEMENTATION

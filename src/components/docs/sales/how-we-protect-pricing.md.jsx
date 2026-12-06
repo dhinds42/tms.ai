@@ -1,3 +1,4 @@
+/*
 # How TMS.ai Protects Your Pricing Data
 **Sales Guide - Customer Facing**  
 **Version:** 1.0  
@@ -358,4 +359,4 @@ A: Yes. Data can be exported or deleted upon request. Privacy policy documented.
 ---
 
 **© 2025 TMS.ai. Confidential and Proprietary.**  
-Not for distribution without authorization.
+*/ export default null; // Not for distribution without authorization.

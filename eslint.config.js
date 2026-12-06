@@ -5,6 +5,10 @@ import pluginReactHooks from "eslint-plugin-react-hooks";
 
 export default [
   {
+    // Markdown documents kept with a .jsx extension are not JavaScript.
+    ignores: ["**/*.md.jsx"],
+  },
+  {
     files: [
       "src/components/**/*.{js,mjs,cjs,jsx}",
       "src/pages/**/*.{js,mjs,cjs,jsx}",
@@ -38,6 +42,12 @@ export default [
         { ignore: ["cmdk-input-wrapper", "toast-close"] },
       ],
       "react-hooks/rules-of-hooks": "error",
+    },
+  },
+  {
+    files: ["**/__tests__/**/*.{js,jsx}", "**/*.test.{js,jsx}"],
+    languageOptions: {
+      globals: { ...globals.browser, ...globals.jest },
     },
   },
 ];

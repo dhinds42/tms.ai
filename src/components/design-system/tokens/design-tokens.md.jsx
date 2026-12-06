@@ -1,3 +1,4 @@
+/*
 # TMS.ai Design Tokens
 
 Complete reference for all design tokens used in the TMS.ai design system.
@@ -40,16 +41,16 @@ Complete reference for all design tokens used in the TMS.ai design system.
 ### Neutral Scale
 
 ```css
---color-neutral-50:  #F9FAFB;  /* Lightest backgrounds */
---color-neutral-100: #F3F4F6;  /* Subtle backgrounds */
---color-neutral-200: #E5E7EB;  /* Borders, dividers */
---color-neutral-300: #D1D5DB;  /* Strong borders */
---color-neutral-400: #9CA3AF;  /* Placeholder text */
---color-neutral-500: #6B7280;  /* Muted text */
---color-neutral-600: #4B5563;  /* Secondary text */
---color-neutral-700: #374151;  /* Body text */
---color-neutral-800: #1F2933;  /* Headings */
---color-neutral-900: #111827;  /* Primary text */
+--color-neutral-50:  #F9FAFB;  /* Lightest backgrounds * /
+--color-neutral-100: #F3F4F6;  /* Subtle backgrounds * /
+--color-neutral-200: #E5E7EB;  /* Borders, dividers * /
+--color-neutral-300: #D1D5DB;  /* Strong borders * /
+--color-neutral-400: #9CA3AF;  /* Placeholder text * /
+--color-neutral-500: #6B7280;  /* Muted text * /
+--color-neutral-600: #4B5563;  /* Secondary text * /
+--color-neutral-700: #374151;  /* Body text * /
+--color-neutral-800: #1F2933;  /* Headings * /
+--color-neutral-900: #111827;  /* Primary text * /
 ```
 
 ### Background Colors
@@ -246,4 +247,4 @@ Based on a 4px unit system.
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-medium);
 }
-``
+*/ export default null; // ``

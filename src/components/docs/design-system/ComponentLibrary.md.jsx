@@ -1,3 +1,4 @@
+/*
 # Component Library
 ## TMS.ai Design System - Atoms, Molecules & Organisms
 
@@ -552,4 +553,4 @@ interface InputProps {
 
 ---
 
-*Next: [Layout & Pages](./LayoutPages.md)*
+*/ export default null; // *Next: [Layout & Pages](./LayoutPages.md)*

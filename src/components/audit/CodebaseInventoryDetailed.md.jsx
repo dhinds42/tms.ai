@@ -1,3 +1,4 @@
+/*
 # TMS.ai Complete System Inventory
 **Detailed module-by-module breakdown**
 
@@ -253,3 +254,5 @@ Entities created but never queried in UI
 
 **Document Version:** 1.0  
 **Maintainer:** Engineering Team
+*/
+export default null;

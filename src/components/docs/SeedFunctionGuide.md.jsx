@@ -1,3 +1,4 @@
+/*
 # Seed Carrier Policies - Usage Guide
 
 ## Overview
@@ -232,4 +233,4 @@ npm test functions/__tests__/seed/carrierPolicySeed.test.js
 
 ---
 
-**🎉 Seed Function Ready to Use**
+*/ export default null; // **🎉 Seed Function Ready to Use**

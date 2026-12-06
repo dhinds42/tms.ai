@@ -1,3 +1,4 @@
+/*
 # Feature Unlock Decision Matrix
 
 ## 🎯 Executive Summary
@@ -199,4 +200,4 @@ if (!policy || !policy.enabled) {
 
 ---
 
-**🚀 Ready for Production Launch**
+*/ export default null; // **🚀 Ready for Production Launch**

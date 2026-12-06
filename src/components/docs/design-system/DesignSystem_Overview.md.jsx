@@ -1,3 +1,4 @@
+/*
 # TMS.ai Design System
 ## UI/UX DesignOps Library v1.0
 
@@ -234,50 +235,50 @@ import {
 
 ```css
 :root {
-  /* Colors */
+  /* Colors * /
   --color-primary: #6366F1;
   --color-primary-hover: #4F46E5;
   --color-secondary: #8B5CF6;
   
-  /* Mode-specific (set via JS) */
+  /* Mode-specific (set via JS) * /
   --mode-primary: var(--color-primary);
   --mode-gradient: linear-gradient(135deg, #6366F1, #8B5CF6);
   
-  /* Semantic */
+  /* Semantic * /
   --color-success: #10B981;
   --color-warning: #F59E0B;
   --color-error: #EF4444;
   --color-info: #3B82F6;
   
-  /* Text */
+  /* Text * /
   --color-text-primary: #1E293B;
   --color-text-secondary: #64748B;
   --color-text-muted: #94A3B8;
   
-  /* Backgrounds */
+  /* Backgrounds * /
   --color-bg-page: #F8FAFC;
   --color-bg-card: #FFFFFF;
   --color-bg-elevated: #FFFFFF;
   
-  /* Borders */
+  /* Borders * /
   --color-border: #E2E8F0;
   --color-border-focus: #6366F1;
   
-  /* Typography */
+  /* Typography * /
   --font-family: 'Inter', sans-serif;
   --font-size-base: 16px;
   --line-height-base: 1.5;
   
-  /* Spacing */
+  /* Spacing * /
   --spacing-unit: 4px;
   
-  /* Transitions */
+  /* Transitions * /
   --transition-fast: 150ms ease;
   --transition-base: 200ms ease;
   --transition-slow: 300ms ease;
 }
 
-/* Dark Mode */
+/* Dark Mode * /
 [data-theme="dark"] {
   --color-text-primary: #F1F5F9;
   --color-text-secondary: #94A3B8;
@@ -286,13 +287,13 @@ import {
   --color-border: #334155;
 }
 
-/* Broker Mode */
+/* Broker Mode * /
 [data-mode="broker"] {
   --mode-primary: #6366F1;
   --mode-gradient: linear-gradient(135deg, #6366F1, #8B5CF6);
 }
 
-/* Carrier Mode */
+/* Carrier Mode * /
 [data-mode="carrier"] {
   --mode-primary: #2563EB;
   --mode-gradient: linear-gradient(135deg, #2563EB, #0EA5E9);
@@ -325,4 +326,4 @@ import {
 
 ---
 
-*Next: [Component Library](./ComponentLibrary.md)*
+*/ export default null; // *Next: [Component Library](./ComponentLibrary.md)*

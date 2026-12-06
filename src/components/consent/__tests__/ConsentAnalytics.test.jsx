@@ -1,3 +1,4 @@
+/* global jest, describe, test, it, expect, beforeEach, afterEach, beforeAll, afterAll */
 /**
  * Unit Tests for Consent-Based Analytics
  * 

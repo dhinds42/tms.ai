@@ -1,3 +1,4 @@
+/*
 # Drag & Drop Security Policy
 **TMS.ai Load Workflow Management**
 
@@ -665,4 +666,4 @@ Before production deployment, manually verify:
 
 **Document Classification**: Internal — Customer Disclosure Approved  
 **Sensitivity**: Confidential  
-**Distribution**: Engineering, Security, Compliance, Customer Success
+*/ export default null; // **Distribution**: Engineering, Security, Compliance, Customer Success

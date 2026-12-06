@@ -1,3 +1,4 @@
+/*
 # Frontend Critical Path Test Implementation Guide
 
 ## Overview
@@ -213,4 +214,4 @@ Until automated tests are fully integrated, perform these manual checks:
 ### Approvals
 - [ ] Self-approval returns error
 - [ ] Expired requests auto-reject
-- [ ] MFA required for privileged approvals
+*/ export default null; // - [ ] MFA required for privileged approvals

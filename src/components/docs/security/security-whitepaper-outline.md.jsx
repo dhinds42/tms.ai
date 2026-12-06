@@ -1,3 +1,4 @@
+/*
 # TMS.ai Security Whitepaper
 **Customer-Facing Security Documentation**  
 **Version:** 1.0  
@@ -554,4 +555,4 @@ See detailed control mappings:
 ---
 
 **© 2025 TMS.ai. All rights reserved.**  
-This document is confidential and proprietary. Distribution is limited to prospective and current customers under NDA.
+*/ export default null; // This document is confidential and proprietary. Distribution is limited to prospective and current customers under NDA.

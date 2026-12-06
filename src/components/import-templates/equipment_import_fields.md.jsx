@@ -1,3 +1,4 @@
+/*
 # Equipment / Assets Import Fields Reference
 
 ## Overview
@@ -43,4 +44,4 @@ is_active | notes
 unit_number,equipment_type,license_plate,license_state,vin,year,make,model,owner_type,owner_carrier_mc,is_active
 TRUCK-101,tractor,ABC1234,TX,1HGBH41JXMN109186,2020,Freightliner,Cascadia,company,123456,true
 TRL-456,trailer_dry_van,XYZ5678,TX,1GTG5BE38CF123456,2019,Great Dane,Everest,company,123456,true
-``
+*/ export default null; // ``

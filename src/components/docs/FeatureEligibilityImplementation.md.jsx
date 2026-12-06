@@ -1,3 +1,4 @@
+/*
 # Feature Eligibility Engine Implementation Report
 
 ## Architecture Overview
@@ -265,4 +266,4 @@ await base44.entities.DriverFeatureEligibility.update(recordId, {
 
 **Implementation Complete** ✅  
 **Server-Side Enforcement** ✅  
-**Carrier Controls** ✅
+*/ export default null; // **Carrier Controls** ✅

@@ -1,3 +1,4 @@
+/*
 # Math Rules Registry
 **TMS.ai Platform**
 
@@ -286,4 +287,4 @@ Maps business rules → math functions → entity hooks for traceability
 ---
 
 **Registry Maintainer:** TMS.ai Engineering
-**Last Updated:** 2025-12-31
+*/ export default null; // **Last Updated:** 2025-12-31

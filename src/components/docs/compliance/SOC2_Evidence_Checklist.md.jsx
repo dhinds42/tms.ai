@@ -1,3 +1,4 @@
+/*
 # SOC 2 Type II Evidence Checklist
 **TMS.ai Compliance Documentation**  
 **Audit Period:** [To Be Determined]  
@@ -286,4 +287,4 @@ SOC2_Audit_Evidence/
 **Document Version:** 1.0  
 **Audit Firm:** [TBD]  
 **Audit Period:** [TBD]  
-**Expected Completion:** [TBD]
+*/ export default null; // **Expected Completion:** [TBD]

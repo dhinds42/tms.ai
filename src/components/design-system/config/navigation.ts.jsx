@@ -1,24 +1,10 @@
 // TMS.ai Design System - Role-Based Navigation Configuration
 // Version 1.0.0
 
-export type UserRole =
-  | "broker"
-  | "carrier"
-  | "customer"
-  | "ownerOperator"
-  | "driver";
+// UserRole: "broker" | "carrier" | "customer" | "ownerOperator" | "driver"
+// NavItem: { id, label, icon?, path, roles: UserRole[], children?: NavItem[], badge? }
 
-export interface NavItem {
-  id: string;
-  label: string;
-  icon?: string;
-  path: string;
-  roles: UserRole[];
-  children?: NavItem[];
-  badge?: string;
-}
-
-export const NAV_ITEMS: NavItem[] = [
+export const NAV_ITEMS = [
   // ========================================
   // SHARED / UNIVERSAL
   // ========================================
@@ -269,28 +255,28 @@ export const NAV_ITEMS: NavItem[] = [
 /**
  * Get navigation items filtered by user role
  */
-export function getNavForRole(role: UserRole): NavItem[] {
+export function getNavForRole(role) {
   return NAV_ITEMS.filter((item) => item.roles.includes(role));
 }
 
 /**
  * Get primary navigation items (first 6) for a role
  */
-export function getPrimaryNavForRole(role: UserRole): NavItem[] {
+export function getPrimaryNavForRole(role) {
   return getNavForRole(role).slice(0, 6);
 }
 
 /**
  * Get secondary navigation items for a role
  */
-export function getSecondaryNavForRole(role: UserRole): NavItem[] {
+export function getSecondaryNavForRole(role) {
   return getNavForRole(role).slice(6);
 }
 
 /**
  * Role display names
  */
-export const ROLE_DISPLAY_NAMES: Record<UserRole, string> = {
+export const ROLE_DISPLAY_NAMES = {
   broker: "Broker Portal",
   carrier: "Carrier Portal",
   customer: "Customer Portal",
@@ -301,7 +287,7 @@ export const ROLE_DISPLAY_NAMES: Record<UserRole, string> = {
 /**
  * Role accent colors (CSS variable names)
  */
-export const ROLE_ACCENT_COLORS: Record<UserRole, string> = {
+export const ROLE_ACCENT_COLORS = {
   broker: "--color-role-broker-accent",
   carrier: "--color-role-carrier-accent",
   customer: "--color-role-customer-accent",

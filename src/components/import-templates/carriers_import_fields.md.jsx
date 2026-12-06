@@ -1,3 +1,4 @@
+/*
 # Carrier Import Fields Reference
 
 ## Overview
@@ -171,4 +172,4 @@ Import carrier/vendor records into TMS.ai for broker operations. Each row repres
 ```csv
 carrier_name,mc_number,dot_number,scac,primary_contact_name,primary_contact_email,primary_contact_phone,billing_address_line1,billing_city,billing_state,billing_postal_code,billing_country,equipment_types,insurance_expiry_date,cargo_coverage_amount,liability_coverage_amount,w9_on_file,contract_signed,payment_terms,is_active,notes
 ABC Trucking LLC,123456,1234567,ABCT,John Smith,dispatch@abctrucking.com,(555) 123-4567,123 Industrial Pkwy,Dallas,TX,75201,USA,"dry_van,reefer",2026-06-30,100000,1000000,true,true,net_30,true,Preferred carrier for Midwest lanes
-``
+*/ export default null; // ``

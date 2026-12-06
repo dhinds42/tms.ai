@@ -1,3 +1,4 @@
+/*
 # Customer / Shipper Import Fields Reference
 
 ## Overview
@@ -33,4 +34,4 @@ payment_terms | credit_limit | credit_approved | industry | preferred_equipment_
 ```csv
 customer_name,primary_contact_name,primary_contact_email,primary_contact_phone,shipping_city,shipping_state,payment_terms,credit_limit,is_active
 XYZ Manufacturing,Jane Doe,shipping@xyz.com,(555) 987-6543,Los Angeles,CA,net_30,50000,true
-``
+*/ export default null; // ``

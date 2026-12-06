@@ -1,3 +1,4 @@
+/*
 # TMS.AI Architecture Refactoring Recommendations
 **Date:** January 10, 2026  
 **Status:** Optional Enhancements  
@@ -260,12 +261,12 @@ components/shared/
  * @property {Object} load - The load object
  * @property {Function} onEdit - Edit handler
  * @property {Function} onDelete - Delete handler
- */
+ * /
 
 /**
  * LoadCard component
  * @param {LoadCardProps} props
- */
+ * /
 export default function LoadCard({ load, onEdit, onDelete }) {
   // ...
 }
@@ -436,4 +437,4 @@ The codebase is **already excellent**. These refactorings would make it **world-
 ---
 
 **End of Report**  
-*Generated: January 10, 2026*
+*/ export default null; // *Generated: January 10, 2026*

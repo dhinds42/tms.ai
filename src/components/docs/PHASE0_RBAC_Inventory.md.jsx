@@ -1,3 +1,4 @@
+/*
 # PHASE 0 — RBAC & MULTI-TENANT IDENTITY INVENTORY
 ## TMS.ai User Module Verification
 **Date:** January 2, 2026  
@@ -739,4 +740,4 @@ The existing code provides 60% of the required functionality. The remaining 40% 
 
 ---
 
-**Next Action:** Proceed to PHASE 1 (Data Model) with user approval.
+*/ export default null; // **Next Action:** Proceed to PHASE 1 (Data Model) with user approval.

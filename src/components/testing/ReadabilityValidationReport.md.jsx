@@ -1,3 +1,4 @@
+/*
 # FONT & COLOR READABILITY VALIDATION REPORT
 ## TMS.ai - WCAG AA Compliance
 
@@ -22,11 +23,11 @@
 ### New Utility Classes
 
 ```css
-.text-primary     /* var(--text-primary) - 16.8:1 contrast */
-.text-secondary   /* var(--text-secondary) - 8.6:1 contrast */
-.text-muted       /* var(--text-muted) - 4.7:1 contrast */
-.text-label       /* var(--text-label) - 8.6:1 contrast */
-.text-disabled    /* var(--text-disabled) - For disabled states only */
+.text-primary     /* var(--text-primary) - 16.8:1 contrast * /
+.text-secondary   /* var(--text-secondary) - 8.6:1 contrast * /
+.text-muted       /* var(--text-muted) - 4.7:1 contrast * /
+.text-label       /* var(--text-label) - 8.6:1 contrast * /
+.text-disabled    /* var(--text-disabled) - For disabled states only * /
 ```
 
 ---
@@ -202,4 +203,4 @@
 **Validated By**: AI Assistant  
 **Date**: 2026-01-02  
 **Version**: 1.0  
-**Status**: ✅ **APPROVED FOR PRODUCTION**
+*/ export default null; // **Status**: ✅ **APPROVED FOR PRODUCTION**

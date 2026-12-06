@@ -1,3 +1,4 @@
+/*
 # Role-Based Data Visibility Matrix
 **TMS.ai Compliance Documentation**  
 **Policy Reference:** RBAC & Data Redaction Policy Appendix  
@@ -291,4 +292,4 @@ This visibility matrix must be reviewed:
 **Document Version:** 1.0  
 **Implementation:** Base44 Hooks (`functions/hooks/`)  
 **Compliance:** SOC 2, ISO 27001, FMCSA 371.3  
-**Next Review:** 2026-03-30
+*/ export default null; // **Next Review:** 2026-03-30

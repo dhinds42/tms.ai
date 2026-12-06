@@ -1,3 +1,4 @@
+/*
 # TMS.ai Drag & Drop Validation Report
 
 ## ✅ VALIDATION RULES IMPLEMENTED
@@ -252,4 +253,4 @@
 **Validation Date:** 2026-01-02  
 **Status:** ✅ PASSED - All drag operations secured  
 **Security Review:** ✅ No bypasses detected  
-**Production Ready:** ✅ YES
+*/ export default null; // **Production Ready:** ✅ YES

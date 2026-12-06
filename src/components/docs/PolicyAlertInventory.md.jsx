@@ -1,3 +1,4 @@
+/*
 # STEP 0 — INVENTORY REPORT
 
 ## Existing Data Sources
@@ -101,4 +102,4 @@
 
 ---
 
-**Inventory Complete ✅ - Proceeding to Implementation**
+*/ export default null; // **Inventory Complete ✅ - Proceeding to Implementation**

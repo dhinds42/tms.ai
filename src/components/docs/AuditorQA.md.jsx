@@ -1,3 +1,4 @@
+/*
 # Auditor Q&A - Feature Gating Engine
 
 ## Overview
@@ -284,4 +285,4 @@ Ready-to-use answers for SOC 2, ISO 27001, and enterprise security questionnaire
 
 **🔐 Audit-Ready Feature Gating Engine**
 
-*Use these answers verbatim in audits, RFPs, and security questionnaires.*
+*/ export default null; // *Use these answers verbatim in audits, RFPs, and security questionnaires.*

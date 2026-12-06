@@ -1,3 +1,4 @@
+/*
 # SOC 2 Screenshot Evidence Collection Guide
 **TMS.ai Compliance Documentation**  
 **Purpose:** Step-by-step guide for capturing audit evidence  
@@ -508,4 +509,4 @@ SOC2_Screenshots/
 
 **Document Version:** 1.0  
 **Last Screenshot Capture:** [TBD]  
-**Next Evidence Review:** [TBD]
+*/ export default null; // **Next Evidence Review:** [TBD]

@@ -1,3 +1,4 @@
+/*
 # Software Requirements Specification (SRS)
 ## TMS.ai - AI-Native Transportation Management System
 ### Complete Edition with Current Modules & Future Requirements
@@ -369,4 +370,4 @@ TMS.ai serves freight brokers and carriers with:
 
 ---
 
-*Document Version 3.0 - 2025-11-25*
+*/ export default null; // *Document Version 3.0 - 2025-11-25*

@@ -1,3 +1,4 @@
+/* global jest, describe, test, it, expect, beforeEach, afterEach, beforeAll, afterAll */
 /**
  * Integration Tests for ELD Provider Client
  * 

@@ -1,3 +1,4 @@
+/*
 # Finance Controls Confirmation
 **TMS.ai Financial Integrity & Auditability**
 
@@ -920,4 +921,4 @@ if (duplicates.length > 0) {
 
 **Document Version**: 1.0  
 **Classification**: Confidential — Auditor Use  
-**Effective**: January 2, 2026
+*/ export default null; // **Effective**: January 2, 2026

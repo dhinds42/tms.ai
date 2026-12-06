@@ -1,3 +1,4 @@
+/*
 # TMS.ai Component Library
 
 Comprehensive specifications for all UI components in the TMS.ai design system.
@@ -569,4 +570,4 @@ interface BottomNavProps {
 ### Responsiveness
 - Design mobile-first
 - Test at all breakpoints
-- Use flexible layouts
+*/ export default null; // - Use flexible layouts

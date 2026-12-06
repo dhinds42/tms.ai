@@ -1,3 +1,4 @@
+/*
 # ENTITY COVERAGE TABLE - P0 REMEDIATION STATUS
 **Generated:** 2026-01-04  
 **Status:** ✅ 100% TENANT ISOLATION ON READS
@@ -196,4 +197,4 @@
 ---
 
 **Generated:** 2026-01-04  
-**Next Review:** After P1 hook deployment
+*/ export default null; // **Next Review:** After P1 hook deployment

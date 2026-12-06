@@ -1,3 +1,4 @@
+/*
 # Driver Import Fields Reference
 
 ## Overview
@@ -52,4 +53,4 @@ is_owner_operator | equipment_assigned | is_active | notes
 ```csv
 driver_first_name,driver_last_name,phone,carrier_mc_number,cdl_number,cdl_state,cdl_expiration,medical_card_expiration,payment_structure,payment_rate,is_active
 John,Smith,(555) 234-5678,123456,S123456789,TX,2027-03-15,2026-12-31,per_mile,0.50,true
-``
+*/ export default null; // ``

@@ -1,3 +1,4 @@
+/*
 # TMS.ai UI/UX Audit Report
 **Date:** December 11, 2025  
 **Auditor:** Senior UI/UX Architect & Front-End Systems Engineer  
@@ -435,4 +436,4 @@ export const EQUIPMENT_TYPES = [
 **Tokens Created:** ✅ Yes  
 **Validation Library Created:** ✅ Yes  
 **Forms Refactored:** ⏳ Pending  
-**Pages Migrated:** ⏳ Pending
+*/ export default null; // **Pages Migrated:** ⏳ Pending

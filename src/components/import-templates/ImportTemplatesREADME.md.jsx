@@ -1,3 +1,4 @@
+/*
 # TMS.ai Data Import Templates
 
 ## Overview
@@ -349,4 +350,4 @@ For import assistance:
 ---
 
 **Version:** 1.0.0  
-**Last Updated:** 2025-12-11
+*/ export default null; // **Last Updated:** 2025-12-11

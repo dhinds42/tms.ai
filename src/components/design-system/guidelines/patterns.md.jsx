@@ -1,4 +1,4 @@
-
+/*
 # TMS.ai UX Patterns & Guidelines
 
 Consistent patterns and conventions for the TMS.ai user experience.
@@ -229,12 +229,12 @@ The same system with subtle contextual differences.
 
 **Color Accent:**
 ```css
-/* Broker Mode */
---accent-primary: var(--color-role-broker-accent);  /* #2257FF */
+/* Broker Mode * /
+--accent-primary: var(--color-role-broker-accent);  /* #2257FF * /
 --accent-soft: #E5EDFF;
 
-/* Carrier Mode */
---accent-primary: var(--color-role-carrier-accent); /* #0BA5E9 */
+/* Carrier Mode * /
+--accent-primary: var(--color-role-carrier-accent); /* #0BA5E9 * /
 --accent-soft: #E0F2FE;
 ```
 
@@ -463,4 +463,4 @@ Optional confirmation for:
 Indicate:
 - Cached data (✓ icon or timestamp)
 - Pending uploads/changes
-- Features requiring connection
+*/ export default null; // - Features requiring connection

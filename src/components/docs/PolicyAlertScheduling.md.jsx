@@ -1,3 +1,4 @@
+/*
 # Policy Alert Scheduling Guide
 
 ## Overview
@@ -228,4 +229,4 @@ console.log('Alerts created in last 24h:', newAlerts.length);
 
 ---
 
-**📅 Schedule Configuration Complete**
+*/ export default null; // **📅 Schedule Configuration Complete**

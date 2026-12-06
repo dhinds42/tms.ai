@@ -1,3 +1,4 @@
+/*
 # TMS.ai Design System
 
 ## Overview
@@ -187,4 +188,4 @@ For each component:
 
 **Maintained by:** UI/UX Architecture Team  
 **Last Updated:** December 11, 2025  
-**Version:** 1.0.0
+*/ export default null; // **Version:** 1.0.0

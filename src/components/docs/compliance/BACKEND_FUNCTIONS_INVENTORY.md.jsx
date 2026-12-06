@@ -1,3 +1,4 @@
+/*
 # BACKEND FUNCTIONS INVENTORY — SERVER-SIDE ENFORCEMENT CATALOG
 **Generated:** 2026-01-04  
 **App:** Dual TMS.ai  
@@ -509,4 +510,4 @@ export default async function dailyPolicyAlerts(base44)
 
 **Generated:** 2026-01-04  
 **Source:** Code analysis + context snapshot  
-**Classification:** INTERNAL - SECURITY CONTROLS INVENTORY
+*/ export default null; // **Classification:** INTERNAL - SECURITY CONTROLS INVENTORY

@@ -1,3 +1,4 @@
+/*
 # SECURITY AUDIT SUMMARY - EXECUTIVE DASHBOARD
 **Application:** Dual TMS.ai Multi-Tenant System  
 **Audit Completion:** 2026-01-04  
@@ -293,4 +294,4 @@
 
 **Report Generated:** 2026-01-04  
 **Next Review:** 2026-01-11  
-**Owner:** Security Team
+*/ export default null; // **Owner:** Security Team

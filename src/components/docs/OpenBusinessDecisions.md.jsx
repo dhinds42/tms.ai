@@ -1,3 +1,4 @@
+/*
 # Open Business Decisions
 **TMS.ai Financial Math Implementation**
 
@@ -295,4 +296,4 @@ When decisions are made, document here:
 
 **Document Owner:** Product & Engineering Leadership
 **Review Cadence:** Monthly during implementation, quarterly post-launch
-**Last Updated:** 2025-12-31
+*/ export default null; // **Last Updated:** 2025-12-31

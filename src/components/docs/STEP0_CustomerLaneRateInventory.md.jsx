@@ -1,3 +1,4 @@
+/*
 # STEP 0 — INVENTORY REPORT
 ## Customer Onboarding + Lane/Rate Module
 Date: 2026-01-01
@@ -165,4 +166,4 @@ Date: 2026-01-01
 **READY:** Core entities, FSC infrastructure, basic hooks, UI screens, basic tests
 **GAPS:** Async FSC resolution in quotes/invoices, comprehensive redaction, full test coverage, customer portal wizard
 
-**PROCEED TO:** Fill critical gaps (items 1-4), then important items (5-8), final report.
+*/ export default null; // **PROCEED TO:** Fill critical gaps (items 1-4), then important items (5-8), final report.

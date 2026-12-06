@@ -1,3 +1,4 @@
+/*
 # Design Standards & Documentation
 ## TMS.ai Design System - Guidelines & Handoff
 
@@ -182,7 +183,7 @@ Disabled → Cannot interact
 ### 4.1 Light/Dark Mode
 
 ```css
-/* Light Mode (default) */
+/* Light Mode (default) * /
 :root {
   --bg-page: #F8FAFC;
   --bg-card: #FFFFFF;
@@ -191,7 +192,7 @@ Disabled → Cannot interact
   --border: #E2E8F0;
 }
 
-/* Dark Mode */
+/* Dark Mode * /
 [data-theme="dark"] {
   --bg-page: #0F172A;
   --bg-card: #1E293B;
@@ -204,18 +205,18 @@ Disabled → Cannot interact
 ### 4.2 Mode-Specific Theming
 
 ```css
-/* Broker Mode */
+/* Broker Mode * /
 [data-mode="broker"] {
-  --mode-primary: #6366F1;      /* Indigo */
-  --mode-secondary: #8B5CF6;    /* Purple */
+  --mode-primary: #6366F1;      /* Indigo * /
+  --mode-secondary: #8B5CF6;    /* Purple * /
   --mode-gradient: linear-gradient(135deg, #6366F1, #8B5CF6);
   --mode-accent: #818CF8;
 }
 
-/* Carrier Mode */
+/* Carrier Mode * /
 [data-mode="carrier"] {
-  --mode-primary: #2563EB;      /* Blue */
-  --mode-secondary: #0EA5E9;    /* Cyan */
+  --mode-primary: #2563EB;      /* Blue * /
+  --mode-secondary: #0EA5E9;    /* Cyan * /
   --mode-gradient: linear-gradient(135deg, #2563EB, #0EA5E9);
   --mode-accent: #3B82F6;
 }
@@ -383,7 +384,7 @@ MAJOR.MINOR.PATCH
  * - aria-disabled when disabled
  * - aria-busy when loading
  * - Focus visible ring
- */
+ * /
 ```
 
 ### 6.4 Handoff Checklist
@@ -450,4 +451,4 @@ ACCESSIBILITY
 
 **Maintainer:** TMS.ai Design Team  
 **Last Updated:** 2025-11-25  
-**Next Review:** 2026-02-25
+*/ export default null; // **Next Review:** 2026-02-25

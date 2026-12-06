@@ -1,3 +1,4 @@
+/*
 # FRONTEND STABILITY REFACTOR - COMPLETION REPORT
 **Date:** January 2, 2026  
 **System:** TMS.ai Enterprise Frontend  
@@ -199,4 +200,4 @@ const handleModeToggle = () => {
 - 1 file modified (Layout.js)
 - 0 breaking changes
 - 0 deleted files
-- 100% backward compatible
+*/ export default null; // - 100% backward compatible

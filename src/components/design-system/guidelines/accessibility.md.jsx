@@ -1,3 +1,4 @@
+/*
 # TMS.ai Accessibility Guidelines
 
 Comprehensive accessibility standards for WCAG 2.1 AA compliance.
@@ -26,19 +27,19 @@ TMS.ai is committed to accessibility for all users. This guide ensures our inter
 ### Token Compliance
 
 ```css
-/* ✓ PASS: Primary text on white background */
---color-text-default: #111827;  /* 16.1:1 on white */
+/* ✓ PASS: Primary text on white background * /
+--color-text-default: #111827;  /* 16.1:1 on white * /
 
-/* ✓ PASS: Muted text on white background */
---color-text-muted: #6B7280;    /* 5.4:1 on white */
+/* ✓ PASS: Muted text on white background * /
+--color-text-muted: #6B7280;    /* 5.4:1 on white * /
 
-/* ✓ PASS: Primary button text */
---color-brand-primary: #2257FF; /* On white: 4.6:1 */
---color-text-on-primary: #FFFFFF; /* On primary: 4.6:1 */
+/* ✓ PASS: Primary button text * /
+--color-brand-primary: #2257FF; /* On white: 4.6:1 * /
+--color-text-on-primary: #FFFFFF; /* On primary: 4.6:1 * /
 
-/* ✓ PASS: Status colors */
---color-success: #16A34A;       /* 4.5:1 on white */
---color-danger: #DC2626;        /* 5.9:1 on white */
+/* ✓ PASS: Status colors * /
+--color-success: #16A34A;       /* 4.5:1 on white * /
+--color-danger: #DC2626;        /* 5.9:1 on white * /
 ```
 
 ### Color-Blind Considerations
@@ -57,7 +58,7 @@ TMS.ai is committed to accessibility for all users. This guide ensures our inter
 
 **Bad Example:**
 ```jsx
-{/* Don't do this - color alone */}
+{/* Don't do this - color alone * /}
 <span style={{ color: 'green' }}>●</span>
 ```
 
@@ -70,18 +71,18 @@ TMS.ai is committed to accessibility for all users. This guide ensures our inter
 All interactive elements must have a visible focus indicator.
 
 ```css
-/* Standard focus ring */
+/* Standard focus ring * /
 :focus-visible {
   outline: 2px solid var(--color-border-focus);
   outline-offset: 2px;
 }
 
-/* Focus ring on dark backgrounds */
+/* Focus ring on dark backgrounds * /
 [data-theme="dark"] :focus-visible {
   outline-color: #93C5FD;
 }
 
-/* Enhanced focus for buttons */
+/* Enhanced focus for buttons * /
 .button:focus-visible {
   outline: 2px solid var(--color-border-focus);
   outline-offset: 2px;
@@ -252,14 +253,14 @@ For dynamic content updates:
 ### Implementation
 
 ```css
-/* Mobile touch target */
+/* Mobile touch target * /
 .button-mobile {
   min-width: 44px;
   min-height: 44px;
   padding: var(--space-3) var(--space-4);
 }
 
-/* Icon button with adequate target */
+/* Icon button with adequate target * /
 .icon-button {
   padding: var(--space-2);
   min-width: 44px;
@@ -289,7 +290,7 @@ For dynamic content updates:
 ### Text Alternatives
 
 ```css
-/* Screen reader only text */
+/* Screen reader only text * /
 .sr-only {
   position: absolute;
   width: 1px;
@@ -310,7 +311,7 @@ For dynamic content updates:
 ### Respect User Preferences
 
 ```css
-/* Reduce motion for users who prefer it */
+/* Reduce motion for users who prefer it * /
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -407,4 +408,4 @@ For dynamic content updates:
 - [WCAG 2.1 Guidelines](https://www.w3.org/WAI/WCAG21/quickref/)
 - [MDN Accessibility Guide](https://developer.mozilla.org/en-US/docs/Web/Accessibility)
 - [aXe DevTools](https://www.deque.com/axe/)
-- [WAVE Evaluation Tool](https://wave.webaim.org/)
+*/ export default null; // - [WAVE Evaluation Tool](https://wave.webaim.org/)

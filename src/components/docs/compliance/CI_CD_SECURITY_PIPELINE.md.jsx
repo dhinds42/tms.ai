@@ -1,3 +1,4 @@
+/*
 # CI/CD SECURITY PIPELINE CONFIGURATION
 **Application:** Dual TMS.ai  
 **Purpose:** Automated security testing and compliance verification  
@@ -252,7 +253,7 @@ export default async function securityAlerts({ base44 }) {
     });
   }
   
-  return { ok: true, alerts_sent: /* count */ };
+  return { ok: true, alerts_sent: /* count * / };
 }
 ```
 
@@ -305,7 +306,7 @@ export default function SecurityComplianceDashboard() {
           status={coverageMetrics.soc2_cc6_1 >= 95 ? 'pass' : 'warning'}
         />
         
-        {/* ... */}
+        {/* ... * /}
       </div>
     </div>
   );
@@ -318,4 +319,4 @@ export default function SecurityComplianceDashboard() {
 - Version: 2.0
 - Last Updated: 2026-01-04
 - Next Review: 2026-02-04
-- Owner: Security Team
+*/ export default null; // - Owner: Security Team

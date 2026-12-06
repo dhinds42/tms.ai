@@ -1,3 +1,4 @@
+/*
 # TMS.ai Page Layouts
 
 Comprehensive layout specifications and guidelines for TMS.ai application pages.
@@ -47,12 +48,12 @@ The core layout wrapper used across all TMS.ai portals.
 ### Role-Based Styling
 
 ```css
-/* Broker Mode */
+/* Broker Mode * /
 [data-role="broker"] .sidebar-header {
   border-left: 3px solid var(--color-role-broker-accent);
 }
 
-/* Carrier Mode */
+/* Carrier Mode * /
 [data-role="carrier"] .sidebar-header {
   border-left: 3px solid var(--color-role-carrier-accent);
 }
@@ -352,4 +353,4 @@ The core layout wrapper used across all TMS.ai portals.
 - Top padding: `var(--space-6)`
 - Title: `font-size-2xl`, `font-weight-bold`
 - Description: `font-size-sm`, `color-text-muted`
-- Between title and tabs: `var(--space-4)
+*/ export default null; // - Between title and tabs: `var(--space-4)

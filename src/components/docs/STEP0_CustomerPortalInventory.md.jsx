@@ -1,3 +1,4 @@
+/*
 # STEP 0 - CUSTOMER PORTAL PRICING SYSTEM INVENTORY
 **Date**: 2026-01-01
 **Scope**: Multi-Modal Freight Pricing Engine
@@ -253,4 +254,4 @@
 - Need comprehensive test coverage (7 test files)
 - UI needs mode-aware form + itemized display
 
-**READY TO PROCEED TO STEP 1**
+*/ export default null; // **READY TO PROCEED TO STEP 1**

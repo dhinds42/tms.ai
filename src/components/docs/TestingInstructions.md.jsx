@@ -1,3 +1,4 @@
+/*
 # Testing Instructions
 **TMS.ai Math & Finance Test Suite**
 
@@ -232,7 +233,7 @@ import hookFunction from '../../entities/entity/hookName';
 describe('Entity Hook', () => {
   test('validates and calculates', async () => {
     const result = await hookFunction({
-      data: { /* test data */ },
+      data: { /* test data * / },
       user: { role: 'admin' },
       base44: mockBase44
     });
@@ -280,4 +281,4 @@ npm run benchmark -- functions/shared/math/rates.ts
 ---
 
 **Testing Strategy Owner:** Engineering Lead
-**Last Updated:** 2025-12-31
+*/ export default null; // **Last Updated:** 2025-12-31

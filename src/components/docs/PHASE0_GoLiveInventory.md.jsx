@@ -1,3 +1,4 @@
+/*
 # PHASE 0 — FULL CODEBASE INVENTORY
 ## Customer Onboarding + Lane/Rate Module
 **Date:** January 2, 2026  
@@ -613,4 +614,4 @@ Only test automation remains as a post-launch enhancement.
 ---
 
 **Auditor Note:**  
-This inventory serves as evidence for SOC-2 CC7.2 (Change Management) and CC8.1 (Audit Trails).
+*/ export default null; // This inventory serves as evidence for SOC-2 CC7.2 (Change Management) and CC8.1 (Audit Trails).

@@ -1,4 +1,4 @@
-css
+export default `
 /**
  * TMS.ai Design Tokens
  * Token-based design system for consistent UI/UX across all modules
@@ -230,3 +230,4 @@ css
   --card-padding-md: 1.5rem;
   --card-padding-lg: 2rem;
 }
+`;

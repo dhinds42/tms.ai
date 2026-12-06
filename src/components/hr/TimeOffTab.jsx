@@ -9,6 +9,7 @@ import { Plus, Calendar, User, Check, X } from "lucide-react";
 
 export default function TimeOffTab() {
   const [statusFilter, setStatusFilter] = useState("pending");
+  const [showAddModal, setShowAddModal] = useState(false);
   
   const queryClient = useQueryClient();
 
