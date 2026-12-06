@@ -1,3 +1,4 @@
+/* global process, describe, test, it, expect, beforeEach, afterEach, beforeAll, afterAll */
 /**
  * P1 CRITICAL PATH FRONTEND TESTS
  * TMS.ai - High-Risk Workflow Validation

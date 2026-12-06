@@ -22,7 +22,8 @@ import {
   ArrowRight,
   Zap,
   Target,
-  Lightbulb
+  Lightbulb,
+  Mail
 } from "lucide-react";
 
 export default function UserTrainingManual() {

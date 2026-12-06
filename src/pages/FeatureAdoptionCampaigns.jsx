@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Megaphone, Users, TrendingUp, CheckCircle, Loader2, Mail, BookOpen } from "lucide-react";
 import FeatureAdoptionAnalytics from "../components/analytics/FeatureAdoptionAnalytics";
 

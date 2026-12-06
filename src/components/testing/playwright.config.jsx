@@ -1,3 +1,4 @@
+/* global process */
 /**
  * PLAYWRIGHT CONFIGURATION FOR TMS.AI CRITICAL PATH TESTS
  * 

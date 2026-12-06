@@ -1,3 +1,4 @@
+/* global process, Buffer */
 /**
  * Multi-Tenant Data Isolation Hardening
  * Enforces tenant_id at ORM level with automatic filtering

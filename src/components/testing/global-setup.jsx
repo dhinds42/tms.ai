@@ -1,3 +1,4 @@
+/* global process */
 /**
  * PLAYWRIGHT GLOBAL SETUP
  * Runs once before all tests

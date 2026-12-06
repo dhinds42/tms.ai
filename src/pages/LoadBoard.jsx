@@ -432,7 +432,7 @@ export default function LoadBoard() {
 
         {/* Quick Actions Bar - Sticky */}
         <QuickActionsBar
-          onCreateLoad={() => setShowCreateModal(true)}
+          onCreateLoad={() => createModal.open()}
           searchTerm={searchTerm}
           onSearchChange={setSearchTerm}
           onToggleFilters={() => setShowFilters(!showFilters)}

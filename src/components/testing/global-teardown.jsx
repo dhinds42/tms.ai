@@ -1,3 +1,4 @@
+/* global process */
 /**
  * PLAYWRIGHT GLOBAL TEARDOWN
  * Runs once after all tests complete

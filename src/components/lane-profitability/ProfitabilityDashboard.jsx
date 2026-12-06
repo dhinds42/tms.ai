@@ -1,6 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { useCurrentUser } from "@/components/hooks/useCurrentUser";
+import LaneBuilder from "./LaneBuilder";
 import { TrendingUp, TrendingDown, DollarSign, Truck, Navigation } from "lucide-react";
 import {
   BarChart,
@@ -16,6 +19,8 @@ import {
 } from "recharts";
 
 export default function ProfitabilityDashboard({ lanePreferences, laneRates, costProfiles }) {
+  const [showLaneBuilder, setShowLaneBuilder] = useState(false);
+  const { data: user } = useCurrentUser();
   
   const formatCents = (cents) => {
     if (!cents) return '$0.00';

@@ -10,6 +10,7 @@ import { Zap, Plus, Clock, CheckCircle, AlertTriangle } from "lucide-react";
 import WorkflowBuilder from "../components/workflow/WorkflowBuilder";
 import TriggerList from "../components/workflow/TriggerList";
 import NotificationCenter from "../components/workflow/NotificationCenter";
+import ComprehensiveAutomationEngine from "../components/workflow/ComprehensiveAutomationEngine";
 
 export default function WorkflowAutomation() {
   const [showBuilder, setShowBuilder] = useState(false);
@@ -25,6 +26,30 @@ export default function WorkflowAutomation() {
   const { data: notifications } = useQuery({
     queryKey: ['notifications'],
     queryFn: () => base44.entities.Notification.list('-created_date', 50),
+    initialData: [],
+  });
+
+  const { data: loads } = useQuery({
+    queryKey: ['loads'],
+    queryFn: () => base44.entities.Load.list('-created_date', 100),
+    initialData: [],
+  });
+
+  const { data: drivers } = useQuery({
+    queryKey: ['drivers'],
+    queryFn: () => base44.entities.Driver.list('-created_date', 100),
+    initialData: [],
+  });
+
+  const { data: carriers } = useQuery({
+    queryKey: ['carriers'],
+    queryFn: () => base44.entities.Carrier.list('-created_date', 100),
+    initialData: [],
+  });
+
+  const { data: documents } = useQuery({
+    queryKey: ['documents'],
+    queryFn: () => base44.entities.Document.list('-created_date', 100),
     initialData: [],
   });
 
