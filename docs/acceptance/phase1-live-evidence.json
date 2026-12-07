@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "run_id": "a8c2f195-27ec-41e3-a345-b3599ab088ed",
+  "overall": "BLOCKED",
+  "security_failure": false,
+  "checks": {
+    "cross_tenant_read": {
+      "status": "BLOCKED",
+      "reason": "Required protected environment values are absent; no live request was sent",
+      "security_failure": false
+    },
+    "cross_tenant_update": {
+      "status": "BLOCKED",
+      "reason": "Required protected environment values are absent; no live request was sent",
+      "security_failure": false
+    },
+    "document_inheritance": {
+      "status": "BLOCKED",
+      "reason": "Required protected environment values are absent; no live request was sent",
+      "security_failure": false
+    },
+    "public_tracking": {
+      "status": "BLOCKED",
+      "reason": "Required protected environment values are absent; no live request was sent",
+      "security_failure": false
+    },
+    "cleanup": {
+      "status": "BLOCKED",
+      "reason": "Required protected environment values are absent; no live request was sent",
+      "security_failure": false
+    }
+  }
+}

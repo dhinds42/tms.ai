@@ -11,6 +11,9 @@
     "base44/functions/__tests__/dependencyCompatibility.test/entry.ts",
     "base44/functions/api/testProviderAuth/entry.ts",
     "base44/shared/security/providerAuthDiagnostics.ts",
-    "base44/functions/__tests__/providerAuthDiagnostics.test.ts"
+    "base44/functions/__tests__/providerAuthDiagnostics.test.ts",
+    "base44/shared/security/tenantIsolationAcceptance.ts",
+    "base44/functions/api/tenantIsolationAcceptance/entry.ts",
+    "base44/functions/__tests__/tenantIsolationAcceptance.test.ts"
   ]
 }
