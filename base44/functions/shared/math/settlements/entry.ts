@@ -7,6 +7,7 @@
  */
 
 import * as Money from '../../../../shared/math/money.ts';
+import { safeCents } from '../../../../shared/math/numeric.ts';
 
 export interface SettlementInput {
   loadPays: Money.Cents[];
@@ -31,6 +32,13 @@ export interface Settlement {
 }
 
 export function calculateSettlement(input: SettlementInput): Settlement {
+  for (const amounts of [input.loadPays, input.advances, input.fuelAdvances, input.deductions?.map(d => d.amount)]) {
+    if (amounts !== undefined && !Array.isArray(amounts)) throw new Error('Settlement amounts must be arrays');
+    amounts?.forEach(value => {
+      safeCents(value);
+      if (value < 0) throw new Error('Settlement inputs must be nonnegative cents');
+    });
+  }
   const grossPay = Money.sum(input.loadPays || []);
 
   const advances = input.advances || [];
@@ -49,6 +57,7 @@ export function calculateSettlement(input: SettlementInput): Settlement {
     grossPay,
     Money.add(totalAdvances, totalDeductions)
   );
+  [grossPay, totalAdvances, totalDeductions, netPay].forEach(value => safeCents(value));
 
   return {
     grossPay,
@@ -71,6 +80,10 @@ export function validateSettlement(
   }
 ): { valid: boolean; errors: string[] } {
   const errors: string[] = [];
+  for (const value of [settlement.grossPay, settlement.totalAdvances, settlement.totalDeductions, settlement.netPay]) {
+    if (!Number.isSafeInteger(value)) errors.push('Settlement amounts must be safe integer cents');
+  }
+  if (options?.maxNegativeNet !== undefined && (!Number.isSafeInteger(options.maxNegativeNet) || options.maxNegativeNet > 0)) errors.push('Maximum negative net must be nonpositive integer cents');
 
   if (settlement.grossPay < 0) {
     errors.push('Gross pay cannot be negative');
@@ -82,7 +95,7 @@ export function validateSettlement(
         `Negative net pay: $${Money.formatAmount(settlement.netPay)}. ` +
         `Deductions exceed gross pay.`
       );
-    } else if (options.maxNegativeNet && settlement.netPay < options.maxNegativeNet) {
+    } else if (options.maxNegativeNet !== undefined && settlement.netPay < options.maxNegativeNet) {
       errors.push(
         `Net pay $${Money.formatAmount(settlement.netPay)} exceeds maximum ` +
         `negative threshold $${Money.formatAmount(options.maxNegativeNet)}`

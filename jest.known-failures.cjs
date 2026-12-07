@@ -11,7 +11,6 @@ module.exports = [
   'alerts/policyAlertGeneration\\.test',
   'alerts/applyPolicyFromAlert\\.test',
   'security/entity-coverage-enforcement\\.test',
-  'security/authorize\\.test',
   '__tests__/validation\\.test',
   'validation/businessRules\\.test',
   'trust-features/payConfidence\\.test',

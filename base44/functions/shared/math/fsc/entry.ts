@@ -2,7 +2,8 @@
  * Fuel Surcharge (FSC) Calculations
  */
 
-import * as Money from './money';
+import * as Money from '../../../../shared/math/money.ts';
+import { nonNegativeNumber, safeCents } from '../../../../shared/math/numeric.ts';
 
 export interface FSCBracket {
   minPrice: number;
@@ -22,16 +23,30 @@ export interface FSCIndex {
 export function calcFSC(
   miles: number,
   doePrice: number,
-  fscSchedule: FSCBracket[]
+  fscSchedule: FSCBracket[],
+  outOfRange: 'zero' | 'clamp' = 'zero'
 ): Money.Cents {
-  const bracket = fscSchedule.find(b => 
-    doePrice >= b.minPrice && doePrice < b.maxPrice
-  );
-  
+  const distance = nonNegativeNumber(miles, 'Miles');
+  const price = nonNegativeNumber(doePrice, 'DOE price');
+  if (!Array.isArray(fscSchedule) || !fscSchedule.length) throw new Error('FSC schedule is required');
+  if (!['zero', 'clamp'].includes(outOfRange)) throw new Error('Invalid out-of-range policy');
+  const schedule = [...fscSchedule].sort((a, b) => a.minPrice - b.minPrice);
+  schedule.forEach((b, i) => {
+    nonNegativeNumber(b.minPrice, 'Minimum fuel price');
+    if (typeof b.minPrice !== 'number' || typeof b.maxPrice !== 'number' || typeof b.centsPerMile !== 'number') throw new Error('FSC brackets require numeric fields');
+    if (!(Number.isFinite(b.maxPrice) || b.maxPrice === Infinity) || b.maxPrice <= b.minPrice) throw new Error('Invalid FSC bracket');
+    nonNegativeNumber(b.centsPerMile, 'FSC rate');
+    if (i && schedule[i - 1].maxPrice > b.minPrice) throw new Error('Overlapping FSC brackets');
+  });
+  let bracket = schedule.find(b => price >= b.minPrice && price < b.maxPrice);
+  if (!bracket && outOfRange === 'clamp') {
+    if (price < schedule[0].minPrice) bracket = schedule[0];
+    else if (price >= schedule[schedule.length - 1].maxPrice) bracket = schedule[schedule.length - 1];
+    else throw new Error('DOE price falls in an FSC schedule gap');
+  }
   if (!bracket) return 0;
-  
-  const fscDollars = (miles * bracket.centsPerMile) / 100;
-  return Money.dollarsToCents(fscDollars);
+  // Miles × cents/mile already gives cents. Do not round to whole dollars.
+  return safeCents(Math.round(distance * bracket.centsPerMile), 'FSC');
 }
 
 /**

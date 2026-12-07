@@ -52,7 +52,7 @@ export async function enforceRequestContext({
     }
     
     // 3. Enforce active membership
-    if (!orgId && action !== 'read') {
+    if (!orgId) {
       errors.push({
         code: 'NO_ACTIVE_MEMBERSHIP',
         message: 'No active organization membership found'
@@ -85,7 +85,7 @@ export async function enforceRequestContext({
     }
     
     // 5. Enforce tenant isolation (org_id validation)
-    if (entity && entity.org_id && entity.org_id !== orgId) {
+    if (entity && action !== 'create' && (!entity.org_id || entity.org_id !== orgId)) {
       await logAccessDenied(
         base44,
         entityName,
@@ -297,5 +297,8 @@ export async function enforceUpdate({ base44, user, entityName, existingData, da
     return result;
   }
   
+  if (!result.context.isAdmin && Object.prototype.hasOwnProperty.call(data, 'org_id') && data.org_id !== result.context.orgId) {
+    return { ok: false, errors: [{ code: 'TENANT_ISOLATION_VIOLATION', message: 'Cannot change record organization' }] };
+  }
   return { ok: true, data };
 }

@@ -31,22 +31,22 @@ export default function Dashboard() {
   const complianceKey = useOrgQueryKey('compliance');
   const quotesKey = useOrgQueryKey('quotes');
 
-  const { data: loads, isLoading: loadsLoading } = useQuery({
+  const { data: loads = [], isLoading: loadsLoading, error: loadsError } = useQuery({
     queryKey: loadsKey,
     queryFn: () => scopedList(base44.entities.Load, orgId, { sort: '-created_date', limit: 100 }),
-    initialData: [],
+    enabled: Boolean(orgId),
   });
 
-  const { data: complianceItems, isLoading: complianceLoading } = useQuery({
+  const { data: complianceItems = [], isLoading: complianceLoading } = useQuery({
     queryKey: complianceKey,
     queryFn: () => scopedList(base44.entities.ComplianceItem, orgId, { sort: '-created_date', limit: 50 }),
-    initialData: [],
+    enabled: Boolean(orgId),
   });
 
-  const { data: quotes } = useQuery({
+  const { data: quotes = [] } = useQuery({
     queryKey: quotesKey,
     queryFn: () => scopedList(base44.entities.Quote, orgId, { sort: '-created_date', limit: 100 }),
-    initialData: [],
+    enabled: Boolean(orgId),
   });
 
   // Calculate KPIs with null guards
@@ -81,6 +81,10 @@ export default function Dashboard() {
       
       <div className="max-w-7xl mx-auto p-6 space-y-6">
 
+        {!orgId && <div role="status" className="rounded-xl border border-slate-200 p-6">An active organization is required to view operational data.</div>}
+        {loadsLoading && <div role="status" aria-label="Loading loads"><SkeletonCard /></div>}
+        {loadsError && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-6">Loads could not be retrieved. Refresh to retry; existing records have not been changed.</div>}
+        {orgId && !loadsLoading && !loadsError && loads.length === 0 && <div role="status" className="rounded-xl border border-slate-200 bg-white p-8 text-center"><h2 className="text-xl font-semibold">No active loads yet</h2><p className="mt-2 text-slate-600">Create your first load to start tracking your operation.</p><Link className="mt-4 inline-block rounded-md bg-blue-600 px-4 py-2 text-white" to={createPageUrl('LoadBoard')}>Create Load</Link></div>}
         {/* Pending Quotes Alert */}
         {pendingQuotes > 0 && (
           <div className="p-4 bg-gradient-to-r from-blue-50 to-cyan-50 border border-blue-200 rounded-xl flex items-center justify-between shadow-sm">
@@ -109,7 +113,7 @@ export default function Dashboard() {
             title="Active Loads"
             value={activeLoads.length}
             icon={Truck}
-            trend="+12% this week"
+            trend="Current authorized loads"
             trendUp={true}
             gradient="from-blue-500 to-cyan-500"
           />
@@ -117,7 +121,7 @@ export default function Dashboard() {
             title={operatingMode === 'broker' ? 'Total Revenue' : 'Total Earnings'}
             value={`$${totalRevenue.toLocaleString()}`}
             icon={DollarSign}
-            trend="+8% this month"
+            trend="Current load records"
             trendUp={true}
             gradient="from-emerald-500 to-green-500"
           />
@@ -131,9 +135,9 @@ export default function Dashboard() {
           />
           <KPICard
             title={operatingMode === 'broker' ? 'Avg Margin' : 'Avg Rate/Mile'}
-            value={operatingMode === 'broker' ? `$${avgMargin}` : `$2.45`}
+            value={operatingMode === 'broker' ? `$${avgMargin}` : '—'}
             icon={TrendingUp}
-            trend="Above target"
+            trend={operatingMode === 'broker' ? 'Average of recorded margins' : 'Verified mileage rate unavailable'}
             trendUp={true}
             gradient="from-orange-500 to-amber-500"
           />

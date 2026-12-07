@@ -1,0 +1,32 @@
+{
+  "base_commit": "ec096b34fcb0fb0f1dda3c4764b0daa52475116b",
+  "baseline": {
+    "suites": 46,
+    "tests": 304,
+    "typecheck_diagnostics": 11712
+  },
+  "included_jest": {
+    "numPassedTestSuites": 48,
+    "numPassedTests": 347,
+    "numFailedTests": 0,
+    "numPendingTests": 0
+  },
+  "new_regression_cases": 38,
+  "reenabled_authorization_cases": 5,
+  "legacy_excluded_suite_patterns": 33,
+  "vite_build": "passed",
+  "changed_jsx_eslint": "passed",
+  "typecheck": "failed - legacy UI typing backlog",
+  "dependency_audit": {
+    "info": 0,
+    "low": 1,
+    "moderate": 28,
+    "high": 22,
+    "critical": 2,
+    "total": 53
+  },
+  "platform_deployed": false,
+  "live_backfill_run": false,
+  "device_tests": "not run",
+  "typecheck_diagnostics": 11712
+}

@@ -14,15 +14,21 @@ export async function getUserOrgId(base44, user) {
   
   try {
     const memberships = await base44.asServiceRole.entities.Membership.filter({
-      user_email: user.email,
+      ...(user.id ? { user_id: user.id } : { user_email: user.email }),
       status: 'active'
-    }, undefined, 1);
+    }, undefined, 100);
     
-    if (memberships.length === 0) {
+    if (memberships.length === 0 || memberships.length >= 100) {
       return null;
     }
     
-    return memberships[0].org_id;
+    const valid = memberships.filter(m => typeof m.org_id === 'string' && m.org_id.trim() && (!m.status || m.status === 'active'));
+    const selected = valid.filter(m => m.org_id === user.org_id);
+    if (selected.length === 1) return selected[0].org_id;
+    const primary = valid.filter(m => m.is_primary === true);
+    if (primary.length === 1) return primary[0].org_id;
+    const orgs = [...new Set(valid.map(m => m.org_id))];
+    return orgs.length === 1 ? orgs[0] : null;
   } catch (error) {
     console.error('[TENANT_ISOLATION_ERROR]', error);
     // FAIL-CLOSED: Do not return default org
@@ -43,6 +49,7 @@ export async function enforceReadIsolation({ query, user, base44, allowAdmin = t
   // If query already has org_id, validate it
   if (query?.org_id) {
     const userOrgId = await getUserOrgId(base44, user);
+    if (!userOrgId) return { ok: false, errors: [{ code: 'NO_ACTIVE_MEMBERSHIP', message: 'No active organization membership found' }] };
     
     // FAIL-CLOSED: If user has org but trying to read different org
     if (userOrgId && query.org_id !== userOrgId) {
@@ -98,7 +105,7 @@ export async function enforceCreateIsolation({ data, user, base44 }) {
   }
   
   // If data has org_id, validate it matches user's org
-  if (data.org_id && data.org_id !== orgId) {
+  if (Object.prototype.hasOwnProperty.call(data, 'org_id') && data.org_id !== orgId) {
     return {
       ok: false,
       errors: [{
@@ -134,7 +141,7 @@ export async function enforceUpdateIsolation({ data, existingData, user, base44 
   }
   
   // Validate existing record belongs to user's org
-  if (existingData.org_id && existingData.org_id !== orgId) {
+  if (!existingData?.org_id || existingData.org_id !== orgId) {
     return {
       ok: false,
       errors: [{
@@ -145,7 +152,7 @@ export async function enforceUpdateIsolation({ data, existingData, user, base44 
   }
   
   // Prevent org_id tampering
-  if (data.org_id && data.org_id !== orgId) {
+  if (Object.prototype.hasOwnProperty.call(data, 'org_id') && data.org_id !== orgId) {
     return {
       ok: false,
       errors: [{
@@ -177,7 +184,7 @@ export async function enforceDeleteIsolation({ existingData, user, base44 }) {
   }
   
   // Validate existing record belongs to user's org
-  if (existingData.org_id && existingData.org_id !== orgId) {
+  if (!existingData?.org_id || existingData.org_id !== orgId) {
     return {
       ok: false,
       errors: [{
