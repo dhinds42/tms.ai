@@ -1,3 +1,4 @@
+import { canTransition } from '@/lib/constants/statusTransitions';
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -64,7 +65,7 @@ export default function LoadShortcutsMenu({
   return (
     <DropdownMenu open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="h-8 w-8">
+        <Button aria-label="More actions" variant="ghost" size="icon" className="h-8 w-8">
           <MoreVertical className="w-4 h-4" />
         </Button>
       </DropdownMenuTrigger>
@@ -281,7 +282,7 @@ export default function LoadShortcutsMenu({
 
         {/* Send to Accounting */}
         {['delivered', 'completed'].includes(load.status) && (
-          <DropdownMenuItem onClick={() => {
+          <DropdownMenuItem disabled={!canTransition(load.status, 'invoiced')} onClick={() => {
             setOpen(false);
             onSendToAccounting(load);
           }}>
@@ -291,7 +292,7 @@ export default function LoadShortcutsMenu({
         )}
 
         {/* Archive Load */}
-        <DropdownMenuItem onClick={() => {
+        <DropdownMenuItem disabled={!canTransition(load.status, 'archived')} onClick={() => {
           setOpen(false);
           onArchiveLoad(load);
         }}>
@@ -302,7 +303,7 @@ export default function LoadShortcutsMenu({
         <DropdownMenuSeparator />
 
         {/* Cancel Load */}
-        <DropdownMenuItem 
+        <DropdownMenuItem disabled={!canTransition(load.status, 'cancelled')}
           onClick={() => {
             setOpen(false);
             onCancelLoad(load);

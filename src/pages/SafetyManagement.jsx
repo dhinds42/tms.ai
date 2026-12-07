@@ -16,7 +16,7 @@ export default function SafetyManagement() {
       <div className="max-w-7xl mx-auto space-y-6">
         
         <div>
-          <h1 className="text-3xl font-bold bg-gradient-to-r from-slate-900 via-red-900 to-pink-900 bg-clip-text text-transparent">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-red-900 to-pink-900 bg-clip-text text-transparent">
             Safety Management
           </h1>
           <p className="text-slate-600 mt-2">Safety incident tracking and compliance management</p>

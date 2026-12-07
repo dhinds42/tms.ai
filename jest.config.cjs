@@ -19,7 +19,7 @@ module.exports = {
     '^.+\\.tsx?$': ['ts-jest', {
       tsconfig: {
         esModuleInterop: true, module: 'commonjs', moduleResolution: 'node',
-        target: 'es2020', lib: ['es2020'], skipLibCheck: true, allowJs: true,
+        jsx: 'react-jsx', target: 'es2020', lib: ['es2020'], skipLibCheck: true, allowJs: true,
       },
       isolatedModules: true,
     }],

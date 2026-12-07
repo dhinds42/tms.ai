@@ -37,7 +37,7 @@ export default function NotificationCenter({ notifications }) {
       
       {unreadNotifications.length > 0 && (
         <div>
-          <h3 className="font-bold text-slate-900 mb-4">Unread ({unreadNotifications.length})</h3>
+          <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4">Unread ({unreadNotifications.length})</h3>
           <div className="space-y-2">
             {unreadNotifications.map(notification => (
               <Card key={notification.id} className="border-2 border-indigo-200 bg-indigo-50">
@@ -56,7 +56,7 @@ export default function NotificationCenter({ notifications }) {
                         {new Date(notification.created_date).toLocaleString()}
                       </p>
                     </div>
-                    <Button
+                    <Button aria-label="Confirm"
                       size="sm"
                       variant="outline"
                       onClick={() => markReadMutation.mutate(notification.id)}
@@ -73,7 +73,7 @@ export default function NotificationCenter({ notifications }) {
 
       {readNotifications.length > 0 && (
         <div>
-          <h3 className="font-bold text-slate-900 mb-4">Read ({readNotifications.length})</h3>
+          <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4">Read ({readNotifications.length})</h3>
           <div className="space-y-2">
             {readNotifications.slice(0, 10).map(notification => (
               <Card key={notification.id} className="border border-slate-200 bg-slate-50 opacity-60">

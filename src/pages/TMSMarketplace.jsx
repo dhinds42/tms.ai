@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useScopedEntity } from "@/components/shared/hooks";
@@ -63,7 +64,7 @@ export default function TMSMarketplace() {
             <div className="flex gap-4 items-center">
               <div className="flex-1 relative">
                 <Search className="absolute left-3 top-3 w-5 h-5 text-slate-400" />
-                <Input
+                <DebouncedSearchInput
                   placeholder="Search apps..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
@@ -92,7 +93,7 @@ export default function TMSMarketplace() {
         {/* Featured Apps */}
         {featuredApps.length > 0 && (
           <div>
-            <h2 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900 mb-4 flex items-center gap-2">
               <Star className="w-5 h-5 text-amber-500" />
               Featured Apps
             </h2>
@@ -106,7 +107,7 @@ export default function TMSMarketplace() {
 
         {/* All Apps */}
         <div>
-          <h2 className="text-xl font-bold text-slate-900 mb-4">All Apps</h2>
+          <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900 mb-4">All Apps</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredApps.map(app => (
               <AppCard key={app.id} app={app} onInstall={() => installMutation.mutate(app.id)} />

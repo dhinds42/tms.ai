@@ -52,7 +52,7 @@ export default function OwnerOperatorOnboarding() {
           <Card className="border-2 border-red-300 bg-red-50">
             <CardContent className="p-12 text-center">
               <AlertTriangle className="w-16 h-16 text-red-600 mx-auto mb-4" />
-              <h2 className="text-2xl font-bold text-red-900 mb-2">Carrier Mode Required</h2>
+              <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-red-900 mb-2">Carrier Mode Required</h2>
               <p className="text-red-700">Owner Operator Onboarding is only available in Carrier Mode.</p>
             </CardContent>
           </Card>
@@ -178,7 +178,7 @@ export default function OwnerOperatorOnboarding() {
                     <div key={ownerOp.id} className="p-6 border-2 border-amber-200 bg-amber-50 rounded-xl hover:shadow-lg transition-all">
                       <div className="flex items-start justify-between mb-4">
                         <div className="flex-1">
-                          <h3 className="text-xl font-bold text-slate-900 mb-1">{ownerOp.full_name}</h3>
+                          <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-1">{ownerOp.full_name}</h3>
                           {ownerOp.company_name && (
                             <p className="text-slate-600 mb-2">{ownerOp.company_name}</p>
                           )}

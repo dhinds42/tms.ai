@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { useScopedEntity } from "@/components/shared/hooks";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -62,7 +63,7 @@ export default function VendorManagement() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent">
+            <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent">
               Vendor Management
             </h1>
             <p className="text-slate-600 mt-2">3PL and vendor management (different from carriers)</p>
@@ -118,7 +119,7 @@ export default function VendorManagement() {
             <div className="flex flex-col md:flex-row gap-4">
               <div className="flex-1 relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
-                <Input
+                <DebouncedSearchInput
                   placeholder="Search by company, contact, or industry..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
@@ -231,7 +232,7 @@ export default function VendorManagement() {
           <Card className="border-0 shadow-xl">
             <CardContent className="p-12 text-center">
               <Building className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-slate-900 mb-2">No vendors found</h3>
+              <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">No vendors found</h3>
               <p className="text-slate-600">
                 {searchTerm || categoryFilter !== 'all' ? 'Try adjusting your filters' : 'Add your first vendor to get started'}
               </p>

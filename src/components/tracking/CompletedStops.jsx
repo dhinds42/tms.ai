@@ -1,3 +1,4 @@
+import FocusManagedDialog from '@/components/ui/FocusManagedDialog';
 import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -159,10 +160,11 @@ export default function CompletedStops({ loads, drivers, operatingMode }) {
 
         {/* Approval Modal */}
         {selectedStop && (
+          <FocusManagedDialog title="Approve stop" onClose={() => { setSelectedStop(null); setApprovalNote(''); }}>
           <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
             <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full">
               <div className="p-6 border-b border-slate-200">
-                <h3 className="text-xl font-bold text-slate-900">Approve Stop</h3>
+                <h3 className="text-lg font-semibold leading-snug text-slate-900">Approve Stop</h3>
                 <p className="text-sm text-slate-600 mt-1">{selectedStop.load_number}</p>
               </div>
               <div className="p-6 space-y-4">
@@ -207,6 +209,7 @@ export default function CompletedStops({ loads, drivers, operatingMode }) {
               </div>
             </div>
           </div>
+          </FocusManagedDialog>
         )}
 
       </CardContent>

@@ -18,7 +18,7 @@ export default function KPICard({ title, value, icon: Icon, trend, trendUp, grad
               <p className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-2">
                 {title}
               </p>
-              <h3 className="text-3xl font-bold text-slate-900 mb-3">
+              <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-3">
                 {value}
               </h3>
               {trend && (

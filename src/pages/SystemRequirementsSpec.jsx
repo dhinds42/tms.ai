@@ -1,3 +1,4 @@
+import { Table as VirtualizedTable, TableBody as VirtualizedTableBody } from '@/components/ui/table';
 import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -37,7 +38,7 @@ export default function SystemRequirementsSpec() {
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent">
+            <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent">
               System Requirements Specification
             </h1>
             <p className="text-slate-600 mt-2">
@@ -73,14 +74,14 @@ export default function SystemRequirementsSpec() {
                 <CardTitle>1. Introduction</CardTitle>
               </CardHeader>
               <CardContent className="prose max-w-none">
-                <h3>1.1 Purpose</h3>
+                <h3 className="text-lg font-semibold leading-snug">1.1 Purpose</h3>
                 <p>
                   This System Requirements Specification (SRS) defines the functional and non-functional 
                   requirements for TMS.ai, a dual-platform Transportation Management System designed for 
                   both freight brokers and motor carriers.
                 </p>
 
-                <h3>1.2 Scope</h3>
+                <h3 className="text-lg font-semibold leading-snug">1.2 Scope</h3>
                 <p>TMS.ai encompasses:</p>
                 <ul>
                   <li><strong>Broker Platform (TMS-A):</strong> Load management, carrier procurement, rate negotiation, shipper CRM, accounting</li>
@@ -88,8 +89,8 @@ export default function SystemRequirementsSpec() {
                   <li><strong>Shared Services:</strong> Document management, real-time tracking, bidirectional sync, workflow automation</li>
                 </ul>
 
-                <h3>1.3 Stakeholders</h3>
-                <table className="w-full border-collapse border border-slate-300">
+                <h3 className="text-lg font-semibold leading-snug">1.3 Stakeholders</h3>
+                <VirtualizedTable className="w-full border-collapse border border-slate-300">
                   <thead>
                     <tr className="bg-slate-100">
                       <th className="border border-slate-300 p-2">Stakeholder</th>
@@ -97,7 +98,7 @@ export default function SystemRequirementsSpec() {
                       <th className="border border-slate-300 p-2">Primary Concerns</th>
                     </tr>
                   </thead>
-                  <tbody>
+                  <VirtualizedTableBody>
                     <tr>
                       <td className="border border-slate-300 p-2">Freight Brokers</td>
                       <td className="border border-slate-300 p-2">Primary User</td>
@@ -128,10 +129,10 @@ export default function SystemRequirementsSpec() {
                       <td className="border border-slate-300 p-2">Regulatory</td>
                       <td className="border border-slate-300 p-2">FMCSA/DOT compliance, audit readiness</td>
                     </tr>
-                  </tbody>
-                </table>
+                  </VirtualizedTableBody>
+                </VirtualizedTable>
 
-                <h3>1.4 Definitions</h3>
+                <h3 className="text-lg font-semibold leading-snug">1.4 Definitions</h3>
                 <ul>
                   <li><strong>TMS-A:</strong> Broker-facing Transportation Management System</li>
                   <li><strong>TMS-B:</strong> Carrier/Driver-facing Transportation Management System</li>
@@ -196,9 +197,9 @@ export default function SystemRequirementsSpec() {
 
                 {/* FR-LOAD */}
                 <div className="border-l-4 border-indigo-600 pl-4">
-                  <h3 className="text-lg font-bold text-indigo-900">FR-LOAD: Load Management Module</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-indigo-900">FR-LOAD: Load Management Module</h3>
                   
-                  <table className="w-full mt-4 border-collapse border border-slate-300 text-sm">
+                  <VirtualizedTable className="w-full mt-4 border-collapse border border-slate-300 text-sm">
                     <thead>
                       <tr className="bg-indigo-50">
                         <th className="border border-slate-300 p-2">ID</th>
@@ -207,7 +208,7 @@ export default function SystemRequirementsSpec() {
                         <th className="border border-slate-300 p-2">Validation</th>
                       </tr>
                     </thead>
-                    <tbody>
+                    <VirtualizedTableBody>
                       <tr>
                         <td className="border border-slate-300 p-2">FR-LOAD-001</td>
                         <td className="border border-slate-300 p-2">System shall allow creation of loads with pickup/delivery locations</td>
@@ -250,15 +251,15 @@ export default function SystemRequirementsSpec() {
                         <td className="border border-slate-300 p-2"><Badge className="bg-orange-600">High</Badge></td>
                         <td className="border border-slate-300 p-2">temp_min ≤ temp_max</td>
                       </tr>
-                    </tbody>
-                  </table>
+                    </VirtualizedTableBody>
+                  </VirtualizedTable>
                 </div>
 
                 {/* FR-DISPATCH */}
                 <div className="border-l-4 border-emerald-600 pl-4">
-                  <h3 className="text-lg font-bold text-emerald-900">FR-DISPATCH: Dispatch Module</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-emerald-900">FR-DISPATCH: Dispatch Module</h3>
                   
-                  <table className="w-full mt-4 border-collapse border border-slate-300 text-sm">
+                  <VirtualizedTable className="w-full mt-4 border-collapse border border-slate-300 text-sm">
                     <thead>
                       <tr className="bg-emerald-50">
                         <th className="border border-slate-300 p-2">ID</th>
@@ -267,7 +268,7 @@ export default function SystemRequirementsSpec() {
                         <th className="border border-slate-300 p-2">Validation</th>
                       </tr>
                     </thead>
-                    <tbody>
+                    <VirtualizedTableBody>
                       <tr>
                         <td className="border border-slate-300 p-2">FR-DISP-001</td>
                         <td className="border border-slate-300 p-2">System shall display real-time dispatch console with active/pending loads</td>
@@ -292,15 +293,15 @@ export default function SystemRequirementsSpec() {
                         <td className="border border-slate-300 p-2"><Badge className="bg-orange-600">High</Badge></td>
                         <td className="border border-slate-300 p-2">Audit trail required</td>
                       </tr>
-                    </tbody>
-                  </table>
+                    </VirtualizedTableBody>
+                  </VirtualizedTable>
                 </div>
 
                 {/* FR-COMPLIANCE */}
                 <div className="border-l-4 border-red-600 pl-4">
-                  <h3 className="text-lg font-bold text-red-900">FR-COMP: Compliance Module</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-red-900">FR-COMP: Compliance Module</h3>
                   
-                  <table className="w-full mt-4 border-collapse border border-slate-300 text-sm">
+                  <VirtualizedTable className="w-full mt-4 border-collapse border border-slate-300 text-sm">
                     <thead>
                       <tr className="bg-red-50">
                         <th className="border border-slate-300 p-2">ID</th>
@@ -309,7 +310,7 @@ export default function SystemRequirementsSpec() {
                         <th className="border border-slate-300 p-2">Validation</th>
                       </tr>
                     </thead>
-                    <tbody>
+                    <VirtualizedTableBody>
                       <tr>
                         <td className="border border-slate-300 p-2">FR-COMP-001</td>
                         <td className="border border-slate-300 p-2">System shall verify carrier MC/DOT authority status</td>
@@ -340,15 +341,15 @@ export default function SystemRequirementsSpec() {
                         <td className="border border-slate-300 p-2"><Badge className="bg-orange-600">High</Badge></td>
                         <td className="border border-slate-300 p-2">Fraud score 0-100</td>
                       </tr>
-                    </tbody>
-                  </table>
+                    </VirtualizedTableBody>
+                  </VirtualizedTable>
                 </div>
 
                 {/* FR-FINANCE */}
                 <div className="border-l-4 border-green-600 pl-4">
-                  <h3 className="text-lg font-bold text-green-900">FR-FIN: Financial Module</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-green-900">FR-FIN: Financial Module</h3>
                   
-                  <table className="w-full mt-4 border-collapse border border-slate-300 text-sm">
+                  <VirtualizedTable className="w-full mt-4 border-collapse border border-slate-300 text-sm">
                     <thead>
                       <tr className="bg-green-50">
                         <th className="border border-slate-300 p-2">ID</th>
@@ -357,7 +358,7 @@ export default function SystemRequirementsSpec() {
                         <th className="border border-slate-300 p-2">Validation</th>
                       </tr>
                     </thead>
-                    <tbody>
+                    <VirtualizedTableBody>
                       <tr>
                         <td className="border border-slate-300 p-2">FR-FIN-001</td>
                         <td className="border border-slate-300 p-2">System shall generate invoices from delivered loads</td>
@@ -382,15 +383,15 @@ export default function SystemRequirementsSpec() {
                         <td className="border border-slate-300 p-2"><Badge className="bg-yellow-600">Medium</Badge></td>
                         <td className="border border-slate-300 p-2">Bi-directional sync</td>
                       </tr>
-                    </tbody>
-                  </table>
+                    </VirtualizedTableBody>
+                  </VirtualizedTable>
                 </div>
 
                 {/* FR-SYNC */}
                 <div className="border-l-4 border-purple-600 pl-4">
-                  <h3 className="text-lg font-bold text-purple-900">FR-SYNC: Bidirectional Sync Module</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-purple-900">FR-SYNC: Bidirectional Sync Module</h3>
                   
-                  <table className="w-full mt-4 border-collapse border border-slate-300 text-sm">
+                  <VirtualizedTable className="w-full mt-4 border-collapse border border-slate-300 text-sm">
                     <thead>
                       <tr className="bg-purple-50">
                         <th className="border border-slate-300 p-2">ID</th>
@@ -399,7 +400,7 @@ export default function SystemRequirementsSpec() {
                         <th className="border border-slate-300 p-2">Validation</th>
                       </tr>
                     </thead>
-                    <tbody>
+                    <VirtualizedTableBody>
                       <tr>
                         <td className="border border-slate-300 p-2">FR-SYNC-001</td>
                         <td className="border border-slate-300 p-2">System shall sync Load, Driver, Document, ComplianceItem between TMS-A and TMS-B</td>
@@ -424,8 +425,8 @@ export default function SystemRequirementsSpec() {
                         <td className="border border-slate-300 p-2"><Badge className="bg-orange-600">High</Badge></td>
                         <td className="border border-slate-300 p-2">Configurable interval</td>
                       </tr>
-                    </tbody>
-                  </table>
+                    </VirtualizedTableBody>
+                  </VirtualizedTable>
                 </div>
 
               </CardContent>
@@ -527,10 +528,10 @@ export default function SystemRequirementsSpec() {
               </CardHeader>
               <CardContent className="space-y-6">
 
-                <h3 className="font-bold text-lg">4.1 Core Entities</h3>
+                <h3 className="text-lg font-semibold leading-snug">4.1 Core Entities</h3>
                 
                 <div className="overflow-x-auto">
-                  <table className="w-full border-collapse border border-slate-300 text-sm">
+                  <VirtualizedTable className="w-full border-collapse border border-slate-300 text-sm">
                     <thead>
                       <tr className="bg-slate-100">
                         <th className="border border-slate-300 p-2">Entity</th>
@@ -539,7 +540,7 @@ export default function SystemRequirementsSpec() {
                         <th className="border border-slate-300 p-2">Sync Fields</th>
                       </tr>
                     </thead>
-                    <tbody>
+                    <VirtualizedTableBody>
                       <tr>
                         <td className="border border-slate-300 p-2 font-bold">Load</td>
                         <td className="border border-slate-300 p-2">load_number, status, pickup_location, dropoff_location, customer_rate, carrier_pay</td>
@@ -582,11 +583,11 @@ export default function SystemRequirementsSpec() {
                         <td className="border border-slate-300 p-2">→ Any entity</td>
                         <td className="border border-slate-300 p-2">N/A (audit only)</td>
                       </tr>
-                    </tbody>
-                  </table>
+                    </VirtualizedTableBody>
+                  </VirtualizedTable>
                 </div>
 
-                <h3 className="font-bold text-lg mt-8">4.2 Entity Relationship Diagram</h3>
+                <h3 className="text-lg font-semibold leading-snug mt-8">4.2 Entity Relationship Diagram</h3>
                 <div className="bg-slate-50 p-6 rounded-lg font-mono text-xs overflow-x-auto">
                   <pre>{`
 ┌─────────────┐     ┌─────────────┐     ┌─────────────┐
@@ -620,8 +621,8 @@ export default function SystemRequirementsSpec() {
               </CardHeader>
               <CardContent className="space-y-6">
 
-                <h3 className="font-bold text-lg">5.1 Authentication & Authorization</h3>
-                <table className="w-full border-collapse border border-slate-300 text-sm">
+                <h3 className="text-lg font-semibold leading-snug">5.1 Authentication & Authorization</h3>
+                <VirtualizedTable className="w-full border-collapse border border-slate-300 text-sm">
                   <thead>
                     <tr className="bg-slate-100">
                       <th className="border border-slate-300 p-2">Role</th>
@@ -630,7 +631,7 @@ export default function SystemRequirementsSpec() {
                       <th className="border border-slate-300 p-2">Permissions</th>
                     </tr>
                   </thead>
-                  <tbody>
+                  <VirtualizedTableBody>
                     <tr>
                       <td className="border border-slate-300 p-2">Admin</td>
                       <td className="border border-slate-300 p-2">Full</td>
@@ -661,10 +662,10 @@ export default function SystemRequirementsSpec() {
                       <td className="border border-slate-300 p-2">Finance only</td>
                       <td className="border border-slate-300 p-2">Invoicing, settlements, reports</td>
                     </tr>
-                  </tbody>
-                </table>
+                  </VirtualizedTableBody>
+                </VirtualizedTable>
 
-                <h3 className="font-bold text-lg mt-6">5.2 Data Classification</h3>
+                <h3 className="text-lg font-semibold leading-snug mt-6">5.2 Data Classification</h3>
                 <div className="grid md:grid-cols-3 gap-4">
                   <div className="p-4 bg-red-50 rounded-lg border-2 border-red-200">
                     <h4 className="font-bold text-red-900">🔴 Confidential</h4>

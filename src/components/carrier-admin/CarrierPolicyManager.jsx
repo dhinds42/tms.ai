@@ -68,7 +68,7 @@ export default function CarrierPolicyManager({ carrierId }) {
     };
 
     return (
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="p-4 space-y-4">
         <div className="flex items-center justify-between">
           <Label>Feature Enabled</Label>
           <Switch
@@ -190,7 +190,7 @@ export default function CarrierPolicyManager({ carrierId }) {
                 <Card key={feature.key} className="border border-slate-200">
                   <CardContent className="p-4">
                     <div className="flex justify-between items-start mb-2">
-                      <h3 className="font-semibold text-slate-900">{feature.label}</h3>
+                      <h3 className="text-lg font-semibold leading-snug text-slate-900">{feature.label}</h3>
                       {policy ? (
                         policy.enabled ? (
                           <Badge className="bg-green-500">Enabled</Badge>

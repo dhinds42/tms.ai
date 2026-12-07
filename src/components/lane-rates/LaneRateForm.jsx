@@ -72,17 +72,17 @@ export default function LaneRateForm({ onClose, isBroker }) {
       <CardHeader className="border-b border-slate-200">
         <div className="flex items-center justify-between">
           <CardTitle>Create New Lane Rate</CardTitle>
-          <Button variant="ghost" size="icon" onClick={onClose}>
+          <Button aria-label="Close" variant="ghost" size="icon" onClick={onClose}>
             <X className="w-5 h-5" />
           </Button>
         </div>
       </CardHeader>
       <CardContent className="p-6">
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="p-4 space-y-6">
           
           {/* Origin */}
           <div>
-            <h3 className="font-semibold text-slate-900 mb-3">Origin</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-3">Origin</h3>
             <div className="grid grid-cols-3 gap-4">
               <div>
                 <Label>City *</Label>
@@ -113,7 +113,7 @@ export default function LaneRateForm({ onClose, isBroker }) {
 
           {/* Destination */}
           <div>
-            <h3 className="font-semibold text-slate-900 mb-3">Destination</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-3">Destination</h3>
             <div className="grid grid-cols-3 gap-4">
               <div>
                 <Label>City *</Label>
@@ -155,7 +155,7 @@ export default function LaneRateForm({ onClose, isBroker }) {
           {/* Rates (Broker Only) */}
           {isBroker && (
             <div className="p-4 bg-purple-50 border-2 border-purple-200 rounded-lg">
-              <h3 className="font-semibold text-purple-900 mb-3">🔐 Broker-Only Rates</h3>
+              <h3 className="text-lg font-semibold leading-snug text-purple-900 mb-3">🔐 Broker-Only Rates</h3>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label>Customer Rate</Label>

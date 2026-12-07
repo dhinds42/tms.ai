@@ -138,7 +138,7 @@ export default function QuoteForm({ quote, onSave, onClose, isLoading }) {
           {/* Locations */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="p-4 bg-emerald-50 rounded-lg border border-emerald-200">
-              <h3 className="font-semibold text-emerald-900 mb-3">Pickup Location *</h3>
+              <h3 className="text-lg font-semibold leading-snug text-emerald-900 mb-3">Pickup Location *</h3>
               <div className="space-y-3">
                 <Input
                   placeholder="City"
@@ -169,7 +169,7 @@ export default function QuoteForm({ quote, onSave, onClose, isLoading }) {
             </div>
 
             <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
-              <h3 className="font-semibold text-blue-900 mb-3">Delivery Location *</h3>
+              <h3 className="text-lg font-semibold leading-snug text-blue-900 mb-3">Delivery Location *</h3>
               <div className="space-y-3">
                 <Input
                   placeholder="City"

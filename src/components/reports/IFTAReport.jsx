@@ -1,3 +1,4 @@
+import { Table as VirtualizedTable, TableBody as VirtualizedTableBody } from '@/components/ui/table';
 import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -92,7 +93,7 @@ export default function IFTAReport({ loads, drivers, ownerOperators, isLoading }
           <div className="flex items-start gap-3">
             <AlertTriangle className="w-6 h-6 text-amber-700 flex-shrink-0 mt-1" />
             <div>
-              <h3 className="font-bold text-amber-900 mb-2">IFTA Reporting Notice</h3>
+              <h3 className="text-lg font-semibold leading-snug text-amber-900 mb-2">IFTA Reporting Notice</h3>
               <p className="text-sm text-amber-800">
                 This IFTA report is generated based on load data and estimated mileage per state. 
                 For accurate IFTA filing, please verify actual mileage using GPS/ELD data and 
@@ -186,7 +187,7 @@ export default function IFTAReport({ loads, drivers, ownerOperators, isLoading }
         </CardHeader>
         <CardContent>
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <VirtualizedTable className="w-full text-sm">
               <thead className="bg-slate-50 border-b-2 border-slate-200">
                 <tr>
                   <th className="text-left p-3 font-semibold">State</th>
@@ -197,7 +198,7 @@ export default function IFTAReport({ loads, drivers, ownerOperators, isLoading }
                   <th className="text-right p-3 font-semibold">Tax Owed</th>
                 </tr>
               </thead>
-              <tbody>
+              <VirtualizedTableBody>
                 {iftaList.map((state, idx) => (
                   <tr key={idx} className="border-b border-slate-100 hover:bg-slate-50">
                     <td className="p-3 font-bold">{state.state}</td>
@@ -208,7 +209,7 @@ export default function IFTAReport({ loads, drivers, ownerOperators, isLoading }
                     <td className="p-3 text-right font-bold text-red-600">${state.taxOwed.toFixed(2)}</td>
                   </tr>
                 ))}
-              </tbody>
+              </VirtualizedTableBody>
               <tfoot className="bg-slate-50 border-t-2 border-slate-200">
                 <tr>
                   <td className="p-3 font-bold">TOTAL</td>
@@ -221,7 +222,7 @@ export default function IFTAReport({ loads, drivers, ownerOperators, isLoading }
                   <td className="p-3 text-right font-bold text-red-600 text-lg">${totalTax.toFixed(2)}</td>
                 </tr>
               </tfoot>
-            </table>
+            </VirtualizedTable>
           </div>
         </CardContent>
       </Card>

@@ -15,7 +15,7 @@ export default function DelayAlerts({ loads, drivers }) {
               <Clock className="w-6 h-6 text-emerald-600" />
             </div>
             <div>
-              <h3 className="font-semibold text-emerald-900">All Loads On Track</h3>
+              <h3 className="text-lg font-semibold leading-snug text-emerald-900">All Loads On Track</h3>
               <p className="text-sm text-emerald-700 mt-1">
                 No delay risks detected at this time
               </p>

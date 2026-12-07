@@ -1,3 +1,4 @@
+import { Table as VirtualizedTable, TableBody as VirtualizedTableBody } from '@/components/ui/table';
 import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -178,7 +179,7 @@ export default function CommissionsReport({ loads, drivers, ownerOperators, isLo
         </CardHeader>
         <CardContent>
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <VirtualizedTable className="w-full text-sm">
               <thead className="bg-slate-50 border-b-2 border-slate-200">
                 <tr>
                   <th className="text-left p-3 font-semibold">Name</th>
@@ -189,7 +190,7 @@ export default function CommissionsReport({ loads, drivers, ownerOperators, isLo
                   <th className="text-right p-3 font-semibold">Commission</th>
                 </tr>
               </thead>
-              <tbody>
+              <VirtualizedTableBody>
                 {commissionsList.map((c, idx) => (
                   <tr key={idx} className="border-b border-slate-100 hover:bg-slate-50">
                     <td className="p-3 font-semibold">{c.name}</td>
@@ -204,14 +205,14 @@ export default function CommissionsReport({ loads, drivers, ownerOperators, isLo
                     <td className="p-3 text-right font-bold text-emerald-600">${c.commission.toLocaleString()}</td>
                   </tr>
                 ))}
-              </tbody>
+              </VirtualizedTableBody>
               <tfoot className="bg-slate-50 border-t-2 border-slate-200">
                 <tr>
                   <td className="p-3 font-bold" colSpan="5">TOTAL</td>
                   <td className="p-3 text-right font-bold text-emerald-600 text-lg">${totalCommissions.toLocaleString()}</td>
                 </tr>
               </tfoot>
-            </table>
+            </VirtualizedTable>
           </div>
         </CardContent>
       </Card>

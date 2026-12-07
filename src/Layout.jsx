@@ -1375,7 +1375,7 @@ function LayoutContent({ children, currentPageName }) {
                 <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-emerald-500 rounded-full border-2 border-white"></div>
               </div>
               <div>
-                <h2 className="font-bold text-slate-900 text-lg">TMS.ai</h2>
+                <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900">TMS.ai</h2>
                 <p className="text-xs text-slate-500">AI-Native Logistics</p>
               </div>
             </div>
@@ -1454,7 +1454,7 @@ function LayoutContent({ children, currentPageName }) {
           </SidebarContent>
         </Sidebar>
 
-        <main className="flex-1 flex flex-col overflow-hidden">
+        <main id="main" tabIndex={-1} className="flex-1 flex flex-col overflow-hidden">
           {/* Mobile header */}
           <header className="bg-white border-b border-slate-200 px-6 py-4 md:hidden">
             <div className="flex items-center justify-between">
@@ -1463,7 +1463,7 @@ function LayoutContent({ children, currentPageName }) {
                 <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
                   <Radio className="w-5 h-5 text-white" />
                 </div>
-                <h1 className="text-lg font-bold text-slate-900">TMS.ai</h1>
+                <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight text-slate-900">TMS.ai</h1>
               </div>
               <div className="flex items-center gap-2">
                 <button

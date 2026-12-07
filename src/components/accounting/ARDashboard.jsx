@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -228,7 +229,7 @@ export default function ARDashboard({ loads, shippers, operatingMode }) {
             <div className="flex-1">
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
-                <Input
+                <DebouncedSearchInput
                   placeholder="Search invoices..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
@@ -321,7 +322,7 @@ export default function ARDashboard({ loads, shippers, operatingMode }) {
                           <DollarSign className="w-3 h-3 mr-1" />
                           Record
                         </Button>
-                        <Button 
+                        <Button aria-label="Charge credit card"
                           onClick={() => handleChargeCreditCard(invoice.id)}
                           size="sm"
                           variant="outline"

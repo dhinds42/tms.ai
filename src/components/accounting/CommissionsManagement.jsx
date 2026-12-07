@@ -1,3 +1,5 @@
+import FocusManagedDialog from '@/components/ui/FocusManagedDialog';
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -138,10 +140,10 @@ export default function CommissionsManagement({ loads, drivers, carriers, operat
     };
 
     return (
-      <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
+      <FocusManagedDialog title="Add New Commission" onClose={() => setShowAddModal(false)}><div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
         <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full my-8">
           <div className="sticky top-0 bg-white border-b border-slate-200 p-6 flex items-center justify-between rounded-t-2xl z-10">
-            <h2 className="text-2xl font-bold text-slate-900">Add New Commission</h2>
+            <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900">Add New Commission</h2>
             <button onClick={() => setShowAddModal(false)} className="p-2 hover:bg-slate-100 rounded-lg">
               ✕
             </button>
@@ -316,7 +318,7 @@ export default function CommissionsManagement({ loads, drivers, carriers, operat
 
           </div>
         </div>
-      </div>
+      </div></FocusManagedDialog>
     );
   };
 
@@ -455,10 +457,10 @@ export default function CommissionsManagement({ loads, drivers, carriers, operat
                         </div>
                       </div>
                       <div className="flex gap-1">
-                        <Button size="sm" variant="outline">
+                        <Button aria-label="Edit" size="sm" variant="outline">
                           <Edit className="w-3 h-3" />
                         </Button>
-                        <Button size="sm" variant="outline" className="text-red-600 border-red-300">
+                        <Button aria-label="Delete" size="sm" variant="outline" className="text-red-600 border-red-300">
                           <Trash2 className="w-3 h-3" />
                         </Button>
                       </div>
@@ -479,7 +481,7 @@ export default function CommissionsManagement({ loads, drivers, carriers, operat
             <CardContent>
               <div className="relative mb-6">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
-                <Input
+                <DebouncedSearchInput
                   placeholder="Search by sales rep or customer..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}

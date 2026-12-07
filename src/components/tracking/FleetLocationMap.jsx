@@ -33,7 +33,7 @@ export default function FleetLocationMap({ loads, drivers, eldData, operatingMod
           <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-blue-50 to-slate-100">
             <div className="text-center">
               <MapPin className="w-16 h-16 text-blue-600 mx-auto mb-4" />
-              <h3 className="text-xl font-bold text-slate-900 mb-2">Interactive Fleet Map</h3>
+              <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">Interactive Fleet Map</h3>
               <p className="text-slate-600 max-w-md">
                 In production, integrate with Google Maps API or Mapbox to display real-time truck locations,
                 routes, and geofencing zones.
@@ -55,7 +55,7 @@ export default function FleetLocationMap({ loads, drivers, eldData, operatingMod
 
         {/* Active Trucks List */}
         <div>
-          <h3 className="font-bold text-slate-900 mb-4">Active Trucks</h3>
+          <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4">Active Trucks</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {loads.map((load, idx) => {
               const eld = eldData[idx];

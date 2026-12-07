@@ -17,7 +17,7 @@ export default function ContractLibrary({ contracts, onGenerate, onAnalyze }) {
     return (
       <div className="text-center py-12">
         <FileText className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-        <h3 className="text-lg font-semibold text-slate-900 mb-2">No Contracts Yet</h3>
+        <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">No Contracts Yet</h3>
         <p className="text-slate-600 mb-6">Generate your first AI-powered contract</p>
         <Button
           onClick={() => onGenerate(null)}

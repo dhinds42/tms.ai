@@ -1,3 +1,4 @@
+import { Table as VirtualizedTable, TableBody as VirtualizedTableBody } from '@/components/ui/table';
 import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -283,7 +284,7 @@ export default function ARAPReport({ loads, shippers, carriers, isLoading, opera
         </CardHeader>
         <CardContent>
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <VirtualizedTable className="w-full text-sm">
               <thead className="bg-slate-50 border-b-2 border-slate-200">
                 <tr>
                   <th className="text-left p-3 font-semibold">Customer</th>
@@ -295,7 +296,7 @@ export default function ARAPReport({ loads, shippers, carriers, isLoading, opera
                   <th className="text-center p-3 font-semibold">Days</th>
                 </tr>
               </thead>
-              <tbody>
+              <VirtualizedTableBody>
                 {arLoads.slice(0, 50).map(load => {
                   const shipper = shippers.find(s => s.id === load.shipper_id);
                   const daysOverdue = load.invoice_due_date ? 
@@ -333,8 +334,8 @@ export default function ARAPReport({ loads, shippers, carriers, isLoading, opera
                     </tr>
                   );
                 })}
-              </tbody>
-            </table>
+              </VirtualizedTableBody>
+            </VirtualizedTable>
             {arLoads.length > 50 && (
               <p className="text-center text-sm text-slate-500 mt-4">
                 Showing first 50 of {arLoads.length} AR items. Export to CSV for full report.

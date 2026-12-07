@@ -70,7 +70,7 @@ export default function WorkflowAutomation() {
         
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-purple-900 to-indigo-900 bg-clip-text text-transparent">
+            <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-purple-900 to-indigo-900 bg-clip-text text-transparent">
               Workflow Automation
             </h1>
             <p className="text-slate-600 mt-2">Automated triggers, notifications, and business rules</p>

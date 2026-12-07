@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { useScopedEntity } from "@/components/shared/hooks";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -29,7 +30,7 @@ export default function OwnerOperatorCompliance() {
           <Card className="border-2 border-red-300 bg-red-50">
             <CardContent className="p-12 text-center">
               <AlertTriangle className="w-16 h-16 text-red-600 mx-auto mb-4" />
-              <h2 className="text-2xl font-bold text-red-900 mb-2">Carrier Mode Required</h2>
+              <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-red-900 mb-2">Carrier Mode Required</h2>
               <p className="text-red-700">Owner Operator Compliance is only available in Carrier Mode.</p>
             </CardContent>
           </Card>
@@ -132,7 +133,7 @@ export default function OwnerOperatorCompliance() {
         <div className="bg-white rounded-2xl shadow-xl p-6 border border-slate-200">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
-            <Input
+            <DebouncedSearchInput
               placeholder="Search owner operators by name, company, or CDL..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -157,7 +158,7 @@ export default function OwnerOperatorCompliance() {
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-2">
-                          <h3 className="text-lg font-bold text-slate-900">{ownerOp.full_name}</h3>
+                          <h3 className="text-lg font-semibold leading-snug text-slate-900">{ownerOp.full_name}</h3>
                           <Badge className={status.color}>{status.label}</Badge>
                         </div>
                         {ownerOp.company_name && (

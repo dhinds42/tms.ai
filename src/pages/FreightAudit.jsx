@@ -1,3 +1,5 @@
+import { Table as VirtualizedTable, TableBody as VirtualizedTableBody } from '@/components/ui/table';
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -88,7 +90,7 @@ export default function FreightAudit() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold bg-gradient-to-r from-slate-900 via-emerald-900 to-green-900 bg-clip-text text-transparent">
+            <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-emerald-900 to-green-900 bg-clip-text text-transparent">
               Freight Audit & Payment
             </h1>
             <p className="text-slate-600 mt-2">Invoice auditing and automated payment processing</p>
@@ -156,7 +158,7 @@ export default function FreightAudit() {
             <div className="flex flex-col md:flex-row gap-4 mb-4">
               <div className="flex-1 relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
-                <Input
+                <DebouncedSearchInput
                   placeholder="Search by load # or carrier..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
@@ -179,7 +181,7 @@ export default function FreightAudit() {
         <Card className="border-0 shadow-xl">
           <CardContent className="p-0">
             <div className="overflow-x-auto">
-              <table className="w-full">
+              <VirtualizedTable className="w-full">
                 <thead className="bg-slate-50 border-b border-slate-200">
                   <tr>
                     <th className="px-6 py-4 text-left text-xs font-semibold text-slate-600 uppercase">Load #</th>
@@ -190,7 +192,7 @@ export default function FreightAudit() {
                     <th className="px-6 py-4 text-left text-xs font-semibold text-slate-600 uppercase">Actions</th>
                   </tr>
                 </thead>
-                <tbody>
+                <VirtualizedTableBody>
                   {filteredAudits.map((audit) => (
                     <tr key={audit.id} className="border-b border-slate-100 hover:bg-slate-50">
                       <td className="px-6 py-4">
@@ -236,8 +238,8 @@ export default function FreightAudit() {
                       </td>
                     </tr>
                   ))}
-                </tbody>
-              </table>
+                </VirtualizedTableBody>
+              </VirtualizedTable>
             </div>
           </CardContent>
         </Card>

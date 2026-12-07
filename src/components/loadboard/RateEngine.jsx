@@ -183,7 +183,7 @@ Provide realistic, market-based pricing that balances competitiveness with profi
             <div className="flex items-start gap-3">
               <AlertTriangle className="w-5 h-5 text-red-600 mt-0.5" />
               <div>
-                <h3 className="font-semibold text-red-900 mb-1">Analysis Error</h3>
+                <h3 className="text-lg font-semibold leading-snug text-red-900 mb-1">Analysis Error</h3>
                 <p className="text-sm text-red-700">{error}</p>
               </div>
             </div>
@@ -198,7 +198,7 @@ Provide realistic, market-based pricing that balances competitiveness with profi
               <div className="flex items-start gap-3 mb-4">
                 <CheckCircle className="w-6 h-6 text-emerald-600 mt-0.5" />
                 <div className="flex-1">
-                  <h3 className="font-semibold text-slate-900 text-lg mb-1">Recommended Pricing</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-1">Recommended Pricing</h3>
                   <p className="text-sm text-slate-600">Optimized for competitive margin</p>
                 </div>
                 <Badge variant="outline" className={getConfidenceColor(rateAnalysis.rate_confidence)}>

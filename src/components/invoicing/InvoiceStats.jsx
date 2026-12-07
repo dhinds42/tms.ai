@@ -1,10 +1,11 @@
+import EmptyState from '@/components/design-system/EmptyState';
 import React from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { DollarSign, Clock, CheckCircle, TrendingUp } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { differenceInDays } from "date-fns";
 
-export default function InvoiceStats({ loads, isLoading }) {
+export default function InvoiceStats({ loads = [], isLoading, onCreate }) {
   if (isLoading) {
     return (
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
@@ -19,6 +20,7 @@ export default function InvoiceStats({ loads, isLoading }) {
     );
   }
 
+  if (!loads.length) return <EmptyState icon={DollarSign} title="No invoices yet" description="Create an invoice from a delivered load." action={{ label: 'Create Invoice', onClick: onCreate }} />;
   const totalInvoiced = loads.reduce((sum, l) => sum + (l.customer_rate || 0), 0);
   const totalPaid = loads
     .filter(l => l.invoice_status === 'paid')

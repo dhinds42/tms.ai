@@ -117,7 +117,7 @@ function TestCard({ campaign, completed = false }) {
       <div className="flex items-start justify-between mb-3">
         <div className="flex-1">
           <div className="flex items-center gap-3 mb-2">
-            <h3 className="font-semibold text-slate-900">{campaign.campaign_name}</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900">{campaign.campaign_name}</h3>
             <Badge className={`${statusColors[campaign.status]} text-white capitalize`}>
               {campaign.status}
             </Badge>
@@ -164,7 +164,7 @@ function TestCard({ campaign, completed = false }) {
         <div className="flex gap-2">
           {!completed && (
             <>
-              <Button variant="outline" size="sm">
+              <Button aria-label="Pause" variant="outline" size="sm">
                 <Pause className="w-4 h-4" />
               </Button>
               <Button variant="outline" size="sm">

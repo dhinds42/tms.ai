@@ -123,7 +123,7 @@ export default function InsuranceWarnings({ carriers, loads, warnings, operating
                   <div className="flex items-start justify-between mb-4">
                     <div>
                       <div className="flex items-center gap-3 mb-2">
-                        <h3 className="text-xl font-bold text-slate-900">{carrier.company_name}</h3>
+                        <h3 className="text-lg font-semibold leading-snug text-slate-900">{carrier.company_name}</h3>
                         <Badge className={`bg-${status.color}-100 text-${status.color}-800`}>
                           <StatusIcon className="w-4 h-4 mr-2" />
                           {status.status.toUpperCase()}
@@ -186,7 +186,7 @@ export default function InsuranceWarnings({ carriers, loads, warnings, operating
           {warnings.length === 0 && (
             <div className="text-center py-12">
               <Shield className="w-16 h-16 text-emerald-300 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-slate-900 mb-2">All Clear!</h3>
+              <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">All Clear!</h3>
               <p className="text-slate-600">No insurance warnings at this time</p>
             </div>
           )}

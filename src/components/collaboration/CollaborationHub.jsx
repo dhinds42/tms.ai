@@ -54,7 +54,7 @@ export default function CollaborationHub({ entityType, entityId }) {
             onChange={(e) => setNewMessage(e.target.value)}
             onKeyPress={(e) => e.key === 'Enter' && handleSend()}
           />
-          <Button onClick={handleSend} size="sm">
+          <Button aria-label="Send" onClick={handleSend} size="sm">
             <Send className="w-4 h-4" />
           </Button>
         </div>

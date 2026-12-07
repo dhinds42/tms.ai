@@ -1,3 +1,4 @@
+import { Table as VirtualizedTable, TableBody as VirtualizedTableBody } from '@/components/ui/table';
 import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -153,7 +154,7 @@ export default function LaneReport({ loads, isLoading, operatingMode }) {
         </CardHeader>
         <CardContent>
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <VirtualizedTable className="w-full text-sm">
               <thead className="bg-slate-50 border-b-2 border-slate-200">
                 <tr>
                   <th className="text-left p-3 font-semibold">Origin</th>
@@ -166,7 +167,7 @@ export default function LaneReport({ loads, isLoading, operatingMode }) {
                   <th className="text-center p-3 font-semibold">Performance</th>
                 </tr>
               </thead>
-              <tbody>
+              <VirtualizedTableBody>
                 {laneList.map((lane, idx) => (
                   <tr key={idx} className="border-b border-slate-100 hover:bg-slate-50">
                     <td className="p-3 font-medium text-xs">{lane.origin}</td>
@@ -187,8 +188,8 @@ export default function LaneReport({ loads, isLoading, operatingMode }) {
                     </td>
                   </tr>
                 ))}
-              </tbody>
-            </table>
+              </VirtualizedTableBody>
+            </VirtualizedTable>
           </div>
         </CardContent>
       </Card>

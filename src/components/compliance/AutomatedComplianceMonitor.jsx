@@ -177,7 +177,7 @@ export default function AutomatedComplianceMonitor() {
         {alerts.length === 0 && (
           <div className="p-8 text-center">
             <CheckCircle className="w-16 h-16 text-emerald-600 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-emerald-900 mb-2">All Compliant</h3>
+            <h3 className="text-lg font-semibold leading-snug text-emerald-900 mb-2">All Compliant</h3>
             <p className="text-emerald-700">No compliance issues detected</p>
           </div>
         )}

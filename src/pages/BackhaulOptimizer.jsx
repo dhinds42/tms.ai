@@ -125,7 +125,7 @@ Return top 3 backhaul matches with:
           <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-cyan-600 to-blue-600 rounded-2xl mb-4 shadow-lg shadow-cyan-500/30">
             <Navigation className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-cyan-900 to-blue-900 bg-clip-text text-transparent mb-2">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-cyan-900 to-blue-900 bg-clip-text text-transparent mb-2">
             AI Backhaul Optimizer
           </h1>
           <p className="text-slate-600 text-lg">
@@ -184,7 +184,7 @@ Return top 3 backhaul matches with:
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="font-semibold text-slate-900 text-lg">Find Backhaul Opportunities</h3>
+                <h3 className="text-lg font-semibold leading-snug text-slate-900">Find Backhaul Opportunities</h3>
                 <p className="text-sm text-slate-600 mt-1">
                   AI will analyze delivery locations and find optimal backhaul loads
                 </p>

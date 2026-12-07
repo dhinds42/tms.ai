@@ -72,13 +72,13 @@ export default function FormTemplateEditor({ template, onClose }) {
       <CardHeader className="border-b border-slate-200">
         <div className="flex items-center justify-between">
           <CardTitle>Create Form Template</CardTitle>
-          <Button variant="ghost" size="icon" onClick={onClose}>
+          <Button aria-label="Close" variant="ghost" size="icon" onClick={onClose}>
             <X className="w-5 h-5" />
           </Button>
         </div>
       </CardHeader>
       <CardContent className="p-6">
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="p-4 space-y-6">
           
           <div className="grid grid-cols-2 gap-4">
             <div>
@@ -171,7 +171,7 @@ export default function FormTemplateEditor({ template, onClose }) {
                     <p className="font-semibold text-sm">{field.field_name}</p>
                     <p className="text-xs text-slate-600">{field.field_type} {field.required && '(required)'}</p>
                   </div>
-                  <Button
+                  <Button aria-label="Delete"
                     type="button"
                     variant="ghost"
                     size="sm"

@@ -64,7 +64,7 @@ export default function TMSBCompliance() {
         <div className="bg-gradient-to-r from-emerald-600 to-teal-600 rounded-2xl p-8 text-white">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl md:text-4xl font-bold">My Compliance</h1>
+              <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight">My Compliance</h1>
               <p className="text-emerald-100 mt-2">Driver Compliance Portal</p>
               {driver && <p className="text-sm mt-1">{driver.first_name} {driver.last_name} - CDL: {driver.cdl_number}</p>}
             </div>
@@ -130,7 +130,7 @@ export default function TMSBCompliance() {
               <div className="flex items-start gap-3">
                 <AlertTriangle className="w-6 h-6 text-red-600 mt-1" />
                 <div className="flex-1">
-                  <h3 className="font-bold text-red-900 mb-2">Action Required: Expired Documents</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-red-900 mb-2">Action Required: Expired Documents</h3>
                   <p className="text-sm text-red-800 mb-3">
                     You have {expiredItems.length} expired compliance item(s). Please update immediately to maintain your active status.
                   </p>

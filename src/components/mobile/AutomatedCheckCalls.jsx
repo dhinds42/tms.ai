@@ -211,7 +211,7 @@ export default function AutomatedCheckCalls({ driverId, loadId }) {
                 <Zap className="w-6 h-6 text-white" />
               </div>
               <div className="flex-1">
-                <h3 className="font-bold text-blue-900">Geofence Alert</h3>
+                <h3 className="text-lg font-semibold leading-snug text-blue-900">Geofence Alert</h3>
                 <p className="text-sm text-blue-700">{geofenceTrigger.message}</p>
               </div>
               <Button

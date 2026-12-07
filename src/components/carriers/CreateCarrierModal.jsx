@@ -1,3 +1,4 @@
+import FocusManagedDialog from '@/components/ui/FocusManagedDialog';
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -54,16 +55,16 @@ export default function CreateCarrierModal({ carrier, onSave, onClose, isLoading
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
+    <FocusManagedDialog title="Create Carrier" onClose={onClose}><div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
       <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full my-8">
         <div className="sticky top-0 bg-white border-b border-slate-200 p-6 flex items-center justify-between rounded-t-2xl z-10">
-          <h2 className="text-2xl font-bold text-slate-900">
+          <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900">
             {carrier ? 'Edit Carrier' : 'Add New Carrier'}
           </h2>
           <button onClick={onClose} className="p-2 hover:bg-slate-100 rounded-lg">✕</button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6">
+        <form onSubmit={handleSubmit} className="p-4">
           <Tabs value={activeTab} onValueChange={setActiveTab}>
             <TabsList className="mb-6">
               <TabsTrigger value="basic">Basic Info</TabsTrigger>
@@ -162,7 +163,7 @@ export default function CreateCarrierModal({ carrier, onSave, onClose, isLoading
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex items-center gap-2">
                       <CheckCircle className="w-5 h-5 text-emerald-600" />
-                      <h3 className="font-bold text-emerald-900">Validated Terminal Address</h3>
+                      <h3 className="text-lg font-semibold leading-snug text-emerald-900">Validated Terminal Address</h3>
                     </div>
                     {formData.address.dpvConfirmed && (
                       <Badge className="bg-blue-100 text-blue-800">DPV ✓</Badge>
@@ -330,6 +331,6 @@ export default function CreateCarrierModal({ carrier, onSave, onClose, isLoading
           )}
         </form>
       </div>
-    </div>
+    </div></FocusManagedDialog>
   );
 }

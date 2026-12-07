@@ -1,3 +1,4 @@
+import LoadingSkeleton from '@/components/design-system/LoadingSkeleton';
 import React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -7,12 +8,7 @@ import { Clock, CheckCircle, XCircle, Eye, AlertTriangle } from "lucide-react";
 export default function OnboardingQueue({ carriers, isLoading, onApprove, onReject, onViewDetails }) {
   if (isLoading) {
     return (
-      <Card className="border-0 shadow-xl bg-white">
-        <CardContent className="p-12 text-center">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mb-4"></div>
-          <p className="text-slate-600">Loading carriers...</p>
-        </CardContent>
-      </Card>
+      <LoadingSkeleton />
     );
   }
 
@@ -27,7 +23,7 @@ export default function OnboardingQueue({ carriers, isLoading, onApprove, onReje
         </CardHeader>
         <CardContent className="p-12 text-center">
           <CheckCircle className="w-16 h-16 text-emerald-600 mx-auto mb-4" />
-          <h3 className="text-xl font-semibold text-slate-900 mb-2">All Caught Up!</h3>
+          <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">All Caught Up!</h3>
           <p className="text-slate-600">No carriers pending approval at this time</p>
         </CardContent>
       </Card>

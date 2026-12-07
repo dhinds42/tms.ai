@@ -1,0 +1,70 @@
+[
+  {
+    "file": "src/pages/CustomerManagement.jsx",
+    "replacements": 1
+  },
+  {
+    "file": "src/pages/LTLManagement.jsx",
+    "replacements": 1
+  },
+  {
+    "file": "src/pages/LoadTemplates.jsx",
+    "replacements": 1
+  },
+  {
+    "file": "src/pages/OpendockLoadBrowser.jsx",
+    "replacements": 1
+  },
+  {
+    "file": "src/pages/PolicyAlertsManagement.jsx",
+    "replacements": 1
+  },
+  {
+    "file": "src/pages/ProspectIntake.jsx",
+    "replacements": 1
+  },
+  {
+    "file": "src/pages/SyncDashboard.jsx",
+    "replacements": 1
+  },
+  {
+    "file": "src/pages/TripPlanner.jsx",
+    "replacements": 1
+  },
+  {
+    "file": "src/components/crm/ProspectUploadModal.jsx",
+    "replacements": 1
+  },
+  {
+    "file": "src/components/drag-drop/DragUploadZone.jsx",
+    "replacements": 1
+  },
+  {
+    "file": "src/components/hr/EmployeesTab.jsx",
+    "replacements": 1
+  },
+  {
+    "file": "src/components/hr/PerformanceTab.jsx",
+    "replacements": 1
+  },
+  {
+    "file": "src/components/hr/RecruitingTab.jsx",
+    "replacements": 1
+  },
+  {
+    "file": "src/components/hr/TimeOffTab.jsx",
+    "replacements": 1
+  },
+  {
+    "file": "src/components/hr/TrainingTab.jsx",
+    "replacements": 1
+  },
+  {
+    "file": "src/components/ltl/GetRatesModal.jsx",
+    "replacements": 1
+  },
+  {
+    "file": "src/components/notifications/NotificationCenter.jsx",
+    "replacements": 1
+  }
+]

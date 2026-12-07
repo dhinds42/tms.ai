@@ -414,7 +414,7 @@ export default function SecurityComplianceReport() {
           <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-red-600 to-orange-600 rounded-2xl mb-4">
             <Shield className="w-10 h-10 text-white" />
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-red-900 via-orange-900 to-amber-900 bg-clip-text text-transparent">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-red-900 via-orange-900 to-amber-900 bg-clip-text text-transparent">
             Security & Compliance Audit Report
           </h1>
           <p className="text-slate-600 mt-2 text-lg">
@@ -433,7 +433,7 @@ export default function SecurityComplianceReport() {
           <CardContent>
             <div className="space-y-4">
               <div className="p-4 bg-white border-2 border-red-400 rounded-lg">
-                <h3 className="font-bold text-red-900 text-lg mb-2">🚨 DEPLOYMENT BLOCKER - DO NOT DEPLOY TO PRODUCTION</h3>
+                <h3 className="text-lg font-semibold leading-snug text-red-900 mb-2">🚨 DEPLOYMENT BLOCKER - DO NOT DEPLOY TO PRODUCTION</h3>
                 <p className="text-red-800 text-sm leading-relaxed">
                   This application has <strong className="text-red-900">CRITICAL SECURITY VULNERABILITIES</strong> that must be resolved before handling real customer data, payment information, or going live. The application is currently at <strong className="text-red-900">HIGH RISK</strong> of data breaches, regulatory violations, and unauthorized access.
                 </p>
@@ -518,7 +518,7 @@ export default function SecurityComplianceReport() {
             <div className="space-y-6">
               
               <div>
-                <h3 className="font-bold text-red-900 mb-3">🔴 Phase 1: Critical (Before ANY deployment) - 1-2 weeks</h3>
+                <h3 className="text-lg font-semibold leading-snug text-red-900 mb-3">🔴 Phase 1: Critical (Before ANY deployment) - 1-2 weeks</h3>
                 <ul className="space-y-2 text-sm">
                   <li className="flex gap-2">
                     <span className="text-red-600">•</span>
@@ -544,7 +544,7 @@ export default function SecurityComplianceReport() {
               </div>
 
               <div>
-                <h3 className="font-bold text-orange-900 mb-3">🟠 Phase 2: High Priority (Before production scale) - 2-4 weeks</h3>
+                <h3 className="text-lg font-semibold leading-snug text-orange-900 mb-3">🟠 Phase 2: High Priority (Before production scale) - 2-4 weeks</h3>
                 <ul className="space-y-2 text-sm">
                   <li className="flex gap-2">
                     <span className="text-orange-600">•</span>
@@ -570,7 +570,7 @@ export default function SecurityComplianceReport() {
               </div>
 
               <div>
-                <h3 className="font-bold text-amber-900 mb-3">🟡 Phase 3: Medium Priority (Production hardening) - 1-3 months</h3>
+                <h3 className="text-lg font-semibold leading-snug text-amber-900 mb-3">🟡 Phase 3: Medium Priority (Production hardening) - 1-3 months</h3>
                 <ul className="space-y-2 text-sm">
                   <li className="flex gap-2">
                     <span className="text-amber-600">•</span>
@@ -596,7 +596,7 @@ export default function SecurityComplianceReport() {
               </div>
 
               <div>
-                <h3 className="font-bold text-blue-900 mb-3">🔵 Phase 4: Long-Term (Continuous improvement) - Ongoing</h3>
+                <h3 className="text-lg font-semibold leading-snug text-blue-900 mb-3">🔵 Phase 4: Long-Term (Continuous improvement) - Ongoing</h3>
                 <ul className="space-y-2 text-sm">
                   <li className="flex gap-2">
                     <span className="text-blue-600">•</span>
@@ -674,7 +674,7 @@ export default function SecurityComplianceReport() {
           <CardContent>
             <div className="space-y-4">
               <div className="p-4 bg-white rounded-lg border-2 border-red-500">
-                <h3 className="font-bold text-red-900 text-lg mb-2">🚫 DO NOT DEPLOY TO PRODUCTION</h3>
+                <h3 className="text-lg font-semibold leading-snug text-red-900 mb-2">🚫 DO NOT DEPLOY TO PRODUCTION</h3>
                 <p className="text-red-800 text-sm mb-4">
                   The application in its current state <strong>DOES NOT MEET</strong> minimum security standards required for production deployment. 
                   Critical vulnerabilities expose the system to:
@@ -689,7 +689,7 @@ export default function SecurityComplianceReport() {
               </div>
 
               <div className="p-4 bg-white rounded-lg border border-emerald-500">
-                <h3 className="font-bold text-emerald-900 text-lg mb-2">✅ Deployment Readiness Checklist:</h3>
+                <h3 className="text-lg font-semibold leading-snug text-emerald-900 mb-2">✅ Deployment Readiness Checklist:</h3>
                 <div className="space-y-2 text-sm">
                   <div className="flex items-center gap-2">
                     <input type="checkbox" disabled className="w-4 h-4" />
@@ -727,7 +727,7 @@ export default function SecurityComplianceReport() {
               </div>
 
               <div className="p-4 bg-white rounded-lg border border-blue-400">
-                <h3 className="font-bold text-blue-900 mb-2">📋 Recommended Next Steps:</h3>
+                <h3 className="text-lg font-semibold leading-snug text-blue-900 mb-2">📋 Recommended Next Steps:</h3>
                 <ol className="space-y-2 text-sm text-slate-800">
                   <li><strong>1.</strong> Contact Base44 support to request security documentation and certification (SOC 2, ISO 27001)</li>
                   <li><strong>2.</strong> Schedule security architecture review with Base44 technical team</li>

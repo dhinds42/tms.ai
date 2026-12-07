@@ -31,7 +31,7 @@ export default function AddEmployeeModal({ open, onClose, onSave, isLoading }) {
         <DialogHeader>
           <DialogTitle>Add New Employee</DialogTitle>
         </DialogHeader>
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="p-4 space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div>
               <Label>First Name *</Label>

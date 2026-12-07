@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -127,7 +128,7 @@ export default function CreditManagement({ loads, shippers, operatingMode }) {
       {/* Search */}
       <Card className="border-0 shadow-xl bg-white">
         <CardContent className="p-6">
-          <Input
+          <DebouncedSearchInput
             placeholder="Search customers..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}

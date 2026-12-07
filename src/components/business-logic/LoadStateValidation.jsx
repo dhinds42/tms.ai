@@ -1,23 +1,10 @@
+import { canTransition, STATUS_TRANSITIONS as STATE_TRANSITIONS } from '@/lib/constants/statusTransitions';
 /**
  * Load State Machine with Guards
  * Enforces valid state transitions and business rules
  */
 
 // Valid state transitions
-const STATE_TRANSITIONS = {
-  quote: ['available', 'cancelled'],
-  available: ['tendered', 'cancelled'],
-  tendered: ['assigned', 'available', 'cancelled'],
-  assigned: ['dispatched', 'tendered', 'cancelled'],
-  dispatched: ['picked_up', 'cancelled'],
-  picked_up: ['in_transit'],
-  in_transit: ['delivered', 'picked_up'],
-  delivered: ['invoiced'],
-  invoiced: ['closed'],
-  closed: [],
-  cancelled: []
-};
-
 // Required fields for each status
 const STATUS_REQUIREMENTS = {
   available: ['pickup_location', 'dropoff_location', 'equipment_type'],
@@ -34,8 +21,7 @@ export class LoadStateValidator {
    * Validate if status transition is allowed
    */
   static canTransition(currentStatus, newStatus) {
-    const allowedTransitions = STATE_TRANSITIONS[currentStatus] || [];
-    return allowedTransitions.includes(newStatus);
+    return canTransition(currentStatus, newStatus);
   }
 
   /**

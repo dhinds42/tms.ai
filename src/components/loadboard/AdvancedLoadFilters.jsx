@@ -74,7 +74,7 @@ export default function AdvancedLoadFilters({
                   <Star className="w-3 h-3 mr-1" />
                   {preset.name}
                 </Button>
-                <Button
+                <Button aria-label="Delete"
                   size="sm"
                   variant="ghost"
                   onClick={() => deletePreset(preset.id)}
@@ -91,7 +91,7 @@ export default function AdvancedLoadFilters({
       {/* Location Filters */}
       <Card className="border-indigo-200 bg-indigo-50">
         <CardContent className="p-4">
-          <h3 className="font-semibold text-indigo-900 mb-4">Location Filters</h3>
+          <h3 className="text-lg font-semibold leading-snug text-indigo-900 mb-4">Location Filters</h3>
           <div className="grid md:grid-cols-2 gap-4">
             <div>
               <Label>Pickup City</Label>
@@ -141,7 +141,7 @@ export default function AdvancedLoadFilters({
       {/* Load Details */}
       <Card className="border-blue-200 bg-blue-50">
         <CardContent className="p-4">
-          <h3 className="font-semibold text-blue-900 mb-4">Load Details</h3>
+          <h3 className="text-lg font-semibold leading-snug text-blue-900 mb-4">Load Details</h3>
           <div className="grid md:grid-cols-3 gap-4">
             <div>
               <Label>Equipment Type</Label>
@@ -239,7 +239,7 @@ export default function AdvancedLoadFilters({
       {/* Rate & Distance */}
       <Card className="border-emerald-200 bg-emerald-50">
         <CardContent className="p-4">
-          <h3 className="font-semibold text-emerald-900 mb-4">Rate & Distance</h3>
+          <h3 className="text-lg font-semibold leading-snug text-emerald-900 mb-4">Rate & Distance</h3>
           <div className="grid md:grid-cols-4 gap-4">
             <div>
               <Label>Min Rate ($)</Label>
@@ -298,7 +298,7 @@ export default function AdvancedLoadFilters({
       {/* Date Range */}
       <Card className="border-purple-200 bg-purple-50">
         <CardContent className="p-4">
-          <h3 className="font-semibold text-purple-900 mb-4">Date Range</h3>
+          <h3 className="text-lg font-semibold leading-snug text-purple-900 mb-4">Date Range</h3>
           <div className="grid md:grid-cols-2 gap-4">
             <div>
               <Label>Pickup From</Label>
@@ -342,7 +342,7 @@ export default function AdvancedLoadFilters({
       {/* Special Requirements */}
       <Card className="border-amber-200 bg-amber-50">
         <CardContent className="p-4">
-          <h3 className="font-semibold text-amber-900 mb-4">Special Requirements</h3>
+          <h3 className="text-lg font-semibold leading-snug text-amber-900 mb-4">Special Requirements</h3>
           <div className="space-y-3">
             <label className="flex items-center gap-2">
               <input

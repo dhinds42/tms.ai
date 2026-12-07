@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -180,7 +181,7 @@ export default function RolePermissionsTab() {
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-slate-900">Role & Permission Management</h2>
+          <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900">Role & Permission Management</h2>
           <p className="text-slate-600 mt-1">Define granular access controls for your team</p>
         </div>
         <Button className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white">
@@ -233,7 +234,7 @@ export default function RolePermissionsTab() {
         <CardContent className="p-4">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
-            <Input
+            <DebouncedSearchInput
               placeholder="Search roles by name or description..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -251,7 +252,7 @@ export default function RolePermissionsTab() {
               <div className="flex items-start justify-between">
                 <div className="flex-1">
                   <div className="flex items-center gap-3 mb-2">
-                    <h3 className="text-xl font-bold text-white">{role.name}</h3>
+                    <h3 className="text-lg font-semibold leading-snug text-white">{role.name}</h3>
                     {role.is_system_role && (
                       <Badge className="bg-white/20 text-white border border-white/30">
                         System
@@ -262,10 +263,10 @@ export default function RolePermissionsTab() {
                 </div>
                 {!role.is_system_role && (
                   <div className="flex gap-2">
-                    <Button size="sm" variant="ghost" className="text-white hover:bg-white/20">
+                    <Button aria-label="Edit" size="sm" variant="ghost" className="text-white hover:bg-white/20">
                       <Edit className="w-3 h-3" />
                     </Button>
-                    <Button size="sm" variant="ghost" className="text-white hover:bg-white/20">
+                    <Button aria-label="Delete" size="sm" variant="ghost" className="text-white hover:bg-white/20">
                       <Trash2 className="w-3 h-3" />
                     </Button>
                   </div>
@@ -321,7 +322,7 @@ export default function RolePermissionsTab() {
             Showing {startIndex + 1}-{Math.min(startIndex + rolesPerPage, filteredRoles.length)} of {filteredRoles.length} roles
           </p>
           <div className="flex gap-2">
-            <Button
+            <Button aria-label="Previous"
               onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
               disabled={currentPage === 1}
               variant="outline"
@@ -355,7 +356,7 @@ export default function RolePermissionsTab() {
                 );
               })}
             </div>
-            <Button
+            <Button aria-label="Next"
               onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages}
               variant="outline"
@@ -370,7 +371,7 @@ export default function RolePermissionsTab() {
       {/* Permission Matrix Info */}
       <Card className="border-0 shadow-xl bg-gradient-to-br from-indigo-50 to-purple-50">
         <CardContent className="p-6">
-          <h3 className="font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-3 flex items-center gap-2">
             <Lock className="w-5 h-5 text-indigo-600" />
             Permission Categories
           </h3>

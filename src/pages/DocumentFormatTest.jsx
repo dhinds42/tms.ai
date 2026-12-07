@@ -1,3 +1,4 @@
+import FocusManagedDialog from '@/components/ui/FocusManagedDialog';
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useScopedEntity } from "@/components/shared/hooks";
@@ -183,7 +184,7 @@ export default function DocumentFormatTest() {
           <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-purple-600 to-indigo-600 rounded-2xl mb-4 shadow-lg shadow-purple-500/30">
             <TestTube className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-purple-900 to-indigo-900 bg-clip-text text-transparent mb-2">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-purple-900 to-indigo-900 bg-clip-text text-transparent mb-2">
             Document Format & History Test Suite
           </h1>
           <p className="text-slate-600 text-lg">
@@ -266,7 +267,7 @@ export default function DocumentFormatTest() {
               <CardContent className="space-y-4">
                 
                 <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                  <h3 className="font-semibold text-blue-900 mb-3">Supported Upload Formats:</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-blue-900 mb-3">Supported Upload Formats:</h3>
                   <div className="flex flex-wrap gap-2">
                     {SUPPORTED_FORMATS.UPLOAD.map(fmt => (
                       <Badge key={fmt} className={getFormatBadgeColor(fmt)}>
@@ -277,7 +278,7 @@ export default function DocumentFormatTest() {
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-slate-900 mb-3">Test File Upload:</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-3">Test File Upload:</h3>
                   <Input
                     type="file"
                     onChange={(e) => {
@@ -421,7 +422,7 @@ export default function DocumentFormatTest() {
               <CardContent className="space-y-4">
                 
                 <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-lg">
-                  <h3 className="font-semibold text-emerald-900 mb-3">Supported Export Formats:</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-emerald-900 mb-3">Supported Export Formats:</h3>
                   <div className="flex flex-wrap gap-2">
                     {SUPPORTED_FORMATS.EXPORT.map(fmt => (
                       <Badge key={fmt} className={getFormatBadgeColor(fmt)}>
@@ -433,7 +434,7 @@ export default function DocumentFormatTest() {
 
                 {documents.length > 0 && (
                   <div>
-                    <h3 className="font-semibold text-slate-900 mb-3">Test Export Menu (Live Document):</h3>
+                    <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-3">Test Export Menu (Live Document):</h3>
                     <div className="p-4 bg-slate-50 rounded-lg border border-slate-200">
                       <div className="flex items-center justify-between">
                         <div>
@@ -525,7 +526,7 @@ export default function DocumentFormatTest() {
                             </div>
 
                             <div className="flex items-center gap-2">
-                              <Button
+                              <Button aria-label="History"
                                 onClick={() => handleViewDocHistory(doc)}
                                 variant="outline"
                                 size="sm"
@@ -558,7 +559,7 @@ export default function DocumentFormatTest() {
               <CardContent className="space-y-6">
                 
                 <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
-                  <h3 className="font-semibold text-purple-900 mb-2">Tests Included:</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-purple-900 mb-2">Tests Included:</h3>
                   <ul className="text-sm text-purple-800 space-y-1 ml-5 list-disc">
                     <li>Format validation (PDF, Excel, Word, Images)</li>
                     <li>Invalid format rejection</li>
@@ -592,7 +593,7 @@ export default function DocumentFormatTest() {
                 {/* Test Results */}
                 {testResults.length > 0 && (
                   <div className="space-y-2">
-                    <h3 className="font-semibold text-slate-900 mt-6">Test Results:</h3>
+                    <h3 className="text-lg font-semibold leading-snug text-slate-900 mt-6">Test Results:</h3>
                     {testResults.map((result, index) => (
                       <div
                         key={index}
@@ -635,10 +636,10 @@ export default function DocumentFormatTest() {
 
         {/* History Modal */}
         {showHistory && (
-          <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <FocusManagedDialog title="Test Document History" onClose={() => setShowHistory(false)}><div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
             <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[80vh] overflow-y-auto">
               <div className="sticky top-0 bg-white border-b border-slate-200 p-6">
-                <h2 className="text-xl font-bold">Test Document History</h2>
+                <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight">Test Document History</h2>
               </div>
               <div className="p-6">
                 <DocumentHistoryTimeline history={selectedDocHistory} />
@@ -649,7 +650,7 @@ export default function DocumentFormatTest() {
                 </Button>
               </div>
             </div>
-          </div>
+          </div></FocusManagedDialog>
         )}
 
       </div>

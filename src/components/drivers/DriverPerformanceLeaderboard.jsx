@@ -1,3 +1,4 @@
+import LoadingSkeleton from '@/components/design-system/LoadingSkeleton';
 import React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -6,11 +7,7 @@ import { Trophy, Award, TrendingUp, Star } from "lucide-react";
 export default function DriverPerformanceLeaderboard({ drivers, isLoading }) {
   if (isLoading) {
     return (
-      <Card className="border-0 shadow-xl">
-        <CardContent className="p-12 text-center">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
-        </CardContent>
-      </Card>
+      <LoadingSkeleton />
     );
   }
 
@@ -63,7 +60,7 @@ export default function DriverPerformanceLeaderboard({ drivers, isLoading }) {
               {/* Driver Info */}
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <h3 className="font-bold text-slate-900">
+                  <h3 className="text-lg font-semibold leading-snug text-slate-900">
                     {driver.first_name} {driver.last_name}
                   </h3>
                   <Badge className={`bg-gradient-to-r ${getTierColor(driver.performance_tier)} text-white text-xs`}>

@@ -58,13 +58,13 @@ export default function WorkflowBuilder({ onClose }) {
       <CardHeader className="border-b border-slate-200">
         <div className="flex items-center justify-between">
           <CardTitle>Create Workflow Trigger</CardTitle>
-          <Button variant="ghost" size="icon" onClick={onClose}>
+          <Button aria-label="Close" variant="ghost" size="icon" onClick={onClose}>
             <X className="w-5 h-5" />
           </Button>
         </div>
       </CardHeader>
       <CardContent className="p-6">
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="p-4 space-y-6">
           
           <div>
             <Label>Trigger Name *</Label>

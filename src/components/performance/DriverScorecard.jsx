@@ -61,7 +61,7 @@ export default function DriverScorecard({ driver, loads, onClose }) {
 
           {/* Additional Info */}
           <div className="p-4 bg-slate-50 rounded-xl">
-            <h3 className="font-semibold text-slate-900 mb-3">Driver Information</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-3">Driver Information</h3>
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <p className="text-xs text-slate-600">Equipment</p>

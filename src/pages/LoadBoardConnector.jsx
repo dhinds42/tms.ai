@@ -24,7 +24,7 @@ export default function LoadBoardConnector() {
           <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-purple-600 to-pink-600 rounded-2xl mb-4">
             <Radio className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-purple-900 to-pink-900 bg-clip-text text-transparent">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-purple-900 to-pink-900 bg-clip-text text-transparent">
             Load Board Connector
           </h1>
           <p className="text-slate-600 mt-2">Auto-post to DAT/Truckstop/123Loadboard from TMS</p>
@@ -34,7 +34,7 @@ export default function LoadBoardConnector() {
           <Card className="border-0 shadow-xl">
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="font-bold text-lg">DAT</h3>
+                <h3 className="text-lg font-semibold leading-snug">DAT</h3>
                 {connected.dat ? (
                   <Badge className="bg-emerald-600"><CheckCircle className="w-3 h-3 mr-1" />Connected</Badge>
                 ) : (
@@ -48,7 +48,7 @@ export default function LoadBoardConnector() {
           <Card className="border-0 shadow-xl">
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="font-bold text-lg">Truckstop.com</h3>
+                <h3 className="text-lg font-semibold leading-snug">Truckstop.com</h3>
                 {connected.truckstop ? (
                   <Badge className="bg-emerald-600"><CheckCircle className="w-3 h-3 mr-1" />Connected</Badge>
                 ) : (
@@ -62,7 +62,7 @@ export default function LoadBoardConnector() {
           <Card className="border-0 shadow-xl">
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="font-bold text-lg">123 Loadboard</h3>
+                <h3 className="text-lg font-semibold leading-snug">123 Loadboard</h3>
                 {connected.loadboard123 ? (
                   <Badge className="bg-emerald-600"><CheckCircle className="w-3 h-3 mr-1" />Connected</Badge>
                 ) : (

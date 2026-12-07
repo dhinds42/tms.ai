@@ -1,3 +1,4 @@
+import { Table as VirtualizedTable, TableBody as VirtualizedTableBody } from '@/components/ui/table';
 import React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -181,7 +182,7 @@ export default function ProfitabilityAnalysis({ loads }) {
         </CardHeader>
         <CardContent className="p-0">
           <div className="overflow-x-auto">
-            <table className="w-full">
+            <VirtualizedTable className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="px-6 py-4 text-left text-xs font-semibold text-slate-600 uppercase">Lane</th>
@@ -192,7 +193,7 @@ export default function ProfitabilityAnalysis({ loads }) {
                   <th className="px-6 py-4 text-right text-xs font-semibold text-slate-600 uppercase">Status</th>
                 </tr>
               </thead>
-              <tbody>
+              <VirtualizedTableBody>
                 {topLanesByMargin.map((lane, idx) => (
                   <tr key={idx} className="border-b border-slate-100 hover:bg-slate-50">
                     <td className="px-6 py-4">
@@ -223,8 +224,8 @@ export default function ProfitabilityAnalysis({ loads }) {
                     </td>
                   </tr>
                 ))}
-              </tbody>
-            </table>
+              </VirtualizedTableBody>
+            </VirtualizedTable>
           </div>
         </CardContent>
       </Card>

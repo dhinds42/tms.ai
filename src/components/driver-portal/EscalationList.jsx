@@ -52,7 +52,7 @@ export default function EscalationList({ escalations }) {
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-2">
                   {getSeverityIcon(escalation.severity)}
-                  <h3 className="font-semibold text-slate-900">{escalation.title}</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-slate-900">{escalation.title}</h3>
                 </div>
                 <p className="text-sm text-slate-600 mb-2">{escalation.notes}</p>
                 <div className="flex gap-2 text-xs text-slate-500">

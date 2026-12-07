@@ -1,3 +1,4 @@
+import FocusManagedDialog from '@/components/ui/FocusManagedDialog';
 import React from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -24,16 +25,16 @@ export default function ViewLoadLogModal({ load, loadLog, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+    <FocusManagedDialog title="View Load Log" onClose={onClose}><div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-hidden flex flex-col">
         <div className="border-b border-slate-200 p-6 flex items-center justify-between">
           <div>
-            <h2 className="text-2xl font-bold text-slate-900">Load Activity Log</h2>
+            <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900">Load Activity Log</h2>
             <p className="text-slate-600 mt-1">
               {load.load_number || `LOAD-${load.id.slice(0, 8)}`}
             </p>
           </div>
-          <button onClick={onClose} className="p-2 hover:bg-slate-100 rounded-lg">
+          <button aria-label="Close" onClick={onClose} className="p-2 hover:bg-slate-100 rounded-lg">
             <X className="w-5 h-5 text-slate-500" />
           </button>
         </div>
@@ -83,6 +84,6 @@ export default function ViewLoadLogModal({ load, loadLog, onClose }) {
           </Button>
         </div>
       </div>
-    </div>
+    </div></FocusManagedDialog>
   );
 }

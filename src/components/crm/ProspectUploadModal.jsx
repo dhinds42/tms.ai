@@ -1,3 +1,4 @@
+import LoadingSkeleton from '@/components/design-system/LoadingSkeleton';
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -223,15 +224,7 @@ Provide structured output ready for CRM database entry.`,
               />
               <label htmlFor="file-upload" className="cursor-pointer">
                 {uploading || extracting ? (
-                  <div className="space-y-4">
-                    <Loader2 className="w-16 h-16 text-purple-600 mx-auto animate-spin" />
-                    <p className="text-lg font-semibold text-slate-900">
-                      {uploading ? 'Uploading document...' : 'Extracting prospect data with OCR + NLP...'}
-                    </p>
-                    <p className="text-sm text-slate-600">
-                      This may take a few moments
-                    </p>
-                  </div>
+                  <LoadingSkeleton />
                 ) : (
                   <div className="space-y-4">
                     <Upload className="w-16 h-16 text-purple-600 mx-auto" />
@@ -261,7 +254,7 @@ Provide structured output ready for CRM database entry.`,
                 <div className="flex items-center gap-3">
                   <CheckCircle className="w-6 h-6 text-emerald-600" />
                   <div>
-                    <h3 className="font-bold text-slate-900">Step 2: Review & Edit Extracted Data</h3>
+                    <h3 className="text-lg font-semibold leading-snug text-slate-900">Step 2: Review & Edit Extracted Data</h3>
                     <p className="text-sm text-slate-600">AI confidence: {extractedData.extraction_confidence}%</p>
                   </div>
                 </div>
@@ -311,7 +304,7 @@ Provide structured output ready for CRM database entry.`,
 
               {/* Manual Override Panel - Editable Fields */}
               <div className="space-y-4 p-6 bg-gradient-to-br from-slate-50 to-indigo-50 rounded-xl border-2 border-indigo-200">
-                <h3 className="text-sm font-bold text-indigo-900 uppercase mb-4 flex items-center gap-2">
+                <h3 className="text-lg font-semibold leading-snug text-indigo-900 uppercase mb-4 flex items-center gap-2">
                   <span>✏️ Manual Override Panel</span>
                   <Badge className="bg-indigo-600 text-xs">Edit Any Field</Badge>
                 </h3>
@@ -486,7 +479,7 @@ Provide structured output ready for CRM database entry.`,
 
               {/* Step 3: Save Actions */}
               <div className="p-6 bg-gradient-to-r from-emerald-50 to-green-50 rounded-xl border-2 border-emerald-200">
-                <h3 className="text-sm font-bold text-emerald-900 mb-3">Step 3: Save to CRM Database</h3>
+                <h3 className="text-lg font-semibold leading-snug text-emerald-900 mb-3">Step 3: Save to CRM Database</h3>
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <p className="text-sm text-slate-700">

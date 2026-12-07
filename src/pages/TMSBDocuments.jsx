@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import { openFileInNewTab } from '../api/integrations';
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
@@ -99,7 +100,7 @@ export default function TMSBDocuments() {
         <div className="bg-gradient-to-r from-purple-600 to-indigo-600 rounded-2xl p-8 text-white">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl md:text-4xl font-bold">My Documents</h1>
+              <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight">My Documents</h1>
               <p className="text-purple-100 mt-2">Driver Document Center</p>
               {driver && <p className="text-sm mt-1">{driver.first_name} {driver.last_name}</p>}
             </div>
@@ -215,7 +216,7 @@ export default function TMSBDocuments() {
           <CardHeader>
             <div className="flex items-center justify-between">
               <CardTitle>My Documents</CardTitle>
-              <Input
+              <DebouncedSearchInput
                 placeholder="Search documents..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -245,10 +246,10 @@ export default function TMSBDocuments() {
                         </div>
                       </div>
                       <div className="flex gap-2">
-                        <Button variant="outline" size="sm" onClick={() => openFileInNewTab(doc.file_url)}>
+                        <Button aria-label="View details" variant="outline" size="sm" onClick={() => openFileInNewTab(doc.file_url)}>
                           <Eye className="w-4 h-4" />
                         </Button>
-                        <Button variant="outline" size="sm" onClick={() => openFileInNewTab(doc.file_url)}>
+                        <Button aria-label="Download" variant="outline" size="sm" onClick={() => openFileInNewTab(doc.file_url)}>
                           <Download className="w-4 h-4" />
                         </Button>
                       </div>

@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
@@ -121,7 +122,7 @@ export default function AppointmentsBook() {
                   <CalendarDays className="w-8 h-8 text-white" />
                 </div>
                 <div>
-                  <h1 className="text-3xl md:text-4xl font-bold text-white tracking-tight">Appointments Book</h1>
+                  <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight text-white">Appointments Book</h1>
                   <p className="text-indigo-200 text-base mt-1">Calendar view of all scheduled pickup & delivery appointments</p>
                 </div>
               </div>
@@ -140,7 +141,7 @@ export default function AppointmentsBook() {
             <div className="flex flex-col md:flex-row gap-3">
               <div className="flex-1 relative">
                 <Search className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
-                <Input
+                <DebouncedSearchInput
                   placeholder="Search by load number, city..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
@@ -255,7 +256,7 @@ export default function AppointmentsBook() {
             {filteredLoads.length === 0 ? (
               <div className="text-center py-8">
                 <Calendar className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-                <h3 className="text-lg font-semibold text-slate-900 mb-2">No Appointments Found</h3>
+                <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">No Appointments Found</h3>
                 <p className="text-sm text-slate-600">Try adjusting your filters</p>
               </div>
             ) : (

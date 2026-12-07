@@ -37,7 +37,7 @@ export default function USPSAddressValidation() {
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-blue-900 to-cyan-900 bg-clip-text text-transparent">
+            <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-blue-900 to-cyan-900 bg-clip-text text-transparent">
               USPS Address Validation
             </h1>
             <p className="text-slate-600 mt-2">
@@ -71,7 +71,7 @@ export default function USPSAddressValidation() {
             <div className="flex items-start gap-3">
               <Info className="w-5 h-5 text-blue-600 mt-0.5" />
               <div>
-                <h3 className="font-bold text-blue-900 mb-2">USPS Address Validation Benefits:</h3>
+                <h3 className="text-lg font-semibold leading-snug text-blue-900 mb-2">USPS Address Validation Benefits:</h3>
                 <ul className="text-sm text-blue-800 space-y-1">
                   <li>• <strong>Validates</strong> addresses against official USPS database</li>
                   <li>• <strong>Standardizes</strong> street names, city abbreviations, and ZIP codes</li>
@@ -256,7 +256,7 @@ export default function USPSAddressValidation() {
               <CardContent className="space-y-6">
                 
                 <div>
-                  <h3 className="font-bold text-slate-900 mb-3">API Endpoints</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-3">API Endpoints</h3>
                   <div className="p-4 bg-slate-50 rounded-lg font-mono text-sm">
                     <p className="font-semibold text-slate-900 mb-2">Production:</p>
                     <p className="text-blue-600">GET https://apis.usps.com/addresses/v3/address</p>
@@ -266,7 +266,7 @@ export default function USPSAddressValidation() {
                 </div>
 
                 <div>
-                  <h3 className="font-bold text-slate-900 mb-3">Required Parameters</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-3">Required Parameters</h3>
                   <div className="space-y-2 text-sm">
                     <div className="p-3 bg-slate-50 rounded-lg">
                       <p className="font-semibold">streetAddress</p>
@@ -284,7 +284,7 @@ export default function USPSAddressValidation() {
                 </div>
 
                 <div>
-                  <h3 className="font-bold text-slate-900 mb-3">Optional Parameters</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-3">Optional Parameters</h3>
                   <div className="space-y-2 text-sm">
                     <div className="p-3 bg-slate-50 rounded-lg">
                       <p className="font-semibold">firm</p>
@@ -306,7 +306,7 @@ export default function USPSAddressValidation() {
                 </div>
 
                 <div>
-                  <h3 className="font-bold text-slate-900 mb-3">Response Fields</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-3">Response Fields</h3>
                   <div className="space-y-2 text-sm">
                     <div className="p-3 bg-emerald-50 rounded-lg">
                       <p className="font-semibold text-emerald-900">DPVConfirmation</p>

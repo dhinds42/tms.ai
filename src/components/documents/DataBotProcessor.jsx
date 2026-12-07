@@ -131,7 +131,7 @@ export default function DataBotProcessor({ document, onProcessComplete, onClose 
               </p>
             </div>
           </div>
-          <Button variant="ghost" size="sm" onClick={onClose}>
+          <Button aria-label="Close" variant="ghost" size="sm" onClick={onClose}>
             <X className="w-4 h-4" />
           </Button>
         </div>
@@ -155,7 +155,7 @@ export default function DataBotProcessor({ document, onProcessComplete, onClose 
             <div className="flex items-start gap-3">
               <AlertTriangle className="w-5 h-5 text-red-600 mt-0.5" />
               <div>
-                <h3 className="font-semibold text-red-900 mb-1">Processing Error</h3>
+                <h3 className="text-lg font-semibold leading-snug text-red-900 mb-1">Processing Error</h3>
                 <p className="text-sm text-red-700">{error}</p>
                 <Button
                   onClick={processDocument}
@@ -178,7 +178,7 @@ export default function DataBotProcessor({ document, onProcessComplete, onClose 
               <div className="flex items-start gap-3">
                 <CheckCircle className="w-5 h-5 text-emerald-600 mt-0.5" />
                 <div className="flex-1">
-                  <h3 className="font-semibold text-emerald-900 mb-1">
+                  <h3 className="text-lg font-semibold leading-snug text-emerald-900 mb-1">
                     Data Extracted Successfully
                   </h3>
                   <p className="text-sm text-emerald-700">

@@ -1,7 +1,10 @@
+import { hydrateLoadRelations } from '@/lib/loadRelations';
+import { useCurrentOrgId } from '@/components/hooks/useCurrentOrg';
+import { canTransition } from '@/lib/constants/statusTransitions';
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { toLoadCreatePayload } from "@/components/utils/loadFieldMapper";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
 import { useCurrentUser } from "@/components/hooks/useCurrentUser";
 import { usePaginatedEntityList } from "@/components/api/usePaginatedEntityList";
 import { useModal, useScopedEntity } from "@/components/shared/hooks";
@@ -67,7 +70,14 @@ export default function LoadBoard() {
     entityApi: base44.entities.Load,
     pageSize: 50,
   });
-  const loads = loadsQuery.data?.pages.flatMap(p => p.items) ?? [];
+  const rawLoads = loadsQuery.data?.pages.flatMap(p => p.items) ?? [];
+  const orgId = useCurrentOrgId();
+  const relationQuery = useQuery({
+    queryKey: ['loadRelations', orgId, rawLoads.map(load => [load.id, load.carrier_id, load.customer_id, load.driver_id])],
+    queryFn: () => hydrateLoadRelations(base44, orgId, rawLoads),
+    enabled: Boolean(orgId) && rawLoads.length > 0,
+  });
+  const loads = relationQuery.data ?? rawLoads;
   const isLoading = loadsQuery.isLoading;
 
   const { data: drivers, isLoading: driversLoading } = useScopedEntity('Driver');
@@ -85,7 +95,11 @@ export default function LoadBoard() {
   });
 
   const updateLoadMutation = useMutation({
-    mutationFn: ({ id, data }) => base44.entities.Load.update(id, data),
+    mutationFn: async ({ id, data }) => {
+      const current = loads.find(load => load.id === id);
+      if (data.status && (!current || (data.status !== current.status && !canTransition(current.status, data.status)))) throw new Error('Invalid load status transition');
+      return base44.entities.Load.update(id, data);
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['loads'] });
       createModal.close();

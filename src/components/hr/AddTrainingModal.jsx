@@ -41,7 +41,7 @@ export default function AddTrainingModal({ open, onClose, onSave, isLoading }) {
         <DialogHeader>
           <DialogTitle>Add Training Record</DialogTitle>
         </DialogHeader>
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="p-4 space-y-4">
           <div>
             <Label>Employee *</Label>
             <Select value={formData.employee_id} onValueChange={(value) => setFormData({ ...formData, employee_id: value })}>

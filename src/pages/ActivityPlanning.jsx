@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { useScopedEntity } from "@/components/shared/hooks";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -112,7 +113,7 @@ export default function ActivityPlanning() {
                   <CalendarDays className="w-8 h-8 text-white" />
                 </div>
                 <div>
-                  <h1 className="text-3xl md:text-4xl font-bold text-white tracking-tight">Activity Planning</h1>
+                  <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight text-white">Activity Planning</h1>
                   <p className="text-indigo-200 text-base mt-1">Schedule overview, resource allocation & workload balancing</p>
                 </div>
               </div>
@@ -154,7 +155,7 @@ export default function ActivityPlanning() {
               </div>
               <div className="flex-1 relative md:max-w-md">
                 <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                <Input
+                <DebouncedSearchInput
                   placeholder="Search loads, drivers..."
                   className="pl-10 h-9 text-sm border-0 shadow-lg rounded-lg"
                 />
@@ -228,7 +229,7 @@ export default function ActivityPlanning() {
               <div className="flex items-center gap-3">
                 <AlertTriangle className="w-6 h-6 text-red-600" />
                 <div className="flex-1">
-                  <h3 className="font-bold text-red-900">⚠️ {overdueLoads.length} Overdue Load(s)</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-red-900">⚠️ {overdueLoads.length} Overdue Load(s)</h3>
                   <p className="text-sm text-red-800">Immediate attention required.</p>
                 </div>
                 <Button size="sm" className="bg-red-600 text-white">Review</Button>

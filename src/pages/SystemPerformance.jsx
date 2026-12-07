@@ -50,7 +50,7 @@ export default function SystemPerformance() {
         
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-slate-900">System Performance</h1>
+            <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight text-slate-900">System Performance</h1>
             <p className="text-slate-600 mt-1">Query optimization, rate limiting, and event monitoring</p>
           </div>
           <Button onClick={loadStats} className="bg-indigo-600">

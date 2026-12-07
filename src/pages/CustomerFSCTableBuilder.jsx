@@ -138,7 +138,7 @@ export default function CustomerFSCTableBuilder() {
     return (
       <Card className="border-2 border-emerald-200 bg-emerald-50">
         <CardContent className="p-4 space-y-3">
-          <h3 className="font-semibold">Add Table Row</h3>
+          <h3 className="text-lg font-semibold leading-snug">Add Table Row</h3>
           
           {selectedTable.basis_type === 'FUEL_PRICE' ? (
             <div className="grid grid-cols-2 gap-3">
@@ -204,7 +204,7 @@ export default function CustomerFSCTableBuilder() {
         
         <div className="flex justify-between items-center">
           <div>
-            <h1 className="text-3xl font-bold text-slate-900">FSC Table Builder</h1>
+            <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight text-slate-900">FSC Table Builder</h1>
             <p className="text-slate-600 mt-1">Manage fuel surcharge tables for customer lanes</p>
           </div>
           <Button onClick={() => setShowCreateTable(true)} className="bg-indigo-600">
@@ -298,7 +298,7 @@ export default function CustomerFSCTableBuilder() {
                              row.flat_cents ? `$${(row.flat_cents / 100).toFixed(2)}` : '-'}
                           </TableCell>
                           <TableCell>
-                            <Button 
+                            <Button aria-label="Delete"
                               variant="ghost" 
                               size="sm"
                               onClick={() => {

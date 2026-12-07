@@ -1,3 +1,4 @@
+import FocusManagedDialog from '@/components/ui/FocusManagedDialog';
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -54,13 +55,13 @@ export default function CreateTemplateModal({ template, onSave, onClose, isLoadi
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+    <FocusManagedDialog title="Create Template" onClose={onClose}><div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
         <div className="sticky top-0 bg-white border-b border-slate-200 p-6 flex items-center justify-between">
-          <h2 className="text-2xl font-bold text-slate-900">
+          <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900">
             {template ? 'Edit Template' : 'Create New Template'}
           </h2>
-          <button
+          <button aria-label="Close"
             onClick={onClose}
             className="p-2 hover:bg-slate-100 rounded-lg transition-colors"
           >
@@ -68,11 +69,11 @@ export default function CreateTemplateModal({ template, onSave, onClose, isLoadi
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-6">
+        <form onSubmit={handleSubmit} className="p-4 space-y-6">
           
           {/* Template Info */}
           <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-slate-900">Template Information</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900">Template Information</h3>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
@@ -99,7 +100,7 @@ export default function CreateTemplateModal({ template, onSave, onClose, isLoadi
 
           {/* Pickup Location */}
           <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-slate-900">Pickup Location</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900">Pickup Location</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <Label>City</Label>
@@ -139,7 +140,7 @@ export default function CreateTemplateModal({ template, onSave, onClose, isLoadi
 
           {/* Dropoff Location */}
           <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-slate-900">Dropoff Location</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900">Dropoff Location</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <Label>City</Label>
@@ -179,7 +180,7 @@ export default function CreateTemplateModal({ template, onSave, onClose, isLoadi
 
           {/* Load Details */}
           <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-slate-900">Load Details</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900">Load Details</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <Label htmlFor="equipment_type">Equipment Type *</Label>
@@ -280,7 +281,7 @@ export default function CreateTemplateModal({ template, onSave, onClose, isLoadi
 
           {/* Additional Details */}
           <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-slate-900">Additional Details</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900">Additional Details</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <Label htmlFor="typical_pickup_time">Typical Pickup Time</Label>
@@ -335,7 +336,7 @@ export default function CreateTemplateModal({ template, onSave, onClose, isLoadi
 
           {/* Tags */}
           <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-slate-900">Tags</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900">Tags</h3>
             <div className="flex gap-2">
               <Input
                 value={tagInput}
@@ -355,7 +356,7 @@ export default function CreateTemplateModal({ template, onSave, onClose, isLoadi
                     className="inline-flex items-center gap-1 px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-sm"
                   >
                     {tag}
-                    <button
+                    <button aria-label="Close"
                       type="button"
                       onClick={() => handleRemoveTag(tag)}
                       className="hover:text-indigo-900"
@@ -396,6 +397,6 @@ export default function CreateTemplateModal({ template, onSave, onClose, isLoadi
 
         </form>
       </div>
-    </div>
+    </div></FocusManagedDialog>
   );
 }

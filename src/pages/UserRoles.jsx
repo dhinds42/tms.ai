@@ -1,3 +1,5 @@
+import FocusManagedDialog from '@/components/ui/FocusManagedDialog';
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -151,10 +153,13 @@ export default function UserRoles() {
     };
 
     return (
-      <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
+      <FocusManagedDialog title="User Roles" onClose={() => {
+                setShowCreateModal(false);
+                setSelectedRole(null);
+              }}><div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
         <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full my-8">
           <div className="sticky top-0 bg-white border-b border-slate-200 p-6 flex items-center justify-between rounded-t-2xl z-10">
-            <h2 className="text-2xl font-bold text-slate-900">
+            <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900">
               {selectedRole ? 'Edit Role' : 'Create New Role'}
             </h2>
             <button 
@@ -248,7 +253,7 @@ export default function UserRoles() {
 
           </div>
         </div>
-      </div>
+      </div></FocusManagedDialog>
     );
   };
 
@@ -349,7 +354,7 @@ export default function UserRoles() {
               <CardTitle>Roles</CardTitle>
               <div className="relative w-full md:w-96">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
-                <Input
+                <DebouncedSearchInput
                   placeholder="Search roles..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
@@ -365,7 +370,7 @@ export default function UserRoles() {
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-2">
-                        <h3 className="text-xl font-bold text-slate-900">{role.name}</h3>
+                        <h3 className="text-lg font-semibold leading-snug text-slate-900">{role.name}</h3>
                         <Badge className="bg-indigo-100 text-indigo-800">
                           {role.user_count} users
                         </Badge>
@@ -395,7 +400,7 @@ export default function UserRoles() {
                       </div>
                     </div>
                     <div className="flex gap-2">
-                      <Button 
+                      <Button aria-label="Edit"
                         onClick={() => {
                           setSelectedRole(role);
                           setShowCreateModal(true);
@@ -406,7 +411,7 @@ export default function UserRoles() {
                         <Edit className="w-3 h-3" />
                       </Button>
                       {role.id !== 'admin' && (
-                        <Button 
+                        <Button aria-label="Delete"
                           onClick={() => handleDeleteRole(role)}
                           size="sm" 
                           variant="outline"
@@ -428,7 +433,7 @@ export default function UserRoles() {
                   Showing {startIndex + 1}-{Math.min(startIndex + rolesPerPage, filteredRoles.length)} of {filteredRoles.length}
                 </p>
                 <div className="flex gap-2">
-                  <Button
+                  <Button aria-label="Previous"
                     onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
                     disabled={currentPage === 1}
                     variant="outline"
@@ -449,7 +454,7 @@ export default function UserRoles() {
                       </Button>
                     ))}
                   </div>
-                  <Button
+                  <Button aria-label="Next"
                     onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
                     disabled={currentPage === totalPages}
                     variant="outline"

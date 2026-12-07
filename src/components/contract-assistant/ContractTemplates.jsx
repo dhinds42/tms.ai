@@ -44,7 +44,7 @@ export default function ContractTemplates({ operatingMode }) {
       
       {/* Industry Standard Agreements - Available to BOTH modes */}
       <div>
-        <h3 className="font-bold text-slate-900 text-lg mb-4 flex items-center gap-2">
+        <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4 flex items-center gap-2">
           <Badge className="bg-red-600 text-white">REQUIRED</Badge>
           Industry Standard Agreements
         </h3>
@@ -89,7 +89,7 @@ export default function ContractTemplates({ operatingMode }) {
 
       {/* Mode-Specific Templates */}
       <div>
-        <h3 className="font-bold text-slate-900 text-lg mb-4">
+        <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4">
           {operatingMode === 'broker' ? 'Broker' : 'Carrier'} Templates
         </h3>
         <div className="grid md:grid-cols-2 gap-4">

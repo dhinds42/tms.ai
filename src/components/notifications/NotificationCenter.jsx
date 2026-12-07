@@ -1,3 +1,5 @@
+import FocusManagedDialog from '@/components/ui/FocusManagedDialog';
+import LoadingSkeleton from '@/components/design-system/LoadingSkeleton';
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -88,7 +90,7 @@ export default function NotificationCenter({ onClose }) {
   const unreadCount = notifications.filter(n => !n.read).length;
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-end md:items-center justify-center md:justify-end z-50 p-0 md:p-4">
+    <FocusManagedDialog title="Notifications" onClose={onClose}><div className="fixed inset-0 bg-black/50 flex items-end md:items-center justify-center md:justify-end z-50 p-0 md:p-4">
       <div className="bg-white rounded-t-3xl md:rounded-2xl shadow-2xl w-full md:w-[480px] md:max-h-[80vh] h-[85vh] md:h-auto flex flex-col md:mr-4">
         
         {/* Header */}
@@ -98,13 +100,13 @@ export default function NotificationCenter({ onClose }) {
               <Bell className="w-5 h-5 text-indigo-600" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-slate-900">Notifications</h2>
+              <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900">Notifications</h2>
               {unreadCount > 0 && (
                 <p className="text-sm text-slate-600">{unreadCount} unread</p>
               )}
             </div>
           </div>
-          <Button variant="ghost" size="icon" onClick={onClose}>
+          <Button aria-label="Close" variant="ghost" size="icon" onClick={onClose}>
             <X className="w-5 h-5" />
           </Button>
         </div>
@@ -153,10 +155,7 @@ export default function NotificationCenter({ onClose }) {
         {/* Notifications List */}
         <div className="flex-1 overflow-y-auto p-4 space-y-3">
           {isLoading ? (
-            <div className="text-center py-12">
-              <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
-              <p className="mt-2 text-sm text-slate-600">Loading notifications...</p>
-            </div>
+            <LoadingSkeleton />
           ) : filteredNotifications.length === 0 ? (
             <div className="text-center py-12">
               <Bell className="w-12 h-12 text-slate-300 mx-auto mb-3" />
@@ -194,7 +193,7 @@ export default function NotificationCenter({ onClose }) {
                       </p>
                       <div className="flex gap-1">
                         {!notification.read && (
-                          <Button
+                          <Button aria-label="Confirm"
                             size="sm"
                             variant="ghost"
                             onClick={(e) => {
@@ -206,7 +205,7 @@ export default function NotificationCenter({ onClose }) {
                             <Check className="w-3 h-3" />
                           </Button>
                         )}
-                        <Button
+                        <Button aria-label="Delete"
                           size="sm"
                           variant="ghost"
                           onClick={(e) => {
@@ -227,7 +226,7 @@ export default function NotificationCenter({ onClose }) {
         </div>
 
       </div>
-    </div>
+    </div></FocusManagedDialog>
   );
 }
 

@@ -1,3 +1,4 @@
+import FocusManagedDialog from '@/components/ui/FocusManagedDialog';
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -151,14 +152,14 @@ export default function DirectionForwardingModal({ load, driver, carrier, onClos
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
+    <FocusManagedDialog title="Direction Forwarding" onClose={onClose}><div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
       <div className="bg-white rounded-2xl shadow-2xl max-w-3xl w-full my-8">
         
         {/* Header */}
         <div className="p-6 border-b border-slate-200">
           <div className="flex items-start justify-between">
             <div>
-              <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
+              <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900 flex items-center gap-2">
                 <Navigation className="w-6 h-6 text-indigo-600" />
                 Forward Directions
               </h2>
@@ -182,7 +183,7 @@ export default function DirectionForwardingModal({ load, driver, carrier, onClos
                     {recipient?.full_name?.charAt(0) || recipient?.company_name?.charAt(0) || '?'}
                   </div>
                   <div>
-                    <h3 className="font-bold text-slate-900">
+                    <h3 className="text-lg font-semibold leading-snug text-slate-900">
                       {recipient?.full_name || recipient?.company_name || 'Not Assigned'}
                     </h3>
                     <div className="flex items-center gap-3 text-sm text-slate-600 mt-1">
@@ -210,7 +211,7 @@ export default function DirectionForwardingModal({ load, driver, carrier, onClos
 
           {/* Load Info */}
           <div>
-            <h3 className="font-semibold text-slate-900 mb-3">Load Information</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-3">Load Information</h3>
             <div className="space-y-3">
               <div className="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
                 <MapPin className="w-5 h-5 text-emerald-600 mt-0.5" />
@@ -265,7 +266,7 @@ export default function DirectionForwardingModal({ load, driver, carrier, onClos
 
           {/* Communication Channels */}
           <div>
-            <h3 className="font-semibold text-slate-900 mb-3">Select Communication Channels</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-3">Select Communication Channels</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               
               {/* SMS */}
@@ -407,6 +408,6 @@ export default function DirectionForwardingModal({ load, driver, carrier, onClos
         </div>
 
       </div>
-    </div>
+    </div></FocusManagedDialog>
   );
 }

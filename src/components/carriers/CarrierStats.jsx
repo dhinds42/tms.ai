@@ -1,8 +1,12 @@
+import EmptyState from '@/components/design-system/EmptyState';
+import { Truck } from 'lucide-react';
 import React from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Award, TrendingUp } from "lucide-react";
 
-export default function CarrierStats({ carriers }) {
+export default function CarrierStats({ carriers = [], onCreate, isLoading }) {
+  if (isLoading) return null;
+  if (!carriers.length) return <EmptyState icon={Truck} title="No carriers yet" description="Add your first carrier to start measuring performance." action={{ label: 'Create Carrier', onClick: onCreate }} />;
   const activeCarriers = carriers.filter(c => c.status === 'active');
   
   const avgOnTime = carriers.length > 0 

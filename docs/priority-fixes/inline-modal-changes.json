@@ -1,0 +1,56 @@
+{
+  "changes": [
+    {
+      "file": "src/components/accounting/CommissionsManagement.jsx",
+      "modals": 1
+    },
+    {
+      "file": "src/components/assets/FuelCardManager.jsx",
+      "modals": 1
+    },
+    {
+      "file": "src/components/assets/TransponderManager.jsx",
+      "modals": 1
+    },
+    {
+      "file": "src/components/notifications/NotificationCenter.jsx",
+      "modals": 1
+    },
+    {
+      "file": "src/components/truckload/CarrierLaneManagement.jsx",
+      "modals": 1
+    },
+    {
+      "file": "src/pages/Accessorials.jsx",
+      "modals": 1
+    },
+    {
+      "file": "src/pages/DocumentFormatTest.jsx",
+      "modals": 1
+    },
+    {
+      "file": "src/pages/DriverOnboarding.jsx",
+      "modals": 1
+    },
+    {
+      "file": "src/pages/ShipmentConsolidation.jsx",
+      "modals": 1
+    },
+    {
+      "file": "src/pages/UserRoles.jsx",
+      "modals": 1
+    },
+    {
+      "file": "src/pages/WebhookIntegrations.jsx",
+      "modals": 1
+    }
+  ],
+  "unresolved": [],
+  "manual_changes": [
+    {
+      "file": "src/components/tracking/CompletedStops.jsx",
+      "modals": 1,
+      "reason": "Explicit selected-stop reset, rather than a boolean show flag"
+    }
+  ]
+}

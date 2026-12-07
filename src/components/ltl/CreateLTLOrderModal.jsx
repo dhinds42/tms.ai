@@ -1,3 +1,4 @@
+import FocusManagedDialog from '@/components/ui/FocusManagedDialog';
 import { openFileInNewTab } from '../../api/integrations';
 
 import React, { useState, useEffect } from "react";
@@ -165,24 +166,24 @@ export default function CreateLTLOrderModal({ order, onSave, onClose, isLoading 
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
+    <FocusManagedDialog title="Create LTLOrder" onClose={onClose}><div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
       <div className="bg-white rounded-2xl shadow-2xl max-w-6xl w-full my-8">
         <div className="sticky top-0 bg-white border-b border-slate-200 p-6 flex items-center justify-between rounded-t-2xl z-10">
-          <h2 className="text-2xl font-bold text-slate-900">
+          <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900">
             {order ? 'Edit LTL Order' : 'Build an LTL Order'}
           </h2>
-          <button onClick={onClose} className="p-2 hover:bg-slate-100 rounded-lg">
+          <button aria-label="Close" onClick={onClose} className="p-2 hover:bg-slate-100 rounded-lg">
             <X className="w-5 h-5 text-slate-500" />
           </button>
         </div>
 
-        <form onSubmit={(e) => handleSubmit(e, false)} className="p-6 space-y-8">
+        <form onSubmit={(e) => handleSubmit(e, false)} className="p-4 space-y-8">
           
           {/* Order Information */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Required Fields - Left Side */}
             <div className="space-y-4">
-              <h3 className="font-bold text-lg text-slate-900 border-b pb-2">Required Information</h3>
+              <h3 className="text-lg font-semibold leading-snug text-slate-900 border-b pb-2">Required Information</h3>
               
               <div>
                 <Label htmlFor="commodity">Commodity *</Label>
@@ -223,7 +224,7 @@ export default function CreateLTLOrderModal({ order, onSave, onClose, isLoading 
 
             {/* Optional Fields - Right Side */}
             <div className="space-y-4">
-              <h3 className="font-bold text-lg text-slate-900 border-b pb-2">Optional Information</h3>
+              <h3 className="text-lg font-semibold leading-snug text-slate-900 border-b pb-2">Optional Information</h3>
               
               <div>
                 <Label htmlFor="cargo_description">Cargo Description</Label>
@@ -261,7 +262,7 @@ export default function CreateLTLOrderModal({ order, onSave, onClose, isLoading 
 
           {/* Pickup Location */}
           <div className="space-y-4 border-t pt-6">
-            <h3 className="font-bold text-lg text-slate-900">Pickup Location *</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900">Pickup Location *</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
                 <Label>Company Name *</Label>
@@ -400,7 +401,7 @@ export default function CreateLTLOrderModal({ order, onSave, onClose, isLoading 
 
           {/* Delivery Location */}
           <div className="space-y-4 border-t pt-6">
-            <h3 className="font-bold text-lg text-slate-900">Delivery Location *</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900">Delivery Location *</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
                 <Label>Company Name *</Label>
@@ -514,7 +515,7 @@ export default function CreateLTLOrderModal({ order, onSave, onClose, isLoading 
           {/* Items */}
           <div className="space-y-4 border-t pt-6">
             <div className="flex items-center justify-between">
-              <h3 className="font-bold text-lg text-slate-900">Items *</h3>
+              <h3 className="text-lg font-semibold leading-snug text-slate-900">Items *</h3>
               <Button
                 type="button"
                 onClick={handleAddItem}
@@ -657,7 +658,7 @@ export default function CreateLTLOrderModal({ order, onSave, onClose, isLoading 
 
           {/* Document Generation Options - NEW SECTION */}
           <div className="space-y-4 border-t pt-6">
-            <h3 className="font-bold text-lg text-slate-900">Document Generation</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900">Document Generation</h3>
             
             {/* Auto-generate BOL checkbox */}
             <div className="flex items-center gap-3 p-4 bg-indigo-50 rounded-lg border border-indigo-200">
@@ -750,6 +751,6 @@ export default function CreateLTLOrderModal({ order, onSave, onClose, isLoading 
           </Button>
         </div>
       </div>
-    </div>
+    </div></FocusManagedDialog>
   );
 }

@@ -9,6 +9,12 @@ import { Badge } from "@/components/ui/badge";
 
 const statusColors = {
   // Load statuses
+  booked: { bg: '#dbeafe', text: '#1e3a8a' },
+  en_route_pickup: { bg: '#e0e7ff', text: '#312e81' },
+  at_pickup: { bg: '#fef3c7', text: '#78350f' },
+  loaded: { bg: '#e0e7ff', text: '#312e81' },
+  en_route_delivery: { bg: '#e0e7ff', text: '#312e81' },
+  at_delivery: { bg: '#fef3c7', text: '#78350f' },
   available: { bg: '#f1f5f9', text: '#1e293b' },
   assigned: { bg: 'var(--info-bg)', text: 'var(--info)' },
   dispatched: { bg: 'var(--primary-bg)', text: 'var(--primary-default)' },

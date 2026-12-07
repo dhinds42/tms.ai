@@ -1,3 +1,4 @@
+import FocusManagedDialog from '@/components/ui/FocusManagedDialog';
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -59,7 +60,7 @@ export default function DriverOnboarding() {
           <Card className="border-2 border-red-300 bg-red-50">
             <CardContent className="p-12 text-center">
               <AlertTriangle className="w-16 h-16 text-red-600 mx-auto mb-4" />
-              <h2 className="text-2xl font-bold text-red-900 mb-2">Carrier Mode Required</h2>
+              <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-red-900 mb-2">Carrier Mode Required</h2>
               <p className="text-red-700">Driver Onboarding is only available in Carrier Mode.</p>
             </CardContent>
           </Card>
@@ -227,7 +228,7 @@ export default function DriverOnboarding() {
                     <div key={driver.id} className="p-6 border-2 border-amber-200 bg-amber-50 rounded-xl hover:shadow-lg transition-all">
                       <div className="flex items-start justify-between mb-4">
                         <div className="flex-1">
-                          <h3 className="text-xl font-bold text-slate-900 mb-1">{driver.full_name}</h3>
+                          <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-1">{driver.full_name}</h3>
                           <div className="flex items-center gap-2 mb-2">
                             <Badge className="bg-amber-100 text-amber-800">Pending Approval</Badge>
                             {hasExpiredDocs && (
@@ -347,7 +348,11 @@ export default function DriverOnboarding() {
 
         {/* Consent Modal */}
         {showConsentModal && consentDriver && (
-          <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <FocusManagedDialog title="Consent Required for Activation" onClose={() => {
+                    setShowConsentModal(false);
+                    setConsentDriver(null);
+                    setDriverConsents({});
+                  }}><div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
             <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
               <div className="p-6 border-b border-slate-200">
                 <div className="flex items-center gap-3">
@@ -355,7 +360,7 @@ export default function DriverOnboarding() {
                     <Lock className="w-6 h-6 text-indigo-600" />
                   </div>
                   <div>
-                    <h2 className="text-xl font-bold text-slate-900">
+                    <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900">
                       Consent Required for Activation
                     </h2>
                     <p className="text-sm text-slate-600">
@@ -399,7 +404,7 @@ export default function DriverOnboarding() {
                 </Button>
               </div>
             </div>
-          </div>
+          </div></FocusManagedDialog>
         )}
 
       </div>

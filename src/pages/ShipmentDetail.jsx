@@ -1,3 +1,4 @@
+import LoadingSkeleton from '@/components/design-system/LoadingSkeleton';
 
 import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -60,14 +61,7 @@ export default function ShipmentDetail() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-indigo-50 p-6 md:p-8">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center py-12">
-            <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
-            <p className="mt-4 text-slate-600">Loading shipment details...</p>
-          </div>
-        </div>
-      </div>
+      <LoadingSkeleton />
     );
   }
 
@@ -77,7 +71,7 @@ export default function ShipmentDetail() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center py-12">
             <AlertCircle className="w-16 h-16 text-red-500 mx-auto mb-4" />
-            <h2 className="text-2xl font-bold text-slate-900 mb-2">Shipment Not Found</h2>
+            <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900 mb-2">Shipment Not Found</h2>
             <p className="text-slate-600 mb-6">The shipment you're looking for doesn't exist.</p>
             <Link to={createPageUrl("LoadBoard")}>
               <Button>Return to Load Board</Button>
@@ -108,12 +102,12 @@ export default function ShipmentDetail() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Link to={createPageUrl("LoadBoard")}>
-              <Button variant="outline" size="icon">
+              <Button aria-label="Go back" variant="outline" size="icon">
                 <ArrowLeft className="w-4 h-4" />
               </Button>
             </Link>
             <div>
-              <h1 className="text-3xl font-bold text-slate-900">
+              <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight text-slate-900">
                 {load.load_number || `LOAD-${load.id.slice(0, 8)}`}
               </h1>
               <Badge className={

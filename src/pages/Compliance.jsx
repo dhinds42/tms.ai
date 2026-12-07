@@ -87,7 +87,7 @@ export default function Compliance() {
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <h3 className="text-2xl font-bold text-slate-900">Overall Compliance Score</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-slate-900">Overall Compliance Score</h3>
                   <div className="flex items-center gap-4">
                     <div className="flex items-center gap-2">
                       <CheckCircle className="w-4 h-4 text-emerald-600" />

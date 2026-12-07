@@ -122,7 +122,7 @@ export default function WebhookManager() {
               readOnly
               className="flex-1 px-3 py-2 border border-slate-300 rounded-lg bg-slate-50 text-sm font-mono"
             />
-            <Button onClick={copyWebhookUrl} variant="outline" size="sm">
+            <Button aria-label="Copy" onClick={copyWebhookUrl} variant="outline" size="sm">
               <Copy className="w-4 h-4" />
             </Button>
           </div>

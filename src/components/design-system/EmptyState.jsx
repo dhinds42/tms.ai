@@ -22,7 +22,7 @@ export default function EmptyState({
     <Card className={`border border-slate-200 ${className}`}>
       <CardContent className="p-12 text-center">
         {Icon && <Icon className="w-12 h-12 text-muted mx-auto mb-4" />}
-        <h3 style={{ color: 'var(--text-primary)' }} className="text-lg font-semibold mb-2">{title}</h3>
+        <h3 style={{ color: 'var(--text-primary)' }} className="text-lg font-semibold leading-snug mb-2">{title}</h3>
         {description && (
           <p style={{ color: 'var(--text-secondary)' }} className="text-sm mb-6">{description}</p>
         )}

@@ -50,7 +50,7 @@ export default function PerformanceDashboard() {
         
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-slate-900">Performance Dashboard</h1>
+            <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight text-slate-900">Performance Dashboard</h1>
             <p className="text-slate-600 mt-1">Real-time system monitoring and alerting</p>
           </div>
           <Button onClick={loadMetrics} className="bg-indigo-600">

@@ -164,7 +164,7 @@ export default function EnhancedMobileDriverApp() {
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-1">
-                        <h3 className="font-semibold text-slate-900 text-sm">{feature.title}</h3>
+                        <h3 className="text-lg font-semibold leading-snug text-slate-900">{feature.title}</h3>
                         <Badge className={`bg-${feature.color}-600 text-xs`}>{feature.status}</Badge>
                       </div>
                       <p className="text-xs text-slate-600">{feature.description}</p>
@@ -187,7 +187,7 @@ export default function EnhancedMobileDriverApp() {
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-1">
-                        <h3 className="font-semibold text-slate-900 text-sm">{feature.title}</h3>
+                        <h3 className="text-lg font-semibold leading-snug text-slate-900">{feature.title}</h3>
                         <Badge variant="outline" className="text-xs">{feature.badge}</Badge>
                       </div>
                       <p className="text-xs text-slate-600">{feature.description}</p>

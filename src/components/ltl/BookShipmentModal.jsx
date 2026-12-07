@@ -1,3 +1,4 @@
+import FocusManagedDialog from '@/components/ui/FocusManagedDialog';
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -41,14 +42,14 @@ export default function BookShipmentModal({ order, onClose, onConfirmBooking }) 
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
+    <FocusManagedDialog title="Book Shipment" onClose={onClose}><div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
       <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full my-8">
         <div className="sticky top-0 bg-white border-b p-6 flex items-center justify-between rounded-t-2xl z-10">
           <div>
-            <h2 className="text-2xl font-bold">Book Shipment</h2>
+            <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight">Book Shipment</h2>
             <p className="text-slate-600 mt-1">{order.order_number}</p>
           </div>
-          <button onClick={onClose} className="p-2 hover:bg-slate-100 rounded-lg" disabled={isBooking}>
+          <button aria-label="Close" onClick={onClose} className="p-2 hover:bg-slate-100 rounded-lg" disabled={isBooking}>
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -57,7 +58,7 @@ export default function BookShipmentModal({ order, onClose, onConfirmBooking }) 
           
           {/* Summary */}
           <div className="p-6 bg-indigo-50 rounded-xl border border-indigo-200">
-            <h3 className="font-bold text-lg mb-4">Booking Summary</h3>
+            <h3 className="text-lg font-semibold leading-snug mb-4">Booking Summary</h3>
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <p className="text-sm text-slate-600">Carrier</p>
@@ -83,7 +84,7 @@ export default function BookShipmentModal({ order, onClose, onConfirmBooking }) 
           {/* Pickup */}
           {!locationValidation.pickup && (
             <div className="border-2 border-emerald-200 rounded-xl p-6">
-              <h3 className="font-bold mb-4">Pickup Location</h3>
+              <h3 className="text-lg font-semibold leading-snug mb-4">Pickup Location</h3>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label>Address *</Label>
@@ -111,7 +112,7 @@ export default function BookShipmentModal({ order, onClose, onConfirmBooking }) 
           {/* Delivery */}
           {!locationValidation.delivery && (
             <div className="border-2 border-red-200 rounded-xl p-6">
-              <h3 className="font-bold mb-4">Delivery Location</h3>
+              <h3 className="text-lg font-semibold leading-snug mb-4">Delivery Location</h3>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label>Address *</Label>
@@ -140,7 +141,7 @@ export default function BookShipmentModal({ order, onClose, onConfirmBooking }) 
           {locationValidation.pickup && locationValidation.delivery && (
             <div className="p-6 bg-emerald-50 rounded-xl border border-emerald-200">
               <CheckCircle className="w-6 h-6 text-emerald-700 mb-2" />
-              <h3 className="font-bold text-lg mb-2">Ready to Book</h3>
+              <h3 className="text-lg font-semibold leading-snug mb-2">Ready to Book</h3>
               <p className="text-slate-600 mb-4">All details complete</p>
 
               <Button
@@ -165,6 +166,6 @@ export default function BookShipmentModal({ order, onClose, onConfirmBooking }) 
 
         </div>
       </div>
-    </div>
+    </div></FocusManagedDialog>
   );
 }

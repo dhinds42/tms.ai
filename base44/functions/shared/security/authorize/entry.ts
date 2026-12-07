@@ -26,18 +26,10 @@ export function hasPermission(
   // Check role-based permissions
   const rolePermissions = getRolePermissions(user.role);
   
-  const hasBasePermission = rolePermissions.some(p => 
-    p.resource === permission.resource && p.action === permission.action
-  );
-  
-  if (!hasBasePermission) return false;
-  
-  // Check conditional permissions
-  if (permission.condition && entity) {
-    return permission.condition(entity, user);
-  }
-  
-  return true;
+  const matches = rolePermissions.filter(p => p.resource === permission.resource && p.action === permission.action);
+  const allowed = matches.some(rule => !rule.condition || (entity && rule.condition(entity, user)));
+  if (!allowed) return false;
+  return !permission.condition || Boolean(entity && permission.condition(entity, user));
 }
 
 /**

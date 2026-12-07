@@ -61,7 +61,7 @@ export default function AccessorialRequestForm({ loadId, stopId, onSubmit, onCan
         </CardTitle>
       </CardHeader>
       <CardContent className="p-6">
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="p-4 space-y-4">
           <div>
             <Label>Type *</Label>
             <Select

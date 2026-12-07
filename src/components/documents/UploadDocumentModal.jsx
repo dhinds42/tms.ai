@@ -21,9 +21,12 @@ import {
 } from "@/components/ui/select";
 import { Upload, Loader2, CheckCircle, AlertTriangle } from "lucide-react";
 import { base44 } from "@/api/base44Client";
-import { validateUploadFormat, logDocumentAction, SUPPORTED_FORMATS, getFormatBadgeColor } from "../utils/documentFormatHandler.jsx";
+import { useCurrentOrgId } from '@/components/hooks/useCurrentOrg';
+import { validateDocumentFile, withUploadTimeout } from '@/lib/documentUpload';
+import { validateUploadFormat, logDocumentAction, getFormatBadgeColor } from "../utils/documentFormatHandler.jsx";
 
 export default function UploadDocumentModal({ loads, onSave, onClose, isLoading }) {
+  const orgId = useCurrentOrgId();
   const [formData, setFormData] = useState({
     load_id: '',
     document_type: 'other',
@@ -36,6 +39,8 @@ export default function UploadDocumentModal({ loads, onSave, onClose, isLoading 
   const handleFileChange = (e) => {
     if (e.target.files && e.target.files[0]) {
       const selectedFile = e.target.files[0];
+      try { validateDocumentFile(selectedFile); }
+      catch (error) { setValidationError(error.message); setFile(null); return; }
       
       // Validate format
       const validation = validateUploadFormat(selectedFile.name);
@@ -51,22 +56,29 @@ export default function UploadDocumentModal({ loads, onSave, onClose, isLoading 
   };
 
   const handleSubmit = async () => {
+    if (uploading || isLoading) return;
     if (!file) {
       alert('Please select a file to upload');
       return;
     }
 
     setUploading(true);
+    setValidationError(null);
     try {
+      validateDocumentFile(file);
       // Get current user
       const user = await base44.auth.me();
       
-      // Upload file using Core integration
-      const uploadResult = await base44.integrations.Core.UploadPrivateFile({ file });
-      
+      const parentLoad = formData.load_id ? loads?.find(load => load.id === formData.load_id) : null;
+      const documentOrg = parentLoad?.org_id || orgId;
+      if (!documentOrg || (formData.load_id && !parentLoad?.org_id)) throw new Error('Organization ownership is unavailable. Refresh your workspace before uploading.');
+      const uploadResult = await withUploadTimeout(base44.integrations.Core.UploadPrivateFile({ file }));
+      if (!uploadResult.file_uri) throw new Error('Upload did not return a private file reference.');
+
       // Create document record with file URL
       const documentData = {
         ...formData,
+        org_id: documentOrg,
         file_url: uploadResult.file_uri,
         file_name: file.name,
         file_size: file.size,
@@ -94,14 +106,15 @@ export default function UploadDocumentModal({ loads, onSave, onClose, isLoading 
 
     } catch (error) {
       console.error('Upload error:', error);
-      alert('Failed to upload file. Please try again.');
+      setValidationError(error.message || 'Upload failed. Check Documents before retrying.');
+    } finally {
       setUploading(false);
     }
   };
 
   return (
     <Dialog open={true} onOpenChange={onClose}>
-      <DialogContent className="max-w-2xl">
+      <DialogContent className="max-w-2xl" aria-busy={uploading || isLoading}>
         <DialogHeader>
           <DialogTitle className="text-2xl font-bold bg-gradient-to-r from-blue-900 to-indigo-900 bg-clip-text text-transparent">
             Upload Document
@@ -112,12 +125,13 @@ export default function UploadDocumentModal({ loads, onSave, onClose, isLoading 
           
           {/* File Upload */}
           <div>
-            <Label>Select File *</Label>
+            <Label htmlFor="document-file">Select File * (maximum 10 MiB)</Label>
             <div className="mt-2">
               <Input
+                id="document-file"
                 type="file"
                 onChange={handleFileChange}
-                accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.xlsx,.xls,.csv"
+                accept="application/pdf,image/jpeg,image/png"
                 className="cursor-pointer"
               />
               
@@ -142,10 +156,10 @@ export default function UploadDocumentModal({ loads, onSave, onClose, isLoading 
 
               {/* Validation Error */}
               {validationError && (
-                <div className="mt-3 p-3 bg-red-50 border border-red-200 rounded-lg">
+                <div role="alert" className="mt-3 p-3 bg-red-50 border border-red-200 rounded-lg">
                   <div className="flex items-center gap-2">
                     <AlertTriangle className="w-4 h-4 text-red-600" />
-                    <span className="text-sm font-semibold text-red-900">Invalid Format</span>
+                    <span className="text-sm font-semibold text-red-900">Upload needs attention</span>
                   </div>
                   <p className="text-sm text-red-800 mt-1">{validationError}</p>
                 </div>
@@ -155,7 +169,7 @@ export default function UploadDocumentModal({ loads, onSave, onClose, isLoading 
               <div className="mt-3 p-3 bg-blue-50 border border-blue-200 rounded-lg">
                 <p className="text-xs font-semibold text-blue-900 mb-1">✅ Supported Formats:</p>
                 <div className="flex flex-wrap gap-2">
-                  {SUPPORTED_FORMATS.UPLOAD.map(fmt => (
+                  {['pdf', 'jpg', 'png'].map(fmt => (
                     <Badge key={fmt} className={getFormatBadgeColor(fmt)} style={{ fontSize: '10px' }}>
                       {fmt.toUpperCase()}
                     </Badge>
@@ -167,12 +181,12 @@ export default function UploadDocumentModal({ loads, onSave, onClose, isLoading 
 
           {/* Document Type */}
           <div>
-            <Label>Document Type *</Label>
+            <Label htmlFor="document-type">Document Type *</Label>
             <Select 
               value={formData.document_type} 
               onValueChange={(value) => setFormData({...formData, document_type: value})}
             >
-              <SelectTrigger>
+              <SelectTrigger id="document-type">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -190,16 +204,16 @@ export default function UploadDocumentModal({ loads, onSave, onClose, isLoading 
 
           {/* Associated Load */}
           <div>
-            <Label>Associate with Load (Optional)</Label>
+            <Label htmlFor="document-load">Associate with Load (Optional)</Label>
             <Select 
-              value={formData.load_id} 
-              onValueChange={(value) => setFormData({...formData, load_id: value})}
+              value={formData.load_id || 'none'}
+              onValueChange={(value) => setFormData({...formData, load_id: value === 'none' ? '' : value})}
             >
-              <SelectTrigger>
+              <SelectTrigger id="document-load">
                 <SelectValue placeholder="Select a load..." />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value={null}>None</SelectItem>
+                <SelectItem value="none">None</SelectItem>
                 {loads?.slice(0, 20).map(load => (
                   <SelectItem key={load.id} value={load.id}>
                     {load.load_number || `#${load.id.slice(0, 8)}`} - {load.pickup_location?.city} → {load.dropoff_location?.city}
@@ -211,8 +225,9 @@ export default function UploadDocumentModal({ loads, onSave, onClose, isLoading 
 
           {/* Notes */}
           <div>
-            <Label>Notes (Optional)</Label>
+            <Label htmlFor="document-notes">Notes (Optional)</Label>
             <Textarea
+              id="document-notes"
               value={formData.notes}
               onChange={(e) => setFormData({...formData, notes: e.target.value})}
               placeholder="Add any relevant notes about this document..."

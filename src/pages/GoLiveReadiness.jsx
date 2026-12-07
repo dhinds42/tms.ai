@@ -278,7 +278,7 @@ export default function GoLiveReadiness() {
           <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-2xl mb-4 shadow-lg">
             <Shield className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent mb-2">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent mb-2">
             Go-Live Readiness Checklist
           </h1>
           <p className="text-slate-600 text-lg">
@@ -327,7 +327,7 @@ export default function GoLiveReadiness() {
           <Card className="border-2 border-indigo-200">
             <CardContent className="p-8 text-center">
               <Shield className="w-16 h-16 text-indigo-400 mx-auto mb-4" />
-              <h3 className="text-xl font-bold text-slate-900 mb-2">Ready to validate?</h3>
+              <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">Ready to validate?</h3>
               <p className="text-slate-600 mb-6">
                 Run comprehensive validation across all production readiness criteria
               </p>

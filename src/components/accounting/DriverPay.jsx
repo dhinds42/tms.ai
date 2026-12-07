@@ -47,7 +47,7 @@ export default function DriverPay({ loads, drivers, ownerOperators, isLoading })
       driverPayData[driver.id] = {
         id: driver.id,
         name: driver.full_name || driver.company_name,
-        type: driver.hasOwnProperty('lease_agreement_date') ? 'Owner Operator' : 'Company Driver',
+        type: Object.prototype.hasOwnProperty.call(driver, 'lease_agreement_date') ? 'Owner Operator' : 'Company Driver',
         loads: [],
         totalLoads: 0,
         totalMiles: 0,
@@ -196,7 +196,7 @@ export default function DriverPay({ loads, drivers, ownerOperators, isLoading })
               <div key={driver.id} className="border border-slate-200 rounded-xl p-6 hover:shadow-lg transition-shadow">
                 <div className="flex items-start justify-between mb-4">
                   <div>
-                    <h3 className="text-xl font-bold text-slate-900">{driver.name}</h3>
+                    <h3 className="text-lg font-semibold leading-snug text-slate-900">{driver.name}</h3>
                     <div className="flex items-center gap-2 mt-1">
                       <Badge className={
                         driver.type === 'Owner Operator' ? 'bg-purple-100 text-purple-800' : 'bg-blue-100 text-blue-800'

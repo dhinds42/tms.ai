@@ -1,3 +1,5 @@
+import FocusManagedDialog from '@/components/ui/FocusManagedDialog';
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -81,10 +83,10 @@ export default function CarrierLaneManagement() {
     };
 
     return (
-      <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+      <FocusManagedDialog title="Add Carrier Lane" onClose={() => setShowAddModal(false)}><div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
         <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full">
           <div className="p-6 border-b border-slate-200">
-            <h2 className="text-2xl font-bold text-slate-900">Add Carrier Lane</h2>
+            <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900">Add Carrier Lane</h2>
           </div>
           <div className="p-6 space-y-4">
             
@@ -199,7 +201,7 @@ export default function CarrierLaneManagement() {
 
           </div>
         </div>
-      </div>
+      </div></FocusManagedDialog>
     );
   };
 
@@ -235,7 +237,7 @@ export default function CarrierLaneManagement() {
         <div className="flex gap-4">
           <div className="flex-1 relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
-            <Input
+            <DebouncedSearchInput
               placeholder="Search by carrier, city..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -250,7 +252,7 @@ export default function CarrierLaneManagement() {
               <div className="flex items-start justify-between">
                 <div className="flex-1">
                   <div className="flex items-center gap-3 mb-3">
-                    <h3 className="font-bold text-slate-900">{lane.carrier_name}</h3>
+                    <h3 className="text-lg font-semibold leading-snug text-slate-900">{lane.carrier_name}</h3>
                     <Badge className="bg-blue-100 text-blue-800 capitalize">
                       {lane.equipment_type.replace('_', ' ')}
                     </Badge>
@@ -298,10 +300,10 @@ export default function CarrierLaneManagement() {
                 </div>
 
                 <div className="flex flex-col gap-2 ml-4">
-                  <Button size="sm" variant="outline">
+                  <Button aria-label="Edit" size="sm" variant="outline">
                     <Edit className="w-3 h-3" />
                   </Button>
-                  <Button 
+                  <Button aria-label="Delete"
                     onClick={() => handleDelete(lane.id)}
                     size="sm" 
                     variant="outline"

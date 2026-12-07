@@ -1,3 +1,5 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
+import LoadingSkeleton from '@/components/design-system/LoadingSkeleton';
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -71,7 +73,7 @@ export default function RecruitingTab() {
         <CardContent className="p-6">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
-              <h2 className="text-2xl font-bold text-slate-900">Recruiting Pipeline</h2>
+              <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900">Recruiting Pipeline</h2>
               <p className="text-slate-600 mt-1">Manage candidates and hiring process</p>
             </div>
             <Button onClick={() => setShowAddModal(true)} className="bg-gradient-to-r from-amber-600 to-orange-600 text-white">
@@ -83,7 +85,7 @@ export default function RecruitingTab() {
           {/* Search */}
           <div className="mt-6 relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
-            <Input
+            <DebouncedSearchInput
               placeholder="Search candidates..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -106,14 +108,12 @@ export default function RecruitingTab() {
 
       {/* Candidates Grid */}
       {isLoading ? (
-        <div className="text-center py-12">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-amber-600"></div>
-        </div>
+        <LoadingSkeleton />
       ) : filteredCandidates.length === 0 ? (
         <Card className="border-0 shadow-xl bg-white">
           <CardContent className="p-12 text-center">
             <UserPlus className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-slate-900 mb-2">No candidates found</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">No candidates found</h3>
             <p className="text-slate-600">Add candidates to start building your talent pipeline</p>
           </CardContent>
         </Card>
@@ -128,7 +128,7 @@ export default function RecruitingTab() {
                       {candidate.first_name?.[0]}{candidate.last_name?.[0]}
                     </div>
                     <div>
-                      <h3 className="font-bold text-slate-900">
+                      <h3 className="text-lg font-semibold leading-snug text-slate-900">
                         {candidate.first_name} {candidate.last_name}
                       </h3>
                       <Badge className="mt-1">

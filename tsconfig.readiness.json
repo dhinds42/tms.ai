@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.enterprise.json",
+  "include": [
+    "docs/enterprise/base44-sdk.d.ts",
+    "docs/readiness/base44-runtime.d.ts",
+    "base44/functions/api/testRLS/entry.ts",
+    "base44/shared/security/rlsVerification.ts",
+    "base44/shared/security/webhookSignatures.ts",
+    "base44/functions/__tests__/readinessSecurity.test/entry.ts",
+    "src/components/settings/ServerIntegrationNotice.tsx",
+    "base44/functions/__tests__/dependencyCompatibility.test/entry.ts",
+    "base44/functions/api/testProviderAuth/entry.ts",
+    "base44/shared/security/providerAuthDiagnostics.ts",
+    "base44/functions/__tests__/providerAuthDiagnostics.test.ts",
+    "base44/shared/security/tenantIsolationAcceptance.ts",
+    "base44/functions/api/tenantIsolationAcceptance/entry.ts",
+    "base44/functions/__tests__/tenantIsolationAcceptance.test.ts"
+  ]
+}

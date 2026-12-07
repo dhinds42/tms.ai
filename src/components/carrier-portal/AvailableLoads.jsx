@@ -30,7 +30,7 @@ export default function AvailableLoads({ loads, carrierId }) {
     return (
       <div className="text-center py-12">
         <Package className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-        <h3 className="text-lg font-semibold text-slate-900 mb-2">No Loads Available</h3>
+        <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">No Loads Available</h3>
         <p className="text-slate-600">Check back later for new opportunities</p>
       </div>
     );
@@ -43,7 +43,7 @@ export default function AvailableLoads({ loads, carrierId }) {
           
           <div className="flex items-start justify-between mb-4">
             <div>
-              <h3 className="font-bold text-slate-900 text-lg">
+              <h3 className="text-lg font-semibold leading-snug text-slate-900">
                 {load.load_number || `Load #${load.id.slice(0, 8)}`}
               </h3>
               <div className="flex items-center gap-2 mt-2">

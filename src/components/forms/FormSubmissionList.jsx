@@ -61,11 +61,11 @@ export default function FormSubmissionList({ submissions }) {
                 )}
               </div>
               <div className="flex gap-2">
-                <Button variant="outline" size="sm">
+                <Button aria-label="View details" variant="outline" size="sm">
                   <Eye className="w-4 h-4" />
                 </Button>
                 {submission.pdf_generated_url && (
-                  <Button variant="outline" size="sm">
+                  <Button aria-label="Download" variant="outline" size="sm">
                     <Download className="w-4 h-4" />
                   </Button>
                 )}

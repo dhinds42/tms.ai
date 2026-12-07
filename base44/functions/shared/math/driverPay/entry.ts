@@ -3,26 +3,29 @@
  */
 
 import * as Money from '../../../../shared/math/money.ts';
+import { nonNegativeNumber, safeCents } from '../../../../shared/math/numeric.ts';
 
 /**
  * Calculate driver pay - cents per mile
  */
-export function calcDriverPayCPM(miles: number, centsPerMile: number): Money.Cents {
-  if (miles < 0) throw new Error('Miles cannot be negative');
-  if (centsPerMile < 0) throw new Error('Rate per mile cannot be negative');
-  
-  return Math.round(miles * centsPerMile);
+export function calcDriverPayCPM(miles: unknown, centsPerMile: unknown): Money.Cents {
+  const distance = nonNegativeNumber(miles, 'Miles');
+  const rate = nonNegativeNumber(centsPerMile, 'Cents per mile');
+  return safeCents(Math.round(distance * rate), 'Driver pay');
 }
 
 /**
  * Calculate driver pay - percentage of load
  */
 export function calcDriverPayPercent(loadRevenue: Money.Cents, percentage: number): Money.Cents {
+  safeCents(loadRevenue, 'Load revenue');
+  nonNegativeNumber(loadRevenue, 'Load revenue');
+  nonNegativeNumber(percentage, 'Percentage');
   if (percentage < 0 || percentage > 100) {
     throw new Error(`Invalid percentage: ${percentage}%`);
   }
   
-  return Money.percentage(loadRevenue, percentage);
+  return safeCents(Money.percentage(loadRevenue, percentage), 'Driver pay');
 }
 
 /**

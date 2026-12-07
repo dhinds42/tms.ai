@@ -159,7 +159,7 @@ export default function AutomatedRateConfirmationAI() {
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent">
+            <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent">
               Automated Rate Confirmation AI
             </h1>
             <p className="text-slate-600 mt-2">
@@ -358,7 +358,7 @@ export default function AutomatedRateConfirmationAI() {
                 <div className="space-y-6">
                   {/* Header */}
                   <div className="text-center pb-4 border-b border-slate-200">
-                    <h2 className="text-xl font-bold text-slate-900">RATE CONFIRMATION</h2>
+                    <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900">RATE CONFIRMATION</h2>
                     <p className="text-slate-600">Load #{generatedRateCon.loadNumber}</p>
                     <p className="text-xs text-slate-500 mt-1">
                       Generated: {new Date(generatedRateCon.generatedAt).toLocaleString()}
@@ -367,7 +367,7 @@ export default function AutomatedRateConfirmationAI() {
 
                   {/* Carrier Info */}
                   <div className="p-4 bg-slate-50 rounded-lg">
-                    <h3 className="font-semibold text-slate-900 mb-2 flex items-center gap-2">
+                    <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2 flex items-center gap-2">
                       <Truck className="w-4 h-4" /> Carrier Information
                     </h3>
                     <div className="grid grid-cols-2 gap-2 text-sm">
@@ -393,7 +393,7 @@ export default function AutomatedRateConfirmationAI() {
                   {/* Route */}
                   <div className="grid grid-cols-2 gap-4">
                     <div className="p-4 bg-emerald-50 rounded-lg">
-                      <h3 className="font-semibold text-slate-900 mb-2 flex items-center gap-2">
+                      <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2 flex items-center gap-2">
                         <MapPin className="w-4 h-4 text-emerald-600" /> Pickup
                       </h3>
                       <p className="font-medium">{generatedRateCon.pickup.location}</p>
@@ -404,7 +404,7 @@ export default function AutomatedRateConfirmationAI() {
                       </p>
                     </div>
                     <div className="p-4 bg-blue-50 rounded-lg">
-                      <h3 className="font-semibold text-slate-900 mb-2 flex items-center gap-2">
+                      <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2 flex items-center gap-2">
                         <MapPin className="w-4 h-4 text-blue-600" /> Delivery
                       </h3>
                       <p className="font-medium">{generatedRateCon.delivery.location}</p>
@@ -440,7 +440,7 @@ export default function AutomatedRateConfirmationAI() {
 
                   {/* Terms */}
                   <div>
-                    <h3 className="font-semibold text-slate-900 mb-2">Terms & Conditions</h3>
+                    <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">Terms & Conditions</h3>
                     <ul className="text-sm text-slate-600 space-y-1">
                       {generatedRateCon.terms.map((term, idx) => (
                         <li key={idx} className="flex items-start gap-2">
@@ -469,7 +469,7 @@ export default function AutomatedRateConfirmationAI() {
               ) : (
                 <div className="text-center py-12">
                   <FileText className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-                  <h3 className="text-lg font-semibold text-slate-900 mb-2">Select a Load</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">Select a Load</h3>
                   <p className="text-slate-600">Click on a pending load to generate rate confirmation</p>
                 </div>
               )}

@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -181,7 +182,7 @@ export default function CreditHoldManagement() {
           <CardContent className="p-3">
             <div className="relative">
               <Search className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-              <Input
+              <DebouncedSearchInput
                 placeholder="Search customers..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -204,7 +205,7 @@ export default function CreditHoldManagement() {
                 <div key={customer.id} className="p-3 bg-white rounded-lg border border-red-200">
                   <div className="flex items-start justify-between mb-2">
                     <div>
-                      <h3 className="font-semibold text-slate-900">{customer.party?.legal_name}</h3>
+                      <h3 className="text-lg font-semibold leading-snug text-slate-900">{customer.party?.legal_name}</h3>
                       <p className="text-xs text-slate-500">Outstanding: ${getCustomerOutstanding(customer.party_id).toLocaleString()}</p>
                     </div>
                     <Badge className={customer.credit_hold_status === 'HARD_HOLD' ? 'bg-red-600' : 'bg-amber-600'}>
@@ -294,7 +295,7 @@ export default function CreditHoldManagement() {
                       <div className="flex items-start justify-between">
                         <div className="flex-1">
                           <div className="flex items-center gap-2 mb-1">
-                            <h3 className="font-semibold text-slate-900">{customer.party?.legal_name}</h3>
+                            <h3 className="text-lg font-semibold leading-snug text-slate-900">{customer.party?.legal_name}</h3>
                             {customer.credit_hold_status && customer.credit_hold_status !== 'OFF' ? (
                               <Badge className={customer.credit_hold_status === 'HARD_HOLD' ? 'bg-red-600' : 'bg-amber-600'}>
                                 {customer.credit_hold_status}

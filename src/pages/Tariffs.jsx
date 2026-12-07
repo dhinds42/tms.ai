@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { useScopedEntity } from "@/components/shared/hooks";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -121,7 +122,7 @@ export default function Tariffs() {
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-emerald-900 to-green-900 bg-clip-text text-transparent">
+            <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-emerald-900 to-green-900 bg-clip-text text-transparent">
               Tariff Management
             </h1>
             <p className="text-slate-600 mt-2">
@@ -197,7 +198,7 @@ export default function Tariffs() {
             <div className="flex flex-col md:flex-row gap-4">
               <div className="flex-1 relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
-                <Input
+                <DebouncedSearchInput
                   placeholder="Search by name, carrier, or SCAC..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
@@ -252,7 +253,7 @@ export default function Tariffs() {
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-2">
-                        <h3 className="text-xl font-bold text-slate-900">{tariff.name}</h3>
+                        <h3 className="text-lg font-semibold leading-snug text-slate-900">{tariff.name}</h3>
                         <Badge className={
                           tariff.status === 'active' ? 'bg-emerald-100 text-emerald-800' :
                           tariff.status === 'disabled' ? 'bg-slate-100 text-slate-800' :

@@ -1,3 +1,4 @@
+import FocusManagedDialog from '@/components/ui/FocusManagedDialog';
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -41,14 +42,14 @@ export default function TripCommentsModal({ trip, driver, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+    <FocusManagedDialog title="Trip Comments" onClose={onClose}><div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[80vh] overflow-hidden">
         
         {/* Header */}
         <div className="p-6 border-b border-slate-200">
           <div className="flex items-start justify-between">
             <div>
-              <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
+              <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900 flex items-center gap-2">
                 <MessageSquare className="w-6 h-6" />
                 Trip Comments & Notes
               </h2>
@@ -138,6 +139,6 @@ export default function TripCommentsModal({ trip, driver, onClose }) {
         </div>
 
       </div>
-    </div>
+    </div></FocusManagedDialog>
   );
 }

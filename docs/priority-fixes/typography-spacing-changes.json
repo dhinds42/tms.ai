@@ -1,0 +1,1258 @@
+[
+  {
+    "file": "src/Layout.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/components/AuthLayout.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/UserNotRegisteredError.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/accounting/CommissionsManagement.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/accounting/DriverPay.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/assets/FuelCardManager.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/components/assets/TransponderManager.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/components/backhaul/BackhaulMatches.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/carrier-admin/CarrierPolicyManager.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/components/carrier-admin/PolicyAlertsDashboard.jsx",
+    "elements": 4
+  },
+  {
+    "file": "src/components/carrier-portal/AvailableLoads.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/components/carrier-portal/CarrierProfile.jsx",
+    "elements": 4
+  },
+  {
+    "file": "src/components/carrier-portal/MyBookings.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/components/carriers/AutomatedCarrierOnboarding.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/carriers/CarrierCard.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/carriers/CreateCarrierModal.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/components/carriers/EnhancedVettingModal.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/claims/ClaimsInstructions.jsx",
+    "elements": 7
+  },
+  {
+    "file": "src/components/claims/ClaimsList.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/components/claims/CreateClaimModal.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/components/claims/InsuranceWarnings.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/components/compliance/AutomatedComplianceMonitor.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/contract-assistant/ContractAnalyzer.jsx",
+    "elements": 6
+  },
+  {
+    "file": "src/components/contract-assistant/ContractGenerator.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/contract-assistant/ContractLibrary.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/contract-assistant/ContractTemplates.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/components/crm/ProspectCard.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/crm/ProspectUploadModal.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/components/dashboard/KPICard.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/design-system/EmptyState.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/design-system/PageHeader.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/dispatch/AIRecommendationCard.tsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/dispatch/ActiveLoadCard.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/document-ai/DocumentUploadZone.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/components/document-ai/ProcessingQueue.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/document-processor/ProcessingQueue.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/documents/DataBotProcessor.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/components/documents/DocumentCard.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/drag-drop/DragUploadZone.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/driver-portal/AccessorialRequestForm.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/driver-portal/AccessorialRequestList.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/driver-portal/EscalationForm.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/driver-portal/EscalationList.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/driver-portal/FeatureEligibilityDashboard.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/components/driver-portal/OfferAcknowledgement.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/components/drivers/CreateDriverModal.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/components/drivers/DriverCard.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/drivers/DriverPerformanceLeaderboard.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/financebot/CostOptimization.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/components/financebot/FinancialInsights.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/forms/FormTemplateEditor.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/hr/AddCandidateModal.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/hr/AddEmployeeModal.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/hr/AddPerformanceModal.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/hr/AddTimeOffModal.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/hr/AddTrainingModal.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/hr/EmployeesTab.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/components/hr/PerformanceTab.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/components/hr/RecruitingTab.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/components/hr/TimeOffTab.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/components/hr/TrainingTab.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/components/invoicing/CreateInvoiceModal.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/invoicing/InvoiceCard.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/lane-profitability/LaneBuilder.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/lane-profitability/RateEntryForm.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/lane-rates/ComplianceDashboard.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/components/lane-rates/LaneRateForm.jsx",
+    "elements": 4
+  },
+  {
+    "file": "src/components/lane-rates/LaneRatecard.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/lane-rates/MarginAnalysis.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/components/loadboard/AdvancedLoadFilters.jsx",
+    "elements": 5
+  },
+  {
+    "file": "src/components/loadboard/CreateLoadModal.jsx",
+    "elements": 6
+  },
+  {
+    "file": "src/components/loadboard/DirectionForwardingModal.jsx",
+    "elements": 4
+  },
+  {
+    "file": "src/components/loadboard/RateEngine.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/components/loadboard/RouteOptimizer.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/components/loadboard/modals/AssignCarrierModal.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/loadboard/modals/AssignDriverModal.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/loadboard/modals/LogCheckCallModal.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/loadboard/modals/PostToLoadBoardsModal.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/loadboard/modals/RequestDocsModal.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/loadboard/modals/SendTrackingModal.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/loadboard/modals/ViewLoadLogModal.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/ltl/BookShipmentModal.jsx",
+    "elements": 5
+  },
+  {
+    "file": "src/components/ltl/ClassEstimator.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/ltl/CreateLTLOrderModal.jsx",
+    "elements": 8
+  },
+  {
+    "file": "src/components/ltl/GetRatesModal.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/components/ltl/LTLOrderCard.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/ltl/PricingQuoteModal.jsx",
+    "elements": 5
+  },
+  {
+    "file": "src/components/members/AddMemberModal.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/mobile/AutomatedCheckCalls.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/mobile/EnhancedMobileDriverApp.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/components/modals/FormModal.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/network/AutomatedTendering.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/components/network/RouteOptimizationEngine.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/notifications/NotificationCenter.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/onboarding/OnboardingQueue.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/onboarding/OnboardingWizard.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/opendock/AppointmentScheduler.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/organizations/CreateOrgModal.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/owner-operators/CreateOwnerOperatorModal.jsx",
+    "elements": 5
+  },
+  {
+    "file": "src/components/owner-operators/OwnerOperatorCard.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/payroll/PayrollPeriodSelector.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/performance/DriverScorecard.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/providers/ErrorScreen.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/quotes/QuoteApprovalModal.jsx",
+    "elements": 4
+  },
+  {
+    "file": "src/components/quotes/QuoteForm.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/components/quotes/SpotQuoteRequestModal.jsx",
+    "elements": 4
+  },
+  {
+    "file": "src/components/rbac/AISecurityAuditor.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/reports/IFTAReport.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/rosie/DelayAlerts.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/rosie/ETAPredictionCard.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/scout/ScoutAnalysis.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/settings/RolePermissionsTab.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/components/shipper-portal/ShipperInvoices.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/shipper-portal/ShipperLoadForm.jsx",
+    "elements": 4
+  },
+  {
+    "file": "src/components/shipper-portal/ShipperLoadsList.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/shippers/CreateShipperModal.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/components/shippers/ShipperCRM.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/components/shippers/ShipperCard.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/templates/CreateTemplateModal.jsx",
+    "elements": 8
+  },
+  {
+    "file": "src/components/templates/TemplateCard.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/tenderbot/TenderMatchCard.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/tracking/CompletedStops.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/tracking/FleetLocationMap.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/components/tracking/StatusAlertsDashboard.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/trip-planner/DriverTimeline.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/trip-planner/TripCommentsModal.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/truckload/CarrierLaneManagement.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/components/truckload/ElectronicDispatch.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/components/workflow/ComprehensiveAutomationEngine.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/components/workflow/NotificationCenter.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/components/workflow/WorkflowBuilder.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/lib/PageNotFound.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/ABTestingDashboard.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/AICarrierRisk.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/AIDocumentVerification.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/AILoadForecasting.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/AIRouteCostAnalysis.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/APIDocumentation.jsx",
+    "elements": 5
+  },
+  {
+    "file": "src/pages/APIEndpointDesign.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/AccessDenied.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/Accessorials.jsx",
+    "elements": 4
+  },
+  {
+    "file": "src/pages/AccountingIntegration.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/pages/ActivityPlanning.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/AdvancedFSCTableManagement.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/AdvancedProfitabilityDashboard.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/AdvancedReporting.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/AppointmentBooking.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/AppointmentsBook.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/AssetManagement.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/AssetUtilization.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/AuditPackExport.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/AuditTrail.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/AutomatedRateConfirmationAI.jsx",
+    "elements": 7
+  },
+  {
+    "file": "src/pages/AutomatedSyncEngine.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/BackhaulOptimizer.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/BlockchainFreight.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/BrokerNetwork.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/CapacityPlanning.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/CarTransportModule.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/CarbonDashboard.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/CarrierCapacityExchange.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/CarrierPerformanceScore.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/CarrierPerformanceScorecards.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/CarrierPolicyManagementUI.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/CarrierProcurement.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/ChargebackManagement.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/ClaimsInsurance.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/CommissionManagement.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/Compliance.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/ComplianceChecklist.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/ContainerTracking.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/ContractAssistant.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/CreditHoldManagement.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/CrossDockOperations.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/CustomerFSCTableBuilder.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/CustomerLaneManagement.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/pages/CustomerManagement.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/pages/CustomerNotifications.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/CustomerOnboarding.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/CustomerPricingExplainer.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/pages/CustomerSelfServicePortal.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/pages/CustomerSuccess.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/CustomsCompliance.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/DOTAuditPrep.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/Dashboard.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/DataArchive.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/DataImport.jsx",
+    "elements": 4
+  },
+  {
+    "file": "src/pages/DataModelERD.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/DataRetentionPolicy.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/DetentionDemurrage.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/DispatchAssistant.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/DispatchConsole.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/DispatchOptimizationAI.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/DocumentAI.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/DocumentFormatTest.jsx",
+    "elements": 8
+  },
+  {
+    "file": "src/pages/DocumentProcessor.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/Documents.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/DrayageOperations.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/DriverCoachingHub.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/DriverCompliance.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/DriverLaneAcceptance.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/DriverOnboarding.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/pages/DriverPerformance.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/DriverPerformanceDashboard.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/DriverPerformanceScoring.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/DriverPortal.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/DriverRewards.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/DriverScheduling.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/DriverWorkflowDashboard.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/DynamicPricing.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/EDIManagement.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/EmailParser.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/EngineeringRoadmap.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/ExpenseManagement.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/FMCSAComplianceCenter.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/FeatureAdoptionCampaigns.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/FinalMileDelivery.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/pages/FinanceBot.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/FormBuilder.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/FraudDetection.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/FreightAudit.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/FreightRateEstimator.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/pages/GeofencingAlerts.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/GlobalTradeManagement.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/GoLiveReadiness.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/HRManagement.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/HazmatCompliance.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/pages/IndustryBenchmarking.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/InsuranceManagementCenter.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/IntermodalOperations.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/Invoicing.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/LTLManagement.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/LaneBidding.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/LaneProfitability.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/LaneRateManagement.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/LoadBoardConnector.jsx",
+    "elements": 4
+  },
+  {
+    "file": "src/pages/LoadConsolidation.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/LoadDocumentProcessor.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/LoadManagementQA.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/pages/LoadPlanning3D.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/LoadTemplates.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/MVPRoadmap.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/pages/MaintenanceAlerts.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/MarketRateFeed.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/MemberManagement.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/MigrationDashboard.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/MobileDriverApp.jsx",
+    "elements": 9
+  },
+  {
+    "file": "src/pages/MultiModalOrchestration.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/pages/NetworkOptimization.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/NotFound.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/OAuthConsent.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/OpendockIntegration.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/pages/OpendockLoadBrowser.jsx",
+    "elements": 5
+  },
+  {
+    "file": "src/pages/OrganizationAdmin.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/OversizedHeavyHaul.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/pages/OwnerOperatorCompliance.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/OwnerOperatorOnboarding.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/OwnerOperatorPortal.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/PerformanceDashboard.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/PolicyAlertsManagement.jsx",
+    "elements": 3
+  },
+  {
+    "file": "src/pages/PredictiveAnalyticsDashboard.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/ProspectIntake.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/QAReport.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/QuoteManagement.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/QuoteToCash.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/RFPManagement.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/RateNegotiationAssistant.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/RateNegotiator.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/RateShoppingAggregator.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/ReeferManagement.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/RevenueManagement.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/Rosie.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/RouteOptimizer.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/SafetyManagement.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/SavedSearches.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/ScoutAgent.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/SecurityAuditCenter.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/SecurityComplianceReport.jsx",
+    "elements": 9
+  },
+  {
+    "file": "src/pages/Settings.jsx",
+    "elements": 24
+  },
+  {
+    "file": "src/pages/ShipmentConsolidation.jsx",
+    "elements": 6
+  },
+  {
+    "file": "src/pages/ShipmentDetail.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/ShipmentVisibilityHub.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/SmartLoadMatching.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/SyncDashboard.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/SyncManagement.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/SystemPerformance.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/SystemRequirementsSpec.jsx",
+    "elements": 14
+  },
+  {
+    "file": "src/pages/TMSBAnalytics.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/TMSBCompliance.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/TMSBDashboard.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/TMSBDispatch.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/TMSBDocuments.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/TMSBLoadBoard.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/TMSBSettings.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/TMSMarketplace.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/TariffWizard.jsx",
+    "elements": 6
+  },
+  {
+    "file": "src/pages/Tariffs.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/TenderBot.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/TrackAndTrace.jsx",
+    "elements": 7
+  },
+  {
+    "file": "src/pages/TripPlanner.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/USPSAddressValidation.jsx",
+    "elements": 6
+  },
+  {
+    "file": "src/pages/USSteelRatingManager.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/UnifiedCommunicationHub.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/UniversalSearch.jsx",
+    "elements": 4
+  },
+  {
+    "file": "src/pages/UserRoles.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/UserTrainingManual.jsx",
+    "elements": 4
+  },
+  {
+    "file": "src/pages/VarianceInbox.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/VendorManagement.jsx",
+    "elements": 2
+  },
+  {
+    "file": "src/pages/VoiceAssistant.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/WarehouseManagement.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/WebhookIntegrations.jsx",
+    "elements": 8
+  },
+  {
+    "file": "src/pages/WebhookManagement.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/WorkflowAutomation.jsx",
+    "elements": 1
+  },
+  {
+    "file": "src/pages/YardManagement.jsx",
+    "elements": 1
+  }
+]

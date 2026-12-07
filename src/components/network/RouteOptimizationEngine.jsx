@@ -148,7 +148,7 @@ Provide route optimization recommendations including:
           {optimizationResults && (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="font-semibold text-slate-900 flex items-center gap-2">
+                <h3 className="text-lg font-semibold leading-snug text-slate-900 flex items-center gap-2">
                   <BarChart2 className="w-4 h-4" />
                   Optimized Routes ({optimizationResults.optimizedRoutes?.length || 0})
                 </h3>

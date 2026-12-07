@@ -71,7 +71,7 @@ export default function DashboardBuilder() {
                   <CardHeader>
                     <div className="flex items-center justify-between">
                       <CardTitle className="text-lg">{widget.title}</CardTitle>
-                      <Button variant="ghost" size="sm">
+                      <Button aria-label="Settings" variant="ghost" size="sm">
                         <Settings className="w-4 h-4" />
                       </Button>
                     </div>

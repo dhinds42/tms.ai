@@ -14,12 +14,12 @@ export default function ActiveLoadCard({ load, driver, getStatusColor }) {
     <div className="p-3 bg-white rounded-lg border border-slate-200 hover:border-blue-300 hover:shadow-sm transition-all group">
       <div className="flex items-start justify-between mb-2">
         <div className="flex items-center gap-2">
-          <h3 className="font-semibold text-slate-900 text-sm">{load.load_number || load.id.slice(0, 8)}</h3>
+          <h3 className="text-lg font-semibold leading-snug text-slate-900">{load.load_number || load.id.slice(0, 8)}</h3>
           <Badge className={`text-xs ${getStatusColor(load.status)}`}>{load.status?.replace('_', ' ')}</Badge>
         </div>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="sm" className="h-7 w-7 p-0 opacity-0 group-hover:opacity-100">
+            <Button aria-label="More actions" variant="ghost" size="sm" className="h-7 w-7 p-0 opacity-0 group-hover:opacity-100">
               <MoreVertical className="w-4 h-4" />
             </Button>
           </DropdownMenuTrigger>

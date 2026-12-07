@@ -180,7 +180,7 @@ Provide specific, actionable dispatch recommendations with reasoning.`,
           <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-purple-600 to-indigo-600 rounded-2xl mb-4 shadow-lg shadow-purple-500/30">
             <Zap className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-purple-900 to-indigo-900 bg-clip-text text-transparent mb-2">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-purple-900 to-indigo-900 bg-clip-text text-transparent mb-2">
             AI Dispatch Assistant
           </h1>
           <p className="text-slate-600 text-lg">
@@ -261,7 +261,7 @@ Provide specific, actionable dispatch recommendations with reasoning.`,
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="font-semibold text-slate-900 text-lg">Generate Dispatch Plan</h3>
+                <h3 className="text-lg font-semibold leading-snug text-slate-900">Generate Dispatch Plan</h3>
                 <p className="text-sm text-slate-600 mt-1">
                   AI will analyze all loads and resources to create optimal assignments
                 </p>

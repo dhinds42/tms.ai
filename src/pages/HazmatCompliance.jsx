@@ -16,7 +16,7 @@ export default function HazmatCompliance() {
       <div className="max-w-7xl mx-auto space-y-6">
         
         <div>
-          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-red-900 to-orange-900 bg-clip-text text-transparent">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-red-900 to-orange-900 bg-clip-text text-transparent">
             Hazmat Compliance
           </h1>
           <p className="text-slate-600 mt-2">Dangerous goods and hazardous materials management</p>
@@ -77,7 +77,7 @@ export default function HazmatCompliance() {
             <div className="flex items-center gap-3">
               <AlertTriangle className="w-6 h-6 text-red-600" />
               <div>
-                <h3 className="font-bold text-red-900">⚠️ Hazmat Compliance Requirements</h3>
+                <h3 className="text-lg font-semibold leading-snug text-red-900">⚠️ Hazmat Compliance Requirements</h3>
                 <p className="text-sm text-slate-600 mt-1">
                   All hazmat shipments require proper placarding, documentation, and DOT certification
                 </p>
@@ -88,7 +88,7 @@ export default function HazmatCompliance() {
 
         <Card className="border-0 shadow-xl bg-white">
           <CardContent className="p-6">
-            <h3 className="text-lg font-bold text-slate-900 mb-4">Active Hazmat Shipments</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4">Active Hazmat Shipments</h3>
             {hazmatLoads.length === 0 ? (
               <div className="text-center py-12">
                 <Shield className="w-16 h-16 text-slate-300 mx-auto mb-4" />

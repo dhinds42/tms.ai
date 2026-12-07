@@ -1,3 +1,4 @@
+import { Table as VirtualizedTable, TableBody as VirtualizedTableBody } from '@/components/ui/table';
 import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -90,7 +91,7 @@ export default function InvoicesBills({ loads, shippers, carriers, isLoading, op
             </CardHeader>
             <CardContent>
               <div className="overflow-x-auto">
-                <table className="w-full text-sm">
+                <VirtualizedTable className="w-full text-sm">
                   <thead className="bg-slate-50 border-b-2 border-slate-200">
                     <tr>
                       <th className="text-left p-3 font-semibold">Invoice #</th>
@@ -103,7 +104,7 @@ export default function InvoicesBills({ loads, shippers, carriers, isLoading, op
                       <th className="text-center p-3 font-semibold">Actions</th>
                     </tr>
                   </thead>
-                  <tbody>
+                  <VirtualizedTableBody>
                     {invoiceLoads.slice(0, 50).map(load => {
                       const shipper = shippers.find(s => s.id === load.shipper_id);
                       return (
@@ -148,8 +149,8 @@ export default function InvoicesBills({ loads, shippers, carriers, isLoading, op
                         </tr>
                       );
                     })}
-                  </tbody>
-                </table>
+                  </VirtualizedTableBody>
+                </VirtualizedTable>
               </div>
             </CardContent>
           </Card>
@@ -205,7 +206,7 @@ export default function InvoicesBills({ loads, shippers, carriers, isLoading, op
             </CardHeader>
             <CardContent>
               <div className="overflow-x-auto">
-                <table className="w-full text-sm">
+                <VirtualizedTable className="w-full text-sm">
                   <thead className="bg-slate-50 border-b-2 border-slate-200">
                     <tr>
                       <th className="text-left p-3 font-semibold">Carrier/Driver</th>
@@ -216,7 +217,7 @@ export default function InvoicesBills({ loads, shippers, carriers, isLoading, op
                       <th className="text-center p-3 font-semibold">Actions</th>
                     </tr>
                   </thead>
-                  <tbody>
+                  <VirtualizedTableBody>
                     {billLoads.slice(0, 50).map(load => {
                       const carrier = carriers.find(c => c.id === load.carrier_id);
                       return (
@@ -247,8 +248,8 @@ export default function InvoicesBills({ loads, shippers, carriers, isLoading, op
                         </tr>
                       );
                     })}
-                  </tbody>
-                </table>
+                  </VirtualizedTableBody>
+                </VirtualizedTable>
               </div>
             </CardContent>
           </Card>

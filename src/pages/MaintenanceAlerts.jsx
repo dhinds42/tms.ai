@@ -131,7 +131,7 @@ Consider:
           <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-orange-600 to-red-600 rounded-2xl mb-4 shadow-lg shadow-orange-500/30">
             <Wrench className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-orange-900 to-red-900 bg-clip-text text-transparent mb-2">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-orange-900 to-red-900 bg-clip-text text-transparent mb-2">
             Predictive Maintenance Alerts
           </h1>
           <p className="text-slate-600 text-lg">
@@ -204,7 +204,7 @@ Consider:
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="font-semibold text-slate-900 text-lg">Run Predictive Analysis</h3>
+                <h3 className="text-lg font-semibold leading-snug text-slate-900">Run Predictive Analysis</h3>
                 <p className="text-sm text-slate-600 mt-1">
                   AI will analyze all vehicles and predict maintenance needs
                 </p>

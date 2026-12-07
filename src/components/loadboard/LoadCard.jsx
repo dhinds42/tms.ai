@@ -9,8 +9,8 @@ import { format } from "date-fns";
 export default function LoadCard({ load, onSelect, isSelected, operatingMode }) {
   const [showForwardModal, setShowForwardModal] = useState(false);
 
-  const driver = load.driver_id ? { id: load.driver_id, full_name: 'Mike Johnson', phone: '(555) 123-4567', email: 'mike.j@company.com' } : null;
-  const carrier = load.carrier_id ? { id: load.carrier_id, company_name: 'ABC Trucking', phone: '(555) 987-6543', email: 'dispatch@abctrucking.com' } : null;
+  const driver = load.driver ?? null;
+  const carrier = load.carrier ?? null;
 
   const statusConfig = {
     available: { bg: 'bg-slate-100', text: 'text-slate-700', dot: 'bg-slate-400' },
@@ -31,7 +31,7 @@ export default function LoadCard({ load, onSelect, isSelected, operatingMode }) 
   return (
     <>
       <Card 
-        className={`relative overflow-hidden transition-all duration-200 border hover:shadow-md cursor-pointer ${
+        className={`relative overflow-hidden transition-all duration-200 border hover:bg-gray-50 transition-colors hover:shadow-md cursor-pointer ${
           isSelected ? 'border-indigo-500 bg-indigo-50/30' : 'border-slate-200 bg-white hover:border-indigo-300'
         }`}
         onClick={onSelect}

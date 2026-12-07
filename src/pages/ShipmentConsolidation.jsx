@@ -1,3 +1,4 @@
+import FocusManagedDialog from '@/components/ui/FocusManagedDialog';
 import React, { useState } from "react";
 import { useScopedEntity } from "@/components/shared/hooks";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -62,10 +63,13 @@ export default function ShipmentConsolidation() {
     };
 
     return (
-      <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+      <FocusManagedDialog title="Loads to Consolidate:" onClose={() => {
+                  setShowConsolidateModal(false);
+                  setSelectedLoads([]);
+                }}><div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
         <div className="bg-white rounded-2xl shadow-2xl max-w-3xl w-full">
           <div className="p-6 border-b border-slate-200">
-            <h2 className="text-2xl font-bold text-slate-900">Consolidate Shipments</h2>
+            <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900">Consolidate Shipments</h2>
           </div>
           <div className="p-6 space-y-6">
             
@@ -100,7 +104,7 @@ export default function ShipmentConsolidation() {
             </div>
 
             <div className="space-y-3">
-              <h3 className="font-bold text-slate-900">Loads to Consolidate:</h3>
+              <h3 className="text-lg font-semibold leading-snug text-slate-900">Loads to Consolidate:</h3>
               {selectedLoads.map(load => (
                 <div key={load.id} className="p-3 bg-slate-50 rounded-lg flex items-center justify-between">
                   <div>
@@ -161,7 +165,7 @@ export default function ShipmentConsolidation() {
 
           </div>
         </div>
-      </div>
+      </div></FocusManagedDialog>
     );
   };
 
@@ -185,7 +189,7 @@ export default function ShipmentConsolidation() {
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-emerald-900 to-green-900 bg-clip-text text-transparent">
+            <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-emerald-900 to-green-900 bg-clip-text text-transparent">
               Shipment Consolidation
             </h1>
             <p className="text-slate-600 mt-2">
@@ -255,7 +259,7 @@ export default function ShipmentConsolidation() {
 
         {/* Consolidation Opportunities */}
         <div>
-          <h2 className="text-xl font-bold text-slate-900 mb-4">Consolidation Opportunities</h2>
+          <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900 mb-4">Consolidation Opportunities</h2>
           <div className="space-y-4">
             {viableOpportunities.map((opportunity, idx) => (
               <Card key={idx} className="border-0 shadow-xl bg-white hover:shadow-2xl transition-shadow">
@@ -263,7 +267,7 @@ export default function ShipmentConsolidation() {
                   <div className="flex items-start justify-between mb-4">
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-2">
-                        <h3 className="text-xl font-bold text-slate-900">
+                        <h3 className="text-lg font-semibold leading-snug text-slate-900">
                           {opportunity.route.split('-')[0]} → {opportunity.route.split('-')[1]}
                         </h3>
                         <Badge className="bg-blue-100 text-blue-800">
@@ -320,7 +324,7 @@ export default function ShipmentConsolidation() {
             {viableOpportunities.length === 0 && (
               <Card className="border-0 shadow-xl bg-white p-12 text-center">
                 <Package className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-                <h3 className="text-xl font-semibold text-slate-900 mb-2">No Consolidation Opportunities</h3>
+                <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">No Consolidation Opportunities</h3>
                 <p className="text-slate-600">
                   There are no eligible loads that can be consolidated at this time.
                 </p>

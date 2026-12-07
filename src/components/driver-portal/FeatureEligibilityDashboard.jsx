@@ -54,7 +54,7 @@ export default function FeatureEligibilityDashboard({ driverId }) {
       <Card className="bg-gradient-to-r from-indigo-50 to-purple-50">
         <CardContent className="p-6">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="font-semibold text-slate-900">Features Unlocked</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900">Features Unlocked</h3>
             <span className="text-2xl font-bold text-indigo-600">{unlockedFeatures}/{totalFeatures}</span>
           </div>
           <Progress value={unlockProgress} className="h-2" />
@@ -75,7 +75,7 @@ export default function FeatureEligibilityDashboard({ driverId }) {
                 <div className="flex items-start justify-between mb-2">
                   <div className="flex items-center gap-2">
                     <FeatureIcon className={`w-5 h-5 ${isEligible ? 'text-green-600' : 'text-slate-400'}`} />
-                    <h3 className="font-semibold text-slate-900">{feature.label}</h3>
+                    <h3 className="text-lg font-semibold leading-snug text-slate-900">{feature.label}</h3>
                   </div>
                   {isEligible ? (
                     <Unlock className="w-5 h-5 text-green-600" />

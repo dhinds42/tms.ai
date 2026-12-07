@@ -188,7 +188,7 @@ export default function VarianceInbox() {
                       <div className="flex items-start justify-between mb-3">
                         <div>
                           <div className="flex items-center gap-2 mb-1">
-                            <h3 className="font-semibold text-slate-900">{varCase.case_number}</h3>
+                            <h3 className="text-lg font-semibold leading-snug text-slate-900">{varCase.case_number}</h3>
                             <Badge className={
                               varCase.status === 'OPEN' ? 'bg-amber-100 text-amber-800' :
                               varCase.status === 'ACKNOWLEDGED' ? 'bg-blue-100 text-blue-800' :

@@ -26,7 +26,7 @@ export default function CarrierGrid({
     return (
       <EmptyState
         icon={Truck}
-        title="No carriers found"
+        title={searchTerm ? 'No matching carriers' : 'No carriers yet'}
         description={searchTerm ? "Try adjusting your search" : "Create your first carrier to start building your network"}
         action={{
           label: 'Create Carrier',

@@ -101,7 +101,7 @@ export default function TariffWizard() {
     
     return (
       <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
-        <h3 className="font-bold text-blue-900 mb-2 flex items-center gap-2">
+        <h3 className="text-lg font-semibold leading-snug text-blue-900 mb-2 flex items-center gap-2">
           <Info className="w-4 h-4" />
           Source Instructions for {formData.carrier_name}
         </h3>
@@ -123,7 +123,7 @@ export default function TariffWizard() {
 
         {/* Header */}
         <div>
-          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent">
             Tariff Wizard
           </h1>
           <p className="text-slate-600 mt-2">
@@ -330,7 +330,7 @@ export default function TariffWizard() {
             {/* Pricing Information (API) */}
             {formData.tariff_type === 'api' && (
               <div className="p-4 border-2 border-indigo-200 rounded-lg bg-indigo-50">
-                <h3 className="font-bold text-slate-900 mb-4">API Pricing Information</h3>
+                <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4">API Pricing Information</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <Label>API Token *</Label>
@@ -420,7 +420,7 @@ export default function TariffWizard() {
           <Card className="border-0 shadow-xl bg-gradient-to-br from-blue-50 to-cyan-50">
             <CardContent className="p-6">
               <TrendingUp className="w-8 h-8 text-blue-600 mb-3" />
-              <h3 className="font-bold text-slate-900 mb-2">API Tariffs</h3>
+              <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">API Tariffs</h3>
               <p className="text-sm text-slate-600">
                 Real-time rates via direct carrier API integration
               </p>
@@ -430,7 +430,7 @@ export default function TariffWizard() {
           <Card className="border-0 shadow-xl bg-gradient-to-br from-purple-50 to-pink-50">
             <CardContent className="p-6">
               <Truck className="w-8 h-8 text-purple-600 mb-3" />
-              <h3 className="font-bold text-slate-900 mb-2">Loadboard Rates</h3>
+              <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">Loadboard Rates</h3>
               <p className="text-sm text-slate-600">
                 Import rates from DAT, Loadsmart, and more
               </p>
@@ -440,7 +440,7 @@ export default function TariffWizard() {
           <Card className="border-0 shadow-xl bg-gradient-to-br from-emerald-50 to-green-50">
             <CardContent className="p-6">
               <FileText className="w-8 h-8 text-emerald-600 mb-3" />
-              <h3 className="font-bold text-slate-900 mb-2">Manual Tariffs</h3>
+              <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">Manual Tariffs</h3>
               <p className="text-sm text-slate-600">
                 Contact support team for manual tariff setup
               </p>

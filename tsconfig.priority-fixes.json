@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.enterprise.json",
+  "include": [
+    "docs/enterprise/base44-sdk.d.ts",
+    "src/lib/documentUpload.ts",
+    "src/lib/loadRelations.ts",
+    "src/lib/debounce.ts",
+    "src/lib/constants/statusTransitions.ts",
+    "shared/statusTransitions.ts",
+    "src/styles/typography.ts",
+    "src/components/ui/DebouncedSearchInput.tsx",
+    "src/components/ui/FocusManagedDialog.tsx",
+    "src/components/ui/tableVirtualization.tsx",
+    "base44/functions/api/publicTracking/entry.ts",
+    "base44/shared/security/publicTracking.ts",
+    "base44/functions/shared/math/fsc/entry.ts",
+    "base44/functions/__tests__/priorityFixes.test/entry.ts",
+    "base44/functions/__tests__/virtualTables.test/entry.ts"
+  ]
+}

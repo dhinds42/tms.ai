@@ -62,7 +62,7 @@ export default function TrackAndTrace() {
         
         {/* Header */}
         <div className="text-center">
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 bg-clip-text text-transparent">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 bg-clip-text text-transparent">
             Track & Trace Portal
           </h1>
           <p className="text-slate-600 mt-2">Customer-facing shipment tracking portal</p>
@@ -115,7 +115,7 @@ export default function TrackAndTrace() {
                   <div className="p-4 bg-emerald-50 rounded-xl border border-emerald-200">
                     <div className="flex items-center gap-2 mb-3">
                       <MapPin className="w-5 h-5 text-emerald-600" />
-                      <h3 className="font-bold text-emerald-900">Origin</h3>
+                      <h3 className="text-lg font-semibold leading-snug text-emerald-900">Origin</h3>
                     </div>
                     <p className="text-slate-900 font-semibold">
                       {searchedLoad.pickup_location?.city}, {searchedLoad.pickup_location?.state}
@@ -131,7 +131,7 @@ export default function TrackAndTrace() {
                   <div className="p-4 bg-blue-50 rounded-xl border border-blue-200">
                     <div className="flex items-center gap-2 mb-3">
                       <MapPin className="w-5 h-5 text-blue-600" />
-                      <h3 className="font-bold text-blue-900">Destination</h3>
+                      <h3 className="text-lg font-semibold leading-snug text-blue-900">Destination</h3>
                     </div>
                     <p className="text-slate-900 font-semibold">
                       {searchedLoad.dropoff_location?.city}, {searchedLoad.dropoff_location?.state}
@@ -146,7 +146,7 @@ export default function TrackAndTrace() {
 
                 {/* Timeline */}
                 <div className="mt-6 pt-6 border-t border-slate-200">
-                  <h3 className="font-bold text-slate-900 mb-4">Shipment Timeline</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4">Shipment Timeline</h3>
                   <div className="space-y-4">
                     {['dispatched', 'picked_up', 'in_transit', 'delivered'].map((status, idx) => {
                       const StatusIcon = getStatusIcon(status);
@@ -182,7 +182,7 @@ export default function TrackAndTrace() {
                 {/* Additional Info */}
                 {(searchedLoad.commodity || searchedLoad.weight) && (
                   <div className="mt-6 pt-6 border-t border-slate-200">
-                    <h3 className="font-bold text-slate-900 mb-3">Shipment Details</h3>
+                    <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-3">Shipment Details</h3>
                     <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">
                       {searchedLoad.commodity && (
                         <div>
@@ -223,7 +223,7 @@ export default function TrackAndTrace() {
           <Card className="border-0 shadow-xl">
             <CardContent className="p-12 text-center">
               <Package className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-slate-900 mb-2">Shipment Not Found</h3>
+              <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">Shipment Not Found</h3>
               <p className="text-slate-600">
                 We couldn't find a shipment matching "{trackingNumber}". Please check the tracking number and try again.
               </p>
@@ -233,7 +233,7 @@ export default function TrackAndTrace() {
           <Card className="border-0 shadow-xl">
             <CardContent className="p-12 text-center">
               <Search className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-slate-900 mb-2">Track Your Shipment</h3>
+              <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">Track Your Shipment</h3>
               <p className="text-slate-600">
                 Enter your tracking number above to view real-time shipment status and location information.
               </p>

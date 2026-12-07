@@ -7,7 +7,7 @@ import { MapPin, DollarSign, Navigation, CheckCircle, Clock } from "lucide-react
 export default function BackhaulMatches({ matches }) {
   return (
     <div className="space-y-6">
-      <h2 className="text-2xl font-bold text-slate-900">AI-Optimized Backhaul Matches</h2>
+      <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900">AI-Optimized Backhaul Matches</h2>
       
       {matches.map((match, index) => (
         <Card key={index} className="border-0 shadow-xl bg-white">

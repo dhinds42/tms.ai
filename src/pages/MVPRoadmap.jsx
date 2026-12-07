@@ -535,7 +535,7 @@ export default function MVPRoadmap() {
           <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-purple-600 to-indigo-600 rounded-2xl mb-4 shadow-lg shadow-purple-500/30">
             <Rocket className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-purple-900 to-indigo-900 bg-clip-text text-transparent mb-2">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-purple-900 to-indigo-900 bg-clip-text text-transparent mb-2">
             TMS Development Roadmap
           </h1>
           <p className="text-slate-600 text-lg mb-4">
@@ -603,7 +603,7 @@ export default function MVPRoadmap() {
             
             {/* Modules */}
             <div>
-              <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4 flex items-center gap-2">
                 <CheckCircle className={`w-5 h-5 text-${currentPhase.color}-600`} />
                 Core Modules ({currentPhase.modules.length})
               </h3>
@@ -670,7 +670,7 @@ export default function MVPRoadmap() {
 
             {/* Deliverables */}
             <div>
-              <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4 flex items-center gap-2">
                 <Target className={`w-5 h-5 text-${currentPhase.color}-600`} />
                 Phase Deliverables
               </h3>

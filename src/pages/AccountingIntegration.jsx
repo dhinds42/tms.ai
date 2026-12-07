@@ -134,7 +134,7 @@ export default function AccountingIntegration() {
           <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-emerald-600 to-green-600 rounded-2xl mb-4 shadow-lg shadow-emerald-500/30">
             <DollarSign className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-emerald-900 to-green-900 bg-clip-text text-transparent mb-2">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-emerald-900 to-green-900 bg-clip-text text-transparent mb-2">
             Accounting Integration Hub
           </h1>
           <p className="text-slate-600 text-lg">
@@ -154,7 +154,7 @@ export default function AccountingIntegration() {
                     <DollarSign className="w-8 h-8 text-white" />
                   </div>
                   <div>
-                    <h3 className="text-2xl font-bold text-slate-900">QuickBooks</h3>
+                    <h3 className="text-lg font-semibold leading-snug text-slate-900">QuickBooks</h3>
                     <p className="text-sm text-slate-600">Online Accounting</p>
                   </div>
                 </div>
@@ -259,7 +259,7 @@ export default function AccountingIntegration() {
                     <DollarSign className="w-8 h-8 text-white" />
                   </div>
                   <div>
-                    <h3 className="text-2xl font-bold text-slate-900">Xero</h3>
+                    <h3 className="text-lg font-semibold leading-snug text-slate-900">Xero</h3>
                     <p className="text-sm text-slate-600">Cloud Accounting</p>
                   </div>
                 </div>

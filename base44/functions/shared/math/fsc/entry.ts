@@ -2,7 +2,8 @@
  * Fuel Surcharge (FSC) Calculations
  */
 
-import * as Money from './money';
+import * as Money from '../../../../shared/math/money.ts';
+import { nonNegativeNumber, safeCents } from '../../../../shared/math/numeric.ts';
 
 export interface FSCBracket {
   minPrice: number;
@@ -22,16 +23,33 @@ export interface FSCIndex {
 export function calcFSC(
   miles: number,
   doePrice: number,
-  fscSchedule: FSCBracket[]
+  fscSchedule: FSCBracket[],
+  outOfRange: 'clamp' = 'clamp'
 ): Money.Cents {
-  const bracket = fscSchedule.find(b => 
-    doePrice >= b.minPrice && doePrice < b.maxPrice
-  );
-  
-  if (!bracket) return 0;
-  
-  const fscDollars = (miles * bracket.centsPerMile) / 100;
-  return Money.dollarsToCents(fscDollars);
+  if (typeof miles !== 'number' || !Number.isFinite(miles)) throw new Error('Miles must be finite');
+  if (miles <= 0) return 0;
+  const distance = miles;
+  const price = nonNegativeNumber(doePrice, 'DOE price');
+  if (!Array.isArray(fscSchedule) || !fscSchedule.length) throw new Error('FSC schedule is required');
+  if (outOfRange !== 'clamp') throw new Error('Invalid out-of-range policy');
+  const schedule = [...fscSchedule].sort((a, b) => a.minPrice - b.minPrice);
+  schedule.forEach((b, i) => {
+    nonNegativeNumber(b.minPrice, 'Minimum fuel price');
+    if (typeof b.minPrice !== 'number' || typeof b.maxPrice !== 'number' || typeof b.centsPerMile !== 'number') throw new Error('FSC brackets require numeric fields');
+    if (!(Number.isFinite(b.maxPrice) || b.maxPrice === Infinity) || b.maxPrice <= b.minPrice) throw new Error('Invalid FSC bracket');
+    nonNegativeNumber(b.centsPerMile, 'FSC rate');
+    if (i && schedule[i - 1].maxPrice > b.minPrice) throw new Error('Overlapping FSC brackets');
+  });
+  let bracket = schedule.find(b => price >= b.minPrice && price < b.maxPrice);
+  if (!bracket) {
+    // Clamp below, above, or inside a gap. Equal-distance ties select the lower bracket.
+    bracket = schedule.reduce((nearest, candidate) => {
+      const gap = (b: FSCBracket): number => price < b.minPrice ? b.minPrice - price : Math.max(0, price - b.maxPrice);
+      return gap(candidate) < gap(nearest) ? candidate : nearest;
+    });
+  }
+  // Miles × cents/mile already gives cents. Do not round to whole dollars.
+  return safeCents(Math.round(distance * bracket.centsPerMile), 'FSC');
 }
 
 /**

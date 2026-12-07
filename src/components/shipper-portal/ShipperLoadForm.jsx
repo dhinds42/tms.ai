@@ -71,7 +71,7 @@ export default function ShipperLoadForm({ onSubmit, onClose, isLoading }) {
             <div className="p-5 bg-emerald-50 rounded-xl border-2 border-emerald-200">
               <div className="flex items-center gap-2 mb-4">
                 <Calendar className="w-5 h-5 text-emerald-600" />
-                <h3 className="font-semibold text-emerald-900">Pickup Information</h3>
+                <h3 className="text-lg font-semibold leading-snug text-emerald-900">Pickup Information</h3>
               </div>
               <div className="space-y-3">
                 <div>
@@ -141,7 +141,7 @@ export default function ShipperLoadForm({ onSubmit, onClose, isLoading }) {
             <div className="p-5 bg-red-50 rounded-xl border-2 border-red-200">
               <div className="flex items-center gap-2 mb-4">
                 <Package className="w-5 h-5 text-red-600" />
-                <h3 className="font-semibold text-red-900">Delivery Information</h3>
+                <h3 className="text-lg font-semibold leading-snug text-red-900">Delivery Information</h3>
               </div>
               <div className="space-y-3">
                 <div>
@@ -213,7 +213,7 @@ export default function ShipperLoadForm({ onSubmit, onClose, isLoading }) {
           <div className="p-5 bg-blue-50 rounded-xl border-2 border-blue-200">
             <div className="flex items-center gap-2 mb-4">
               <Truck className="w-5 h-5 text-blue-600" />
-              <h3 className="font-semibold text-blue-900">Freight Details</h3>
+              <h3 className="text-lg font-semibold leading-snug text-blue-900">Freight Details</h3>
             </div>
             <div className="grid md:grid-cols-3 gap-4">
               <div>
@@ -315,7 +315,7 @@ export default function ShipperLoadForm({ onSubmit, onClose, isLoading }) {
           <div className="p-5 bg-indigo-50 rounded-xl border-2 border-indigo-200">
             <div className="flex items-center gap-2 mb-4">
               <DollarSign className="w-5 h-5 text-indigo-600" />
-              <h3 className="font-semibold text-indigo-900">Rate & Additional Services</h3>
+              <h3 className="text-lg font-semibold leading-snug text-indigo-900">Rate & Additional Services</h3>
             </div>
             <div className="mb-4">
               <Label>Your Rate ($) *</Label>

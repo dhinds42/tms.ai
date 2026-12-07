@@ -20,7 +20,7 @@ export default function RFPManagement() {
         
         <div className="flex justify-between items-start">
           <div>
-            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-emerald-900 to-green-900 bg-clip-text text-transparent">
+            <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-emerald-900 to-green-900 bg-clip-text text-transparent">
               RFP/Bid Management
             </h1>
             <p className="text-slate-600 mt-2">Request for Proposal and competitive bidding</p>
@@ -91,7 +91,7 @@ export default function RFPManagement() {
             {rfpEvents.length === 0 ? (
               <div className="text-center py-12">
                 <FileText className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-                <h3 className="text-xl font-semibold text-slate-900 mb-2">No RFP events</h3>
+                <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">No RFP events</h3>
                 <p className="text-slate-600">Create your first RFP to get competitive bids</p>
               </div>
             ) : (

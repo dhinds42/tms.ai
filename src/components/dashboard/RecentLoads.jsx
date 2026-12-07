@@ -1,3 +1,5 @@
+import EmptyState from '@/components/design-system/EmptyState';
+import { Truck } from 'lucide-react';
 import React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -34,6 +36,7 @@ export default function RecentLoads({ loads, isLoading, mode }) {
     );
   }
 
+  if (!loads?.length) return <EmptyState icon={Truck} title="No loads yet" description="Your recent loads will appear here." action={{ label: 'Create Load', onClick: () => { window.location.href = '/LoadBoard'; } }} />;
   return (
     <Card className="border-0 shadow-xl bg-white">
       <CardHeader className="border-b border-slate-100 pb-6">

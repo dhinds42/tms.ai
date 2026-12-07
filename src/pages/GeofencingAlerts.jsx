@@ -27,7 +27,7 @@ export default function GeofencingAlerts() {
       <div className="max-w-7xl mx-auto space-y-6">
         
         <div>
-          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-emerald-900 to-green-900 bg-clip-text text-transparent">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-emerald-900 to-green-900 bg-clip-text text-transparent">
             Geofencing & Smart Alerts
           </h1>
           <p className="text-slate-600 mt-2">Location-based tracking and automated notifications</p>
@@ -89,7 +89,7 @@ export default function GeofencingAlerts() {
 
         <Card className="border-0 shadow-xl bg-white">
           <CardContent className="p-6">
-            <h3 className="text-lg font-bold text-slate-900 mb-4">Recent Geofence Events</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4">Recent Geofence Events</h3>
             {recentEvents.length === 0 ? (
               <div className="text-center py-12">
                 <MapPin className="w-16 h-16 text-slate-300 mx-auto mb-4" />

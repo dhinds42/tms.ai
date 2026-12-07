@@ -1,3 +1,6 @@
+import FocusManagedDialog from '@/components/ui/FocusManagedDialog';
+import { Table as VirtualizedTable, TableBody as VirtualizedTableBody } from '@/components/ui/table';
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
@@ -182,10 +185,10 @@ export default function Accessorials() {
     };
 
     return (
-      <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
+      <FocusManagedDialog title="Accessorials" onClose={onClose}><div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
         <div className="bg-white rounded-2xl shadow-2xl max-w-3xl w-full my-8">
           <div className="sticky top-0 bg-white border-b border-slate-200 p-6 flex items-center justify-between rounded-t-2xl z-10">
-            <h2 className="text-2xl font-bold text-slate-900">
+            <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900">
               {accessorial ? 'Edit Accessorial' : 'Add New Accessorial'}
             </h2>
             <button onClick={onClose} className="p-2 hover:bg-slate-100 rounded-lg">✕</button>
@@ -341,7 +344,7 @@ export default function Accessorials() {
 
           </div>
         </div>
-      </div>
+      </div></FocusManagedDialog>
     );
   };
 
@@ -356,7 +359,7 @@ export default function Accessorials() {
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent">
+            <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent">
               Accessorial Management
             </h1>
             <p className="text-slate-600 mt-2">
@@ -375,7 +378,7 @@ export default function Accessorials() {
             <div className="flex items-start gap-3">
               <AlertCircle className="w-5 h-5 text-blue-600 mt-0.5" />
               <div>
-                <h3 className="font-bold text-blue-900 mb-2">Important Notes:</h3>
+                <h3 className="text-lg font-semibold leading-snug text-blue-900 mb-2">Important Notes:</h3>
                 <ul className="text-sm text-blue-800 space-y-1">
                   <li>• Only <strong>Pickup and Delivery Accessorials</strong> can be visible in Customer Portal</li>
                   <li>• <strong>Shipment Accessorials</strong> can be set as Required in Back Office</li>
@@ -410,7 +413,7 @@ export default function Accessorials() {
                     <Label>Search Accessorial</Label>
                     <div className="relative mt-2">
                       <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-4 h-4" />
-                      <Input
+                      <DebouncedSearchInput
                         placeholder="Type accessorial name..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
@@ -532,7 +535,7 @@ export default function Accessorials() {
                             </div>
                           </div>
                         </div>
-                        <Button 
+                        <Button aria-label="Edit"
                           onClick={() => {
                             setSelectedAccessorial(acc);
                             setShowCreateModal(true);
@@ -587,7 +590,7 @@ export default function Accessorials() {
                   <div className="p-6 border border-slate-200 rounded-lg">
                     <div className="flex items-start justify-between mb-4">
                       <div>
-                        <h3 className="text-xl font-bold text-slate-900">National Fuel Surcharge 2024</h3>
+                        <h3 className="text-lg font-semibold leading-snug text-slate-900">National Fuel Surcharge 2024</h3>
                         <p className="text-sm text-slate-600 mt-1">Value Table - Current U.S. Currency</p>
                       </div>
                       <Badge className="bg-emerald-100 text-emerald-800">Active</Badge>
@@ -609,7 +612,7 @@ export default function Accessorials() {
                     </div>
 
                     <div className="overflow-x-auto">
-                      <table className="w-full text-sm">
+                      <VirtualizedTable className="w-full text-sm">
                         <thead className="bg-slate-50">
                           <tr>
                             <th className="text-left p-2 font-semibold">Fuel Price Range</th>
@@ -617,7 +620,7 @@ export default function Accessorials() {
                             <th className="text-right p-2 font-semibold">Surcharge %</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-200">
+                        <VirtualizedTableBody className="divide-y divide-slate-200">
                           <tr>
                             <td className="p-2">$3.00 - $3.49</td>
                             <td className="p-2">Percentage</td>
@@ -638,8 +641,8 @@ export default function Accessorials() {
                             <td className="p-2">Percentage</td>
                             <td className="p-2 text-right font-semibold text-amber-600">25.0%</td>
                           </tr>
-                        </tbody>
-                      </table>
+                        </VirtualizedTableBody>
+                      </VirtualizedTable>
                     </div>
 
                     <div className="flex gap-2 mt-4">
@@ -717,7 +720,7 @@ export default function Accessorials() {
                             </div>
                           </div>
                         </div>
-                        <Button size="sm" variant="outline">
+                        <Button aria-label="Edit" size="sm" variant="outline">
                           <Edit className="w-3 h-3" />
                         </Button>
                       </div>
@@ -742,7 +745,7 @@ export default function Accessorials() {
                             </div>
                           </div>
                         </div>
-                        <Button size="sm" variant="outline">
+                        <Button aria-label="Edit" size="sm" variant="outline">
                           <Edit className="w-3 h-3" />
                         </Button>
                       </div>

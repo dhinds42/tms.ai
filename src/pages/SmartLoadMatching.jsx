@@ -223,7 +223,7 @@ Return top 3 carrier matches for each load with detailed reasoning and vetting s
                 <Brain className="w-6 h-6 text-white" />
               </div>
               <div>
-                <h1 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent">
+                <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent">
                   Smart Load Matching
                 </h1>
                 <p className="text-slate-500 text-sm">AI-powered carrier matching for optimal coverage</p>
@@ -378,7 +378,7 @@ Return top 3 carrier matches for each load with detailed reasoning and vetting s
                           <div className="flex items-center gap-1">
                             <Tooltip>
                               <TooltipTrigger asChild>
-                                <Button 
+                                <Button aria-label="Close"
                                   size="sm" 
                                   variant="ghost"
                                   className="h-7 w-7 p-0 text-slate-400 hover:text-slate-600"

@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -194,7 +195,7 @@ export default function MultiModalOrchestration() {
                   <Globe className="w-8 h-8 text-white" />
                 </div>
                 <div>
-                  <h1 className="text-3xl md:text-4xl font-bold text-white tracking-tight">Multi-Modal Orchestration</h1>
+                  <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight text-white">Multi-Modal Orchestration</h1>
                   <p className="text-slate-300 text-base mt-1">Coordinate ocean, air, rail & truck shipments from one control panel</p>
                 </div>
               </div>
@@ -213,7 +214,7 @@ export default function MultiModalOrchestration() {
             <div className="flex flex-col md:flex-row gap-3">
               <div className="flex-1 relative">
                 <Search className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
-                <Input
+                <DebouncedSearchInput
                   placeholder="Search by reference, origin, or destination..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
@@ -304,7 +305,7 @@ export default function MultiModalOrchestration() {
                 <Card>
                   <CardContent className="p-12 text-center">
                     <Package className="w-16 h-16 text-slate-200 mx-auto mb-4" />
-                    <h3 className="text-lg font-semibold text-slate-700 mb-2">No shipments found</h3>
+                    <h3 className="text-lg font-semibold leading-snug text-slate-700 mb-2">No shipments found</h3>
                     <p className="text-slate-500">Try adjusting your search or filters</p>
                   </CardContent>
                 </Card>
@@ -315,7 +316,7 @@ export default function MultiModalOrchestration() {
                       <div className="flex items-start justify-between mb-4">
                         <div>
                           <div className="flex items-center gap-2 mb-2">
-                            <h3 className="text-lg font-bold text-slate-900">{shipment.ref}</h3>
+                            <h3 className="text-lg font-semibold leading-snug text-slate-900">{shipment.ref}</h3>
                             <Badge className={`${getStatusColor(shipment.status)} text-white flex items-center gap-1`}>
                               {getStatusIcon(shipment.status)}
                               {shipment.status.replace('_', ' ')}

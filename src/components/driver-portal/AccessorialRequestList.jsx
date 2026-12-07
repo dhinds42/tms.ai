@@ -52,7 +52,7 @@ export default function AccessorialRequestList({ requests }) {
             <div className="flex items-start justify-between mb-2">
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <h3 className="font-semibold text-slate-900 capitalize">
+                  <h3 className="text-lg font-semibold leading-snug text-slate-900 capitalize">
                     {request.accessorial_type.replace(/_/g, ' ')}
                   </h3>
                   {getApprovalBadge(request.approval_status)}

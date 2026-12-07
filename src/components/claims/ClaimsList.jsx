@@ -45,7 +45,7 @@ export default function ClaimsList({ claims, loads, carriers, shippers, onUpdate
         <Card className="border-0 shadow-xl bg-white">
           <CardContent className="p-12 text-center">
             <FileText className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-slate-900 mb-2">No Claims Filed</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">No Claims Filed</h3>
             <p className="text-slate-600">File your first claim to get started</p>
           </CardContent>
         </Card>
@@ -61,7 +61,7 @@ export default function ClaimsList({ claims, loads, carriers, shippers, onUpdate
                 <div className="flex items-start justify-between mb-4">
                   <div>
                     <div className="flex items-center gap-3 mb-2">
-                      <h3 className="text-xl font-bold text-slate-900">{claim.claim_number}</h3>
+                      <h3 className="text-lg font-semibold leading-snug text-slate-900">{claim.claim_number}</h3>
                       <Badge className={getStatusColor(claim.status)}>
                         {getStatusIcon(claim.status)}
                         <span className="ml-2">{claim.status.replace('_', ' ').toUpperCase()}</span>

@@ -27,7 +27,7 @@ export default function TMSBDispatch() {
       <div className="max-w-7xl mx-auto space-y-6">
         
         <div className="text-center mb-8">
-          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 bg-clip-text text-transparent">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 bg-clip-text text-transparent">
             My Dispatch Board
           </h1>
           <p className="text-slate-600 mt-2">TMS-B: Driver-Facing Load Management</p>

@@ -1,3 +1,4 @@
+import LoadingSkeleton from '@/components/design-system/LoadingSkeleton';
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -129,7 +130,7 @@ export default function TripPlanner() {
               <Navigation className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h1 className="text-xl md:text-2xl font-bold text-slate-900">Trip Planner</h1>
+              <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight text-slate-900">Trip Planner</h1>
               <p className="text-xs text-slate-500">
                 {todayLoads.length} trips • {activeDrivers.length} drivers active
               </p>
@@ -137,7 +138,7 @@ export default function TripPlanner() {
           </div>
           <div className="flex items-center gap-2">
             <div className="flex items-center bg-white border border-slate-200 rounded-lg">
-              <Button variant="ghost" size="sm" className="h-8 px-2" onClick={() => changeDate('prev')}>
+              <Button aria-label="Previous" variant="ghost" size="sm" className="h-8 px-2" onClick={() => changeDate('prev')}>
                 <ChevronLeft className="w-4 h-4" />
               </Button>
               <input
@@ -146,7 +147,7 @@ export default function TripPlanner() {
                 onChange={(e) => setSelectedDate(e.target.value)}
                 className="px-2 py-1 text-sm border-0 bg-transparent w-32 text-center"
               />
-              <Button variant="ghost" size="sm" className="h-8 px-2" onClick={() => changeDate('next')}>
+              <Button aria-label="Next" variant="ghost" size="sm" className="h-8 px-2" onClick={() => changeDate('next')}>
                 <ChevronRight className="w-4 h-4" />
               </Button>
             </div>
@@ -390,14 +391,11 @@ export default function TripPlanner() {
                   <CardContent className="p-3">
                     
                     {loadsLoading || driversLoading ? (
-                      <div className="text-center py-8">
-                        <RefreshCw className="w-8 h-8 text-slate-300 mx-auto mb-2 animate-spin" />
-                        <p className="text-xs text-slate-600">Loading...</p>
-                      </div>
+                      <LoadingSkeleton />
                     ) : activeDrivers.length === 0 ? (
                       <div className="text-center py-8">
                         <Users className="w-10 h-10 text-slate-300 mx-auto mb-2" />
-                        <h3 className="text-sm font-semibold text-slate-900 mb-1">No Active Trips</h3>
+                        <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-1">No Active Trips</h3>
                         <p className="text-xs text-slate-600 mb-3">
                           No trips for {format(new Date(selectedDate), 'MMM d')}
                         </p>

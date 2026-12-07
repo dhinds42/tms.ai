@@ -1,3 +1,4 @@
+import { validateDocumentFile } from '@/lib/documentUpload';
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -7,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Upload, FileText, CheckCircle, AlertTriangle, Loader2, Brain } from "lucide-react";
 
 export default function AutomatedDocumentProcessor({ loadId }) {
+  const [uploadError, setUploadError] = useState(null);
   const [processing, setProcessing] = useState(false);
   const [uploadedFile, setUploadedFile] = useState(null);
   const [extractedData, setExtractedData] = useState(null);
@@ -21,7 +23,10 @@ export default function AutomatedDocumentProcessor({ loadId }) {
 
   const handleFileUpload = async (e) => {
     const file = e.target.files[0];
-    if (!file) return;
+    if (!file || processing) return;
+    setUploadError(null);
+    try { validateDocumentFile(file); }
+    catch (error) { setUploadError(error.message); return; }
 
     setProcessing(true);
     try {
@@ -112,7 +117,7 @@ Determine:
 
     } catch (error) {
       console.error('Document processing error:', error);
-      alert('Failed to process document');
+      setUploadError(error.message || 'Failed to process document');
     } finally {
       setProcessing(false);
     }
@@ -129,6 +134,7 @@ Determine:
       </CardHeader>
       <CardContent className="space-y-4">
         
+        {uploadError && <p role="alert" className="text-sm text-red-700">{uploadError}</p>}
         {/* Upload Zone */}
         <div className="border-2 border-dashed border-slate-300 rounded-xl p-8 text-center hover:border-purple-400 transition-colors">
           <input

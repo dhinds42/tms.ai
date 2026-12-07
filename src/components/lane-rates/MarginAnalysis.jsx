@@ -68,7 +68,7 @@ export default function MarginAnalysis({ laneRates, isBroker }) {
       {/* Top Performing Lanes Chart */}
       <Card className="border-0 shadow-lg">
         <CardContent className="p-6">
-          <h3 className="font-bold text-slate-900 mb-4">Top 5 Lanes by Margin %</h3>
+          <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4">Top 5 Lanes by Margin %</h3>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={chartData}>
               <CartesianGrid strokeDasharray="3 3" />
@@ -87,7 +87,7 @@ export default function MarginAnalysis({ laneRates, isBroker }) {
 
       {/* Top Performers */}
       <div>
-        <h3 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
+        <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4 flex items-center gap-2">
           <TrendingUp className="w-5 h-5 text-emerald-600" />
           Top Performing Lanes
         </h3>
@@ -120,7 +120,7 @@ export default function MarginAnalysis({ laneRates, isBroker }) {
 
       {/* Bottom Performers */}
       <div>
-        <h3 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
+        <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4 flex items-center gap-2">
           <TrendingDown className="w-5 h-5 text-red-600" />
           Needs Improvement
         </h3>

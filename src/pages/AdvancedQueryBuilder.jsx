@@ -1,3 +1,4 @@
+import { Table as VirtualizedTable, TableBody as VirtualizedTableBody } from '@/components/ui/table';
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
@@ -184,7 +185,7 @@ export default function AdvancedQueryBuilder() {
                             setMeasures(newMeasures);
                           }}
                         />
-                        <Button
+                        <Button aria-label="Close"
                           variant="ghost"
                           size="sm"
                           onClick={() => removeMeasure(idx)}
@@ -237,7 +238,7 @@ export default function AdvancedQueryBuilder() {
                           <option>IN</option>
                         </select>
                         <Input placeholder="Value" className="flex-1" />
-                        <Button variant="ghost" size="sm">
+                        <Button aria-label="Close" variant="ghost" size="sm">
                           <X className="w-4 h-4" />
                         </Button>
                       </div>
@@ -284,7 +285,7 @@ GROUP BY ${groupBy.join(', ')}`}
                 </CardHeader>
                 <CardContent>
                   <div className="overflow-x-auto">
-                    <table className="w-full text-sm">
+                    <VirtualizedTable className="w-full text-sm">
                       <thead>
                         <tr className="border-b">
                           {Object.keys(results[0]).map(key => (
@@ -294,7 +295,7 @@ GROUP BY ${groupBy.join(', ')}`}
                           ))}
                         </tr>
                       </thead>
-                      <tbody>
+                      <VirtualizedTableBody>
                         {results.map((row, idx) => (
                           <tr key={idx} className="border-b">
                             {Object.values(row).map((val, i) => (
@@ -304,8 +305,8 @@ GROUP BY ${groupBy.join(', ')}`}
                             ))}
                           </tr>
                         ))}
-                      </tbody>
-                    </table>
+                      </VirtualizedTableBody>
+                    </VirtualizedTable>
                   </div>
                 </CardContent>
               </Card>

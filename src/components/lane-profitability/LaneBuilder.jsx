@@ -82,7 +82,7 @@ export default function LaneBuilder({ actorType, actorId, onComplete }) {
       </CardHeader>
       
       <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="p-4 space-y-6">
           
           {/* Step 1: Lane Details */}
           {step === 1 && (

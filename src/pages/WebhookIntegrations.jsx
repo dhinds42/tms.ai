@@ -1,3 +1,4 @@
+import FocusManagedDialog from '@/components/ui/FocusManagedDialog';
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -137,10 +138,13 @@ export default function WebhookIntegrations() {
     };
 
     return (
-      <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
+      <FocusManagedDialog title="Source Settings" onClose={() => {
+                setShowCreateModal(false);
+                setSelectedSource(null);
+              }}><div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
         <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full my-8">
           <div className="sticky top-0 bg-white border-b border-slate-200 p-6 flex items-center justify-between rounded-t-2xl z-10">
-            <h2 className="text-2xl font-bold text-slate-900">
+            <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900">
               {selectedSource ? 'Edit Integration Source' : 'Add New Integration Source'}
             </h2>
             <button 
@@ -238,7 +242,7 @@ export default function WebhookIntegrations() {
 
             {/* Source Settings */}
             <div className="border-2 border-indigo-200 rounded-lg p-4 bg-indigo-50">
-              <h3 className="font-bold text-slate-900 mb-4">Source Settings</h3>
+              <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4">Source Settings</h3>
               
               <div className="space-y-4">
                 <div>
@@ -361,7 +365,7 @@ export default function WebhookIntegrations() {
 
           </div>
         </div>
-      </div>
+      </div></FocusManagedDialog>
     );
   };
 
@@ -392,7 +396,7 @@ export default function WebhookIntegrations() {
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-purple-900 to-indigo-900 bg-clip-text text-transparent">
+            <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-purple-900 to-indigo-900 bg-clip-text text-transparent">
               Webhook Integrations
             </h1>
             <p className="text-slate-600 mt-2">
@@ -484,7 +488,7 @@ export default function WebhookIntegrations() {
                       <div className="flex items-start justify-between">
                         <div className="flex-1">
                           <div className="flex items-center gap-3 mb-2">
-                            <h3 className="text-xl font-bold text-slate-900">{source.source_description}</h3>
+                            <h3 className="text-lg font-semibold leading-snug text-slate-900">{source.source_description}</h3>
                             <Badge className={
                               source.status === 'active' 
                                 ? 'bg-emerald-100 text-emerald-800' 
@@ -570,7 +574,7 @@ export default function WebhookIntegrations() {
                               </>
                             )}
                           </Button>
-                          <Button 
+                          <Button aria-label="Edit"
                             onClick={() => {
                               setSelectedSource(source);
                               setShowCreateModal(true);
@@ -580,7 +584,7 @@ export default function WebhookIntegrations() {
                           >
                             <Edit className="w-3 h-3" />
                           </Button>
-                          <Button 
+                          <Button aria-label="Delete"
                             onClick={() => handleDeleteSource(source.id)}
                             size="sm" 
                             variant="outline"
@@ -646,7 +650,7 @@ export default function WebhookIntegrations() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                  <h3 className="font-bold text-blue-900 mb-2">📚 Setup Guide</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-blue-900 mb-2">📚 Setup Guide</h3>
                   <ol className="text-sm text-blue-800 space-y-2 list-decimal list-inside">
                     <li>Navigate to Integration Sources</li>
                     <li>Click "Add New Integration Source"</li>
@@ -661,7 +665,7 @@ export default function WebhookIntegrations() {
                 </div>
 
                 <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
-                  <h3 className="font-bold text-purple-900 mb-2">⚙️ Source Settings</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-purple-900 mb-2">⚙️ Source Settings</h3>
                   <ul className="text-sm text-purple-800 space-y-2">
                     <li><strong>Authorization:</strong> Add bearer token if webhook URL requires authorization</li>
                     <li><strong>DoNotMarkInvoiceAsPrinted:</strong> When true, invoice appears in Invoice Delivery screen. Otherwise, marked as Printed when sent</li>
@@ -670,7 +674,7 @@ export default function WebhookIntegrations() {
                 </div>
 
                 <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-lg">
-                  <h3 className="font-bold text-emerald-900 mb-2">🔗 Linked Organizations</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-emerald-900 mb-2">🔗 Linked Organizations</h3>
                   <p className="text-sm text-emerald-800">
                     Linked Organizations determine which shipments trigger webhooks. If you add an Office as a Linked Organization, 
                     all shipments associated with that Office will potentially trigger the webhook based on configured events.
@@ -678,7 +682,7 @@ export default function WebhookIntegrations() {
                 </div>
 
                 <div className="p-4 bg-amber-50 border border-amber-200 rounded-lg">
-                  <h3 className="font-bold text-amber-900 mb-2">📡 Webhook Payload Example</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-amber-900 mb-2">📡 Webhook Payload Example</h3>
                   <pre className="text-xs bg-slate-900 text-slate-100 p-4 rounded overflow-x-auto">
 {`{
   "event": "shipment.delivered",

@@ -110,7 +110,7 @@ Consider:
       <Card className="border-0 shadow-xl bg-white">
         <CardContent className="p-12 text-center">
           <Loader2 className="w-12 h-12 text-indigo-600 mx-auto mb-4 animate-spin" />
-          <h3 className="font-semibold text-slate-900 mb-2">Optimizing Route...</h3>
+          <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">Optimizing Route...</h3>
           <p className="text-sm text-slate-600">AI is analyzing all available drivers and routes</p>
         </CardContent>
       </Card>
@@ -147,7 +147,7 @@ Consider:
           <div className="flex items-center justify-between mb-4">
             <div>
               <Badge className="bg-blue-600 text-white mb-2">RECOMMENDED DRIVER</Badge>
-              <h3 className="font-bold text-slate-900 text-lg">{optimization.recommended_driver_name}</h3>
+              <h3 className="text-lg font-semibold leading-snug text-slate-900">{optimization.recommended_driver_name}</h3>
             </div>
             {optimization.hos_adequate && (
               <Badge className="bg-emerald-100 text-emerald-700">

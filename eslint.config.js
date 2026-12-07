@@ -13,6 +13,8 @@ export default [
       "src/components/**/*.{js,mjs,cjs,jsx}",
       "src/pages/**/*.{js,mjs,cjs,jsx}",
       "src/Layout.jsx",
+      "src/App.jsx",
+      "src/main.jsx",
     ],
     languageOptions: { globals: globals.browser },
     ...pluginJs.configs.recommended,
@@ -22,6 +24,8 @@ export default [
       "src/components/**/*.{js,mjs,cjs,jsx}",
       "src/pages/**/*.{js,mjs,cjs,jsx}",
       "src/Layout.jsx",
+      "src/App.jsx",
+      "src/main.jsx",
     ],
     ...pluginReact.configs.flat.recommended,
     settings: {

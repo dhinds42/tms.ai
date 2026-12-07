@@ -97,7 +97,7 @@ Return:
         {/* Header */}
         <div className="flex items-start justify-between mb-4">
           <div>
-            <h3 className="font-bold text-slate-900">
+            <h3 className="text-lg font-semibold leading-snug text-slate-900">
               {load.load_number || `#${load.id.slice(0, 8)}`}
             </h3>
             <p className="text-sm text-slate-600 mt-1 flex items-center gap-2">

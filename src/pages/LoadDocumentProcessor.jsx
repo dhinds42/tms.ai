@@ -388,7 +388,7 @@ Output one JSON load per detected load record.`;
         {extractedLoads.length > 0 && (
           <div className="space-y-4">
             <div className="flex justify-between items-center">
-              <h3 className="text-lg font-bold">Extracted Loads ({extractedLoads.length})</h3>
+              <h3 className="text-lg font-semibold leading-snug">Extracted Loads ({extractedLoads.length})</h3>
               <div className="flex gap-2">
                 <Button
                   onClick={() => handleCreateLoads(extractedLoads.filter(l => !l.needs_review))}

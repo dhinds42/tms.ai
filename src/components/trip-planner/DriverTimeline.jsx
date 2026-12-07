@@ -83,7 +83,7 @@ export default function DriverTimeline({ driver, loads, selectedDate, lastUpdate
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="font-semibold text-slate-900 text-sm">{driverName}</h3>
+                <h3 className="text-lg font-semibold leading-snug text-slate-900">{driverName}</h3>
                 <Badge className={`text-xs px-1.5 py-0 h-5 ${
                   driver.status === 'on_load' ? 'bg-blue-100 text-blue-700' :
                   driver.status === 'available' ? 'bg-emerald-100 text-emerald-700' :

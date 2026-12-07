@@ -16,7 +16,7 @@ export default function PayrollPeriodSelector({ selectedPeriod, onPeriodChange }
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Calendar className="w-5 h-5 text-slate-600" />
-            <h3 className="font-semibold text-slate-900">Select Pay Period</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900">Select Pay Period</h3>
           </div>
           <div className="flex gap-2">
             {periods.map(period => (

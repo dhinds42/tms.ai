@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -214,7 +215,7 @@ export default function Documents() {
           <div className="flex flex-col md:flex-row gap-4 mb-4">
             <div className="flex-1 relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
-              <Input
+              <DebouncedSearchInput
                 placeholder="Search documents by name, load ID, or type..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -270,7 +271,7 @@ export default function Documents() {
                 <div className="flex items-center gap-3">
                   <Sparkles className="w-6 h-6 text-amber-600" />
                   <div>
-                    <h3 className="font-semibold text-amber-900">
+                    <h3 className="text-lg font-semibold leading-snug text-amber-900">
                       {unverifiedDocs.length} documents need AI processing
                     </h3>
                     <p className="text-sm text-amber-700 mt-1">

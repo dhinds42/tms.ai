@@ -1,3 +1,4 @@
+import { canTransition, STATUS_TRANSITIONS } from '@/lib/constants/statusTransitions';
 import React, { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -220,7 +221,7 @@ export default function CreateLoadModal({ load, onSave, onClose, isLoading }) {
         <DialogHeader className="p-6 pb-0">
           <DialogTitle style={{ color: 'var(--text-primary)' }}>{load ? "Edit Load" : "Create New Load"}</DialogTitle>
         </DialogHeader>
-        <form onSubmit={handleSubmit} className="flex flex-col h-full">
+        <form onSubmit={handleSubmit} className="p-4 flex flex-col h-full">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="flex-grow flex flex-col">
             <TabsList className="grid w-full grid-cols-5 sticky top-0 bg-background z-10 px-6 pt-4">
               <TabsTrigger value="basic">Basic Info</TabsTrigger>
@@ -284,11 +285,9 @@ export default function CreateLoadModal({ load, onSave, onClose, isLoading }) {
                         <SelectValue placeholder="Select status" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="available">Available</SelectItem>
-                        <SelectItem value="dispatched">Dispatched</SelectItem>
-                        <SelectItem value="in_transit">In Transit</SelectItem>
-                        <SelectItem value="delivered">Delivered</SelectItem>
-                        <SelectItem value="cancelled">Cancelled</SelectItem>
+                        {Object.keys(STATUS_TRANSITIONS).map(status => (
+                          <SelectItem key={status} value={status} disabled={load ? status !== load.status && !canTransition(load.status, status) : !['available', 'quoted', 'quote'].includes(status)}>{status.replaceAll('_', ' ')}</SelectItem>
+                        ))}
                       </SelectContent>
                     </Select>
                   </div>
@@ -407,7 +406,7 @@ export default function CreateLoadModal({ load, onSave, onClose, isLoading }) {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {/* Pickup Location */}
                   <div className="border p-4 rounded-lg">
-                    <h3 style={{ color: 'var(--text-primary)' }} className="text-lg font-semibold mb-3">Pickup Location</h3>
+                    <h3 style={{ color: 'var(--text-primary)' }} className="text-lg font-semibold leading-snug mb-3">Pickup Location</h3>
                     <div className="space-y-3">
                       <div>
                         <Label htmlFor="pickup_address" style={{ color: 'var(--text-primary)' }}>Address</Label>
@@ -468,7 +467,7 @@ export default function CreateLoadModal({ load, onSave, onClose, isLoading }) {
 
                   {/* Delivery Location */}
                   <div className="border p-4 rounded-lg">
-                    <h3 style={{ color: 'var(--text-primary)' }} className="text-lg font-semibold mb-3">Delivery Location</h3>
+                    <h3 style={{ color: 'var(--text-primary)' }} className="text-lg font-semibold leading-snug mb-3">Delivery Location</h3>
                     <div className="space-y-3">
                       <div>
                         <Label htmlFor="dropoff_address" style={{ color: 'var(--text-primary)' }}>Address</Label>
@@ -631,7 +630,7 @@ export default function CreateLoadModal({ load, onSave, onClose, isLoading }) {
                   </div>
                 </div>
 
-                <h3 style={{ color: 'var(--text-primary)' }} className="text-lg font-semibold mt-6 mb-3">Accessorial Charges</h3>
+                <h3 style={{ color: 'var(--text-primary)' }} className="text-lg font-semibold leading-snug mt-6 mb-3">Accessorial Charges</h3>
                 <div className="space-y-4">
                   {formData.accessorial_charges.map((charge, index) => (
                     <div key={index} className="flex items-center gap-2">
@@ -648,7 +647,7 @@ export default function CreateLoadModal({ load, onSave, onClose, isLoading }) {
                         onChange={(e) => handleAccessorialChange(index, 'amount', parseFloat(e.target.value) || 0)}
                         className="w-32"
                       />
-                      <Button type="button" variant="ghost" size="icon" onClick={() => handleRemoveAccessorial(index)}>
+                      <Button aria-label="Close" type="button" variant="ghost" size="icon" onClick={() => handleRemoveAccessorial(index)}>
                         <X className="h-4 w-4" />
                       </Button>
                     </div>
@@ -663,7 +662,7 @@ export default function CreateLoadModal({ load, onSave, onClose, isLoading }) {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {/* Bill To */}
                   <div className="border p-4 rounded-lg">
-                    <h3 style={{ color: 'var(--text-primary)' }} className="text-lg font-semibold mb-3">Bill To (Customer)</h3>
+                    <h3 style={{ color: 'var(--text-primary)' }} className="text-lg font-semibold leading-snug mb-3">Bill To (Customer)</h3>
                     <div className="space-y-3">
                       <div>
                         <Label htmlFor="bill_to_company_name" style={{ color: 'var(--text-primary)' }}>Company Name</Label>
@@ -732,7 +731,7 @@ export default function CreateLoadModal({ load, onSave, onClose, isLoading }) {
 
                   {/* Contact Person */}
                   <div className="border p-4 rounded-lg">
-                    <h3 style={{ color: 'var(--text-primary)' }} className="text-lg font-semibold mb-3">Contact Person</h3>
+                    <h3 style={{ color: 'var(--text-primary)' }} className="text-lg font-semibold leading-snug mb-3">Contact Person</h3>
                     <div className="space-y-3">
                       <div>
                         <Label htmlFor="contact_name" style={{ color: 'var(--text-primary)' }}>Name</Label>

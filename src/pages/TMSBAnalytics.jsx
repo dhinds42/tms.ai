@@ -49,7 +49,7 @@ export default function TMSBAnalytics() {
       <div className="max-w-7xl mx-auto space-y-6">
         
         <div className="bg-gradient-to-r from-emerald-600 to-teal-600 rounded-2xl p-8 text-white">
-          <h1 className="text-4xl font-bold">My Performance</h1>
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight">My Performance</h1>
           <p className="text-emerald-100 mt-2">Driver Analytics Dashboard</p>
         </div>
 

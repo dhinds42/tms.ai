@@ -1,3 +1,5 @@
+import { Table as VirtualizedTable, TableBody as VirtualizedTableBody } from '@/components/ui/table';
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -93,7 +95,7 @@ export default function UserManagementTab() {
         <div className="flex flex-col md:flex-row gap-4">
           <div className="flex-1 relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
-            <Input
+            <DebouncedSearchInput
               placeholder="Search users by name or email..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -117,7 +119,7 @@ export default function UserManagementTab() {
 
         {/* Users Table */}
         <div className="overflow-x-auto">
-          <table className="w-full">
+          <VirtualizedTable className="w-full">
             <thead className="bg-slate-50 border-b border-slate-200">
               <tr>
                 <th className="px-6 py-4 text-left text-xs font-semibold text-slate-600 uppercase">User</th>
@@ -127,7 +129,7 @@ export default function UserManagementTab() {
                 <th className="px-6 py-4 text-left text-xs font-semibold text-slate-600 uppercase">Actions</th>
               </tr>
             </thead>
-            <tbody>
+            <VirtualizedTableBody>
               {isLoading ? (
                 <tr>
                   <td colSpan={5} className="px-6 py-12 text-center">
@@ -192,8 +194,8 @@ export default function UserManagementTab() {
                   </tr>
                 ))
               )}
-            </tbody>
-          </table>
+            </VirtualizedTableBody>
+          </VirtualizedTable>
         </div>
 
         {/* Pagination */}
@@ -203,7 +205,7 @@ export default function UserManagementTab() {
               Showing {startIndex + 1}-{Math.min(startIndex + usersPerPage, filteredUsers.length)} of {filteredUsers.length}
             </p>
             <div className="flex gap-2">
-              <Button
+              <Button aria-label="Previous"
                 onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
                 disabled={currentPage === 1}
                 variant="outline"
@@ -224,7 +226,7 @@ export default function UserManagementTab() {
                   </Button>
                 ))}
               </div>
-              <Button
+              <Button aria-label="Next"
                 onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
                 disabled={currentPage === totalPages}
                 variant="outline"
