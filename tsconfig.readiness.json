@@ -8,6 +8,9 @@
     "base44/shared/security/webhookSignatures.ts",
     "base44/functions/__tests__/readinessSecurity.test/entry.ts",
     "src/components/settings/ServerIntegrationNotice.tsx",
-    "base44/functions/__tests__/dependencyCompatibility.test/entry.ts"
+    "base44/functions/__tests__/dependencyCompatibility.test/entry.ts",
+    "base44/functions/api/testProviderAuth/entry.ts",
+    "base44/shared/security/providerAuthDiagnostics.ts",
+    "base44/functions/__tests__/providerAuthDiagnostics.test.ts"
   ]
 }
