@@ -25,13 +25,13 @@ export default function PageNotFound({}) {
                 <div className="text-center space-y-6">
                     {/* 404 Error Code */}
                     <div className="space-y-2">
-                        <h1 className="text-7xl font-light text-slate-300">404</h1>
+                        <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight text-slate-300">404</h1>
                         <div className="h-0.5 w-16 bg-slate-200 mx-auto"></div>
                     </div>
                     
                     {/* Main Message */}
                     <div className="space-y-3">
-                        <h2 className="text-2xl font-medium text-slate-800">
+                        <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-800">
                             Page Not Found
                         </h2>
                         <p className="text-slate-600 leading-relaxed">

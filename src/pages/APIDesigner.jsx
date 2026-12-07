@@ -128,7 +128,7 @@ export default function APIDesigner() {
                       onChange={(e) => {
                         try {
                           setEndpoint({ ...endpoint, requestBody: JSON.parse(e.target.value) });
-                        } catch (err) {}
+                        } catch (err) { /* Keep the last valid schema while JSON is incomplete. */ }
                       }}
                     />
                   </div>
@@ -147,7 +147,7 @@ export default function APIDesigner() {
                       onChange={(e) => {
                         try {
                           setEndpoint({ ...endpoint, response: JSON.parse(e.target.value) });
-                        } catch (err) {}
+                        } catch (err) { /* Keep the last valid schema while JSON is incomplete. */ }
                       }}
                     />
                   </div>
@@ -179,7 +179,7 @@ export default function APIDesigner() {
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <CardTitle>Code Example</CardTitle>
-                  <Button variant="ghost" size="sm">
+                  <Button aria-label="Copy" variant="ghost" size="sm">
                     <Copy className="w-4 h-4" />
                   </Button>
                 </div>

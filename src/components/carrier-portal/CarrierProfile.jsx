@@ -8,7 +8,7 @@ export default function CarrierProfile({ carrier }) {
       
       {/* Company Info */}
       <div className="p-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl border border-blue-200">
-        <h3 className="font-semibold text-slate-900 mb-4 flex items-center gap-2">
+        <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4 flex items-center gap-2">
           <Building2 className="w-5 h-5 text-blue-600" />
           Company Information
         </h3>
@@ -36,7 +36,7 @@ export default function CarrierProfile({ carrier }) {
 
       {/* Contact Info */}
       <div className="p-6 bg-slate-50 rounded-xl">
-        <h3 className="font-semibold text-slate-900 mb-4">Contact Information</h3>
+        <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4">Contact Information</h3>
         <div className="space-y-3">
           <div className="flex items-center gap-3">
             <Phone className="w-4 h-4 text-slate-600" />
@@ -51,7 +51,7 @@ export default function CarrierProfile({ carrier }) {
 
       {/* Equipment */}
       <div className="p-6 bg-slate-50 rounded-xl">
-        <h3 className="font-semibold text-slate-900 mb-4 flex items-center gap-2">
+        <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4 flex items-center gap-2">
           <Truck className="w-5 h-5 text-indigo-600" />
           Equipment Types
         </h3>
@@ -67,7 +67,7 @@ export default function CarrierProfile({ carrier }) {
       {/* Insurance */}
       {carrier.insurance_expiration && (
         <div className="p-6 bg-emerald-50 rounded-xl border border-emerald-200">
-          <h3 className="font-semibold text-slate-900 mb-4 flex items-center gap-2">
+          <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4 flex items-center gap-2">
             <Shield className="w-5 h-5 text-emerald-600" />
             Insurance Information
           </h3>

@@ -1,3 +1,4 @@
+import { Table as VirtualizedTable, TableBody as VirtualizedTableBody } from '@/components/ui/table';
 import React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -212,7 +213,7 @@ export default function KPIReport({ loads, drivers, carriers, shippers, isLoadin
         </CardHeader>
         <CardContent>
           <div className="overflow-x-auto">
-            <table className="w-full">
+            <VirtualizedTable className="w-full">
               <thead className="bg-slate-50 border-b-2 border-slate-200">
                 <tr>
                   <th className="text-left p-4 font-semibold">Metric</th>
@@ -222,7 +223,7 @@ export default function KPIReport({ loads, drivers, carriers, shippers, isLoadin
                   <th className="text-left p-4 font-semibold">Trend</th>
                 </tr>
               </thead>
-              <tbody>
+              <VirtualizedTableBody>
                 <tr className="border-b border-slate-100">
                   <td className="p-4 font-medium">Revenue Growth</td>
                   <td className="p-4 text-right font-bold text-emerald-600">+18.5%</td>
@@ -270,8 +271,8 @@ export default function KPIReport({ loads, drivers, carriers, shippers, isLoadin
                   </td>
                   <td className="p-4">{getTrend(parseFloat(cancelledRate), false)}</td>
                 </tr>
-              </tbody>
-            </table>
+              </VirtualizedTableBody>
+            </VirtualizedTable>
           </div>
         </CardContent>
       </Card>

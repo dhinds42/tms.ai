@@ -188,7 +188,7 @@ export default function ShipperInvoices({ userEmail }) {
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-2">
-                          <h3 className="font-bold text-slate-900">
+                          <h3 className="text-lg font-semibold leading-snug text-slate-900">
                             {invoice.invoice_number}
                           </h3>
                           <Badge className={statusConfig.color}>

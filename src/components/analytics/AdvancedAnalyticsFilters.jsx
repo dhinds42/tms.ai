@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -387,7 +388,7 @@ export default function AdvancedAnalyticsFilters({
                 )}
 
                 {/* Remove Filter */}
-                <Button
+                <Button aria-label="Close"
                   variant="ghost"
                   size="sm"
                   onClick={() => removeFilter(filter.id)}
@@ -425,7 +426,7 @@ export default function AdvancedAnalyticsFilters({
 
             {showSaveDialog && (
               <div className="flex items-center gap-2 mb-3">
-                <Input
+                <DebouncedSearchInput
                   placeholder="Filter name..."
                   value={filterName}
                   onChange={(e) => setFilterName(e.target.value)}
@@ -448,7 +449,7 @@ export default function AdvancedAnalyticsFilters({
                     {saved.name}
                   </Button>
                   {onDeleteFilter && (
-                    <Button
+                    <Button aria-label="Delete"
                       variant="ghost"
                       size="sm"
                       onClick={() => onDeleteFilter(index)}

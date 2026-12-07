@@ -112,7 +112,7 @@ export default function LTLOrderCard({
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="text-xl font-bold text-slate-900">
+                    <h3 className="text-lg font-semibold leading-snug text-slate-900">
                       #{order.order_number || order.id.slice(0, 8)}
                     </h3>
                     {/* NEW Badge removed as isNewDocument is no longer imported */}

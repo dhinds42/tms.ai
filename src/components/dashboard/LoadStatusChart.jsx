@@ -1,3 +1,5 @@
+import EmptyState from '@/components/design-system/EmptyState';
+import { Truck } from 'lucide-react';
 import React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts";
@@ -17,6 +19,8 @@ export default function LoadStatusChart({ loads, isLoading }) {
     );
   }
 
+  if (!loads?.length) return <EmptyState icon={Truck} title="No loads yet" description="Create a load to see operational metrics." action={{ label: 'Create Load', onClick: () => { window.location.href = '/LoadBoard'; } }} />;
+
   const statusCounts = {
     available: 0,
     tendered: 0,
@@ -29,7 +33,7 @@ export default function LoadStatusChart({ loads, isLoading }) {
   };
 
   loads.forEach(load => {
-    if (statusCounts.hasOwnProperty(load.status)) {
+    if (Object.prototype.hasOwnProperty.call(statusCounts, load.status)) {
       statusCounts[load.status]++;
     }
   });

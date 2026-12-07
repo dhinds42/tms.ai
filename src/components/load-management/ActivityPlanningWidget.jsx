@@ -42,7 +42,7 @@ export default function ActivityPlanningWidget({ loads }) {
             Activity Planning (7-Day Forecast)
           </CardTitle>
           <div className="flex gap-1">
-            <Button
+            <Button aria-label="Clock"
               size="sm"
               variant={viewMode === 'timeline' ? 'default' : 'outline'}
               onClick={() => setViewMode('timeline')}
@@ -50,7 +50,7 @@ export default function ActivityPlanningWidget({ loads }) {
             >
               <Clock className="w-3 h-3" />
             </Button>
-            <Button
+            <Button aria-label="Calendar"
               size="sm"
               variant={viewMode === 'calendar' ? 'default' : 'outline'}
               onClick={() => setViewMode('calendar')}
@@ -58,7 +58,7 @@ export default function ActivityPlanningWidget({ loads }) {
             >
               <Calendar className="w-3 h-3" />
             </Button>
-            <Button
+            <Button aria-label="List"
               size="sm"
               variant={viewMode === 'list' ? 'default' : 'outline'}
               onClick={() => setViewMode('list')}

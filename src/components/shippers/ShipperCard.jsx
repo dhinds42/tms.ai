@@ -28,13 +28,13 @@ export default function ShipperCard({ shipper, onEdit, operatingMode }) {
               <Building2 className="w-6 h-6 text-purple-600" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-slate-900 mb-1">
+              <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-1">
                 {shipper.company_name}
               </h3>
               <p className="text-sm text-slate-600">{shipper.contact_name}</p>
             </div>
           </div>
-          <Button
+          <Button aria-label="Edit"
             variant="ghost"
             size="icon"
             onClick={() => onEdit(shipper)}

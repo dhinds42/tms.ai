@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -178,7 +179,7 @@ export default function APDashboard({ loads, carriers, drivers, operatingMode })
             <div className="flex-1">
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
-                <Input
+                <DebouncedSearchInput
                   placeholder="Search bills by load number..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
@@ -318,7 +319,7 @@ export default function APDashboard({ loads, carriers, drivers, operatingMode })
                           </Button>
                         </>
                       )}
-                      <Button 
+                      <Button aria-label="Dispute bill"
                         onClick={() => handleDisputeBill(bill.id)}
                         size="sm"
                         variant="outline"

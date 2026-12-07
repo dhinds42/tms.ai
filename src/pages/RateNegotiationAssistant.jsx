@@ -133,7 +133,7 @@ Provide:
       <div className="max-w-7xl mx-auto space-y-6">
         
         <div>
-          <h1 className="text-3xl font-bold text-slate-900 flex items-center gap-3">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight text-slate-900 flex items-center gap-3">
             <MessageSquare className="w-8 h-8 text-indigo-600" />
             AI Rate Negotiation Assistant
           </h1>

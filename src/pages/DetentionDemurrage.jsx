@@ -1,3 +1,5 @@
+import { Table as VirtualizedTable, TableBody as VirtualizedTableBody } from '@/components/ui/table';
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -63,7 +65,7 @@ export default function DetentionDemurrage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold bg-gradient-to-r from-slate-900 via-amber-900 to-orange-900 bg-clip-text text-transparent">
+            <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-amber-900 to-orange-900 bg-clip-text text-transparent">
               Detention & Demurrage
             </h1>
             <p className="text-slate-600 mt-2">Accessorial charges management and tracking</p>
@@ -130,7 +132,7 @@ export default function DetentionDemurrage() {
           <CardContent className="p-6">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
-              <Input
+              <DebouncedSearchInput
                 placeholder="Search by load # or customer..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -147,7 +149,7 @@ export default function DetentionDemurrage() {
           </CardHeader>
           <CardContent className="p-0">
             <div className="overflow-x-auto">
-              <table className="w-full">
+              <VirtualizedTable className="w-full">
                 <thead className="bg-slate-50 border-b border-slate-200">
                   <tr>
                     <th className="px-6 py-4 text-left text-xs font-semibold text-slate-600 uppercase">Load #</th>
@@ -158,7 +160,7 @@ export default function DetentionDemurrage() {
                     <th className="px-6 py-4 text-left text-xs font-semibold text-slate-600 uppercase">Total</th>
                   </tr>
                 </thead>
-                <tbody>
+                <VirtualizedTableBody>
                   {filteredCharges.map((charge) => (
                     <tr key={charge.load.id} className="border-b border-slate-100 hover:bg-slate-50">
                       <td className="px-6 py-4">
@@ -183,8 +185,8 @@ export default function DetentionDemurrage() {
                       </td>
                     </tr>
                   ))}
-                </tbody>
-              </table>
+                </VirtualizedTableBody>
+              </VirtualizedTable>
             </div>
           </CardContent>
         </Card>

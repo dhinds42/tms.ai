@@ -42,7 +42,7 @@ export default function OfferAcknowledgement({ offer, onAcknowledge, onDecline }
       <CardContent className="p-6 space-y-4">
         {/* Pay Details */}
         <div className="bg-slate-50 rounded-lg p-4">
-          <h3 className="font-semibold text-slate-900 mb-3">Pay Details</h3>
+          <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-3">Pay Details</h3>
           <div className="space-y-2">
             <div className="flex justify-between">
               <span className="text-slate-600">Base Pay:</span>
@@ -70,7 +70,7 @@ export default function OfferAcknowledgement({ offer, onAcknowledge, onDecline }
 
         {/* Terms & Conditions */}
         <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
-          <h3 className="font-semibold text-amber-900 mb-2 flex items-center gap-2">
+          <h3 className="text-lg font-semibold leading-snug text-amber-900 mb-2 flex items-center gap-2">
             <AlertTriangle className="w-4 h-4" />
             Terms & Conditions
           </h3>

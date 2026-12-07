@@ -18,7 +18,7 @@ export default function OversizedHeavyHaul() {
       <div className="max-w-7xl mx-auto space-y-6">
         
         <div>
-          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-purple-900 to-pink-900 bg-clip-text text-transparent">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-purple-900 to-pink-900 bg-clip-text text-transparent">
             Oversized / Heavy Haul
           </h1>
           <p className="text-slate-600 mt-2">Specialized equipment and permit management</p>
@@ -79,7 +79,7 @@ export default function OversizedHeavyHaul() {
             <div className="flex items-center gap-3">
               <FileText className="w-6 h-6 text-purple-600" />
               <div>
-                <h3 className="font-bold text-purple-900">📋 Permit Requirements</h3>
+                <h3 className="text-lg font-semibold leading-snug text-purple-900">📋 Permit Requirements</h3>
                 <p className="text-sm text-slate-600 mt-1">
                   Oversized loads require state permits, escort vehicles, and route surveys
                 </p>
@@ -90,7 +90,7 @@ export default function OversizedHeavyHaul() {
 
         <Card className="border-0 shadow-xl bg-white">
           <CardContent className="p-6">
-            <h3 className="text-lg font-bold text-slate-900 mb-4">Active Oversized Loads</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4">Active Oversized Loads</h3>
             {oversizedLoads.length === 0 ? (
               <div className="text-center py-12">
                 <Truck className="w-16 h-16 text-slate-300 mx-auto mb-4" />

@@ -1,0 +1,86 @@
+[
+  {
+    "file": "src/components/accounting/ARAPReport.jsx",
+    "tags": 2
+  },
+  {
+    "file": "src/components/accounting/GLReport.jsx",
+    "tags": 2
+  },
+  {
+    "file": "src/components/accounting/InvoicesBills.jsx",
+    "tags": 4
+  },
+  {
+    "file": "src/components/analytics/ProfitabilityAnalysis.jsx",
+    "tags": 2
+  },
+  {
+    "file": "src/components/assets/FuelCardManager.jsx",
+    "tags": 2
+  },
+  {
+    "file": "src/components/assets/TransponderManager.jsx",
+    "tags": 2
+  },
+  {
+    "file": "src/components/ltl/ClassEstimator.jsx",
+    "tags": 2
+  },
+  {
+    "file": "src/components/reports/CommissionsReport.jsx",
+    "tags": 2
+  },
+  {
+    "file": "src/components/reports/IFTAReport.jsx",
+    "tags": 2
+  },
+  {
+    "file": "src/components/reports/KPIReport.jsx",
+    "tags": 2
+  },
+  {
+    "file": "src/components/reports/LaneReport.jsx",
+    "tags": 2
+  },
+  {
+    "file": "src/components/settings/UserManagementTab.jsx",
+    "tags": 2
+  },
+  {
+    "file": "src/pages/APIDocumentation.jsx",
+    "tags": 2
+  },
+  {
+    "file": "src/pages/Accessorials.jsx",
+    "tags": 2
+  },
+  {
+    "file": "src/pages/AdvancedQueryBuilder.jsx",
+    "tags": 2
+  },
+  {
+    "file": "src/pages/CommissionManagement.jsx",
+    "tags": 2
+  },
+  {
+    "file": "src/pages/CustomerPricingExplainer.jsx",
+    "tags": 2
+  },
+  {
+    "file": "src/pages/DataRetentionPolicy.jsx",
+    "tags": 2
+  },
+  {
+    "file": "src/pages/DetentionDemurrage.jsx",
+    "tags": 2
+  },
+  {
+    "file": "src/pages/FreightAudit.jsx",
+    "tags": 2
+  },
+  {
+    "file": "src/pages/SystemRequirementsSpec.jsx",
+    "tags": 16
+  }
+]

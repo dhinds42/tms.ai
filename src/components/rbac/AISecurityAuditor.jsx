@@ -213,7 +213,7 @@ Provide data-driven security insights with specific recommendations.`,
                   <Brain className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-slate-900">AI Security Auditor</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-slate-900">AI Security Auditor</h3>
                   <p className="text-sm text-slate-600">Intelligent threat detection and compliance monitoring</p>
                 </div>
               </div>

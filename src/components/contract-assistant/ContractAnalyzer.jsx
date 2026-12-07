@@ -178,7 +178,7 @@ Be thorough, identify legal risks, and provide actionable recommendations.`,
             <CardContent className="pt-6">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h3 className="font-bold text-slate-900 text-lg mb-1">Contract Analysis Complete</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-1">Contract Analysis Complete</h3>
                   <p className="text-sm text-slate-600">{analysis.summary}</p>
                 </div>
                 <div className="text-center">
@@ -213,7 +213,7 @@ Be thorough, identify legal risks, and provide actionable recommendations.`,
           {/* Risk Assessment */}
           <Card className="border-0 shadow-xl bg-white">
             <CardContent className="pt-6">
-              <h3 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4 flex items-center gap-2">
                 <AlertTriangle className="w-5 h-5 text-amber-600" />
                 Risk Assessment
               </h3>
@@ -250,7 +250,7 @@ Be thorough, identify legal risks, and provide actionable recommendations.`,
           <div className="grid lg:grid-cols-2 gap-6">
             <Card className="border-0 shadow-xl bg-white">
               <CardContent className="pt-6">
-                <h3 className="font-bold text-emerald-900 mb-3 flex items-center gap-2">
+                <h3 className="text-lg font-semibold leading-snug text-emerald-900 mb-3 flex items-center gap-2">
                   <CheckCircle className="w-5 h-5" />
                   Favorable Clauses
                 </h3>
@@ -266,7 +266,7 @@ Be thorough, identify legal risks, and provide actionable recommendations.`,
 
             <Card className="border-0 shadow-xl bg-white">
               <CardContent className="pt-6">
-                <h3 className="font-bold text-red-900 mb-3 flex items-center gap-2">
+                <h3 className="text-lg font-semibold leading-snug text-red-900 mb-3 flex items-center gap-2">
                   <XCircle className="w-5 h-5" />
                   Unfavorable Clauses
                 </h3>
@@ -285,7 +285,7 @@ Be thorough, identify legal risks, and provide actionable recommendations.`,
           {analysis.red_flags && analysis.red_flags.length > 0 && (
             <Card className="border-0 shadow-xl bg-gradient-to-r from-red-50 to-orange-50 border-l-4 border-l-red-500">
               <CardContent className="pt-6">
-                <h3 className="font-bold text-red-900 mb-3 flex items-center gap-2">
+                <h3 className="text-lg font-semibold leading-snug text-red-900 mb-3 flex items-center gap-2">
                   <AlertTriangle className="w-5 h-5" />
                   Red Flags - Immediate Attention Required
                 </h3>
@@ -303,7 +303,7 @@ Be thorough, identify legal risks, and provide actionable recommendations.`,
           {/* Recommendations */}
           <Card className="border-0 shadow-xl bg-white">
             <CardContent className="pt-6">
-              <h3 className="font-bold text-slate-900 mb-3">Recommendations</h3>
+              <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-3">Recommendations</h3>
               <ul className="space-y-2">
                 {analysis.recommendations?.map((rec, idx) => (
                   <li key={idx} className="text-sm text-slate-700 p-3 bg-blue-50 rounded-lg">

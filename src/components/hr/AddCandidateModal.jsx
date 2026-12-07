@@ -32,7 +32,7 @@ export default function AddCandidateModal({ open, onClose, onSave, isLoading }) 
         <DialogHeader>
           <DialogTitle>Add New Candidate</DialogTitle>
         </DialogHeader>
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="p-4 space-y-4">
           <div>
             <Label>Candidate Type *</Label>
             <Select value={formData.candidate_type} onValueChange={(value) => setFormData({ ...formData, candidate_type: value })}>

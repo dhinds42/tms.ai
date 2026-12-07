@@ -1,3 +1,4 @@
+import FocusManagedDialog from '@/components/ui/FocusManagedDialog';
 import React, { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -59,21 +60,21 @@ export default function CreateOwnerOperatorModal({ ownerOperator, onSave, onClos
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
+    <FocusManagedDialog title="Create Owner Operator" onClose={onClose}><div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
       <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full my-8">
         
         {/* Header */}
         <div className="sticky top-0 bg-white border-b border-slate-200 p-6 flex items-center justify-between rounded-t-2xl z-10">
-          <h2 className="text-2xl font-bold text-slate-900">
+          <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900">
             {ownerOperator ? 'Edit Owner Operator' : 'Add New Owner Operator'}
           </h2>
-          <button onClick={onClose} className="p-2 hover:bg-slate-100 rounded-lg transition-colors">
+          <button aria-label="Close" onClick={onClose} className="p-2 hover:bg-slate-100 rounded-lg transition-colors">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-6">
+        <form onSubmit={handleSubmit} className="p-4 space-y-6">
 
           {/* Basic Info */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -121,7 +122,7 @@ export default function CreateOwnerOperatorModal({ ownerOperator, onSave, onClos
 
           {/* CDL Info */}
           <div className="p-4 bg-slate-50 rounded-lg border border-slate-200">
-            <h3 className="font-semibold text-slate-900 mb-4">CDL Information</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4">CDL Information</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <FormField
                 label="CDL Number"
@@ -158,7 +159,7 @@ export default function CreateOwnerOperatorModal({ ownerOperator, onSave, onClos
 
           {/* Equipment Info */}
           <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
-            <h3 className="font-semibold text-slate-900 mb-4">Owned Equipment</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4">Owned Equipment</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <Label>Truck Number</Label>
@@ -213,7 +214,7 @@ export default function CreateOwnerOperatorModal({ ownerOperator, onSave, onClos
 
           {/* Payment Structure */}
           <div className="p-4 bg-emerald-50 rounded-lg border border-emerald-200">
-            <h3 className="font-semibold text-slate-900 mb-4">Payment Structure</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4">Payment Structure</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <FormField
                 label="Payment Type"
@@ -367,6 +368,6 @@ export default function CreateOwnerOperatorModal({ ownerOperator, onSave, onClos
 
         </form>
       </div>
-    </div>
+    </div></FocusManagedDialog>
   );
 }

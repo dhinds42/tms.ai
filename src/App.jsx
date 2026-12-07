@@ -1,3 +1,5 @@
+import LoadingSkeleton from '@/components/design-system/LoadingSkeleton';
+import ErrorBoundary from '@/components/providers/ErrorBoundary';
 import './App.css'
 import { useEffect } from 'react';
 import { Toaster } from "@/components/ui/toaster"
@@ -20,7 +22,7 @@ setupIframeMessaging();
 
 const LayoutWrapper = ({ children, currentPageName }) => Layout ?
   <Layout currentPageName={currentPageName}>{children}</Layout>
-  : <>{children}</>;
+  : <main id="main" tabIndex={-1}>{children}</main>;
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, isAuthenticated, navigateToLogin } = useAuth();
@@ -30,11 +32,7 @@ const AuthenticatedApp = () => {
 
   // Show loading spinner while checking app public settings or auth
   if (isLoadingPublicSettings || isLoadingAuth) {
-    return (
-      <div className="fixed inset-0 flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div>
-      </div>
-    );
+    return <LoadingSkeleton message="Opening your workspace" />;
   }
 
   // Handle authentication errors
@@ -51,15 +49,16 @@ const AuthenticatedApp = () => {
 
   // Render the main app
   return (
+    <><a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded focus:bg-white focus:p-4 focus:text-blue-800">Skip to main</a>
     <LayoutWrapper currentPageName={mainPageKey}>
       <Routes>
-        <Route path="/" element={<MainPage />} />
+        <Route path="/" element={<ErrorBoundary key="home"><MainPage /></ErrorBoundary>} />
         {Object.entries(Pages).map(([path, Page]) => (
-          <Route key={path} path={`/${path}`} element={<Page />} />
+          <Route key={path} path={`/${path}`} element={<ErrorBoundary key={path}><Page /></ErrorBoundary>} />
         ))}
-        <Route path="*" element={<PageNotFound />} />
+        <Route path="*" element={<ErrorBoundary key="not-found"><PageNotFound /></ErrorBoundary>} />
       </Routes>
-    </LayoutWrapper>
+    </LayoutWrapper></>
   );
 };
 

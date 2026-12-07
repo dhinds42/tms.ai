@@ -57,7 +57,7 @@ export default function OwnerOperatorPortal() {
           <Card className="border-2 border-red-300 bg-red-50">
             <CardContent className="p-12 text-center">
               <AlertTriangle className="w-16 h-16 text-red-600 mx-auto mb-4" />
-              <h2 className="text-2xl font-bold text-red-900 mb-2">Carrier Mode Required</h2>
+              <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-red-900 mb-2">Carrier Mode Required</h2>
               <p className="text-red-700">Owner Operator Portal is only available in Carrier Mode.</p>
             </CardContent>
           </Card>
@@ -79,7 +79,7 @@ export default function OwnerOperatorPortal() {
             <User className="w-8 h-8 text-white" />
           </div>
           <div className="flex-1">
-            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent">
+            <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent">
               Owner Operator Portal
             </h1>
             <p className="text-slate-600 mt-1">

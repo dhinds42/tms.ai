@@ -1,3 +1,4 @@
+import LoadingSkeleton from '@/components/design-system/LoadingSkeleton';
 import React, { useState } from 'react';
 import { Upload, FileText, AlertCircle } from 'lucide-react';
 import { Card } from '@/components/ui/card';
@@ -114,14 +115,11 @@ export default function DragUploadZone({
     >
       <div className="p-8 text-center">
         {uploading ? (
-          <div className="flex flex-col items-center gap-3">
-            <div className="animate-spin rounded-full h-12 w-12 border-4 border-primary-default border-t-transparent" />
-            <p className="text-sm text-text-secondary">Uploading...</p>
-          </div>
+          <LoadingSkeleton />
         ) : (
           <>
             <Upload className="w-12 h-12 mx-auto mb-4 text-text-muted" />
-            <h3 className="text-lg font-semibold text-text-primary mb-2">
+            <h3 className="text-lg font-semibold leading-snug text-text-primary mb-2">
               Drag & Drop Files Here
             </h3>
             <p className="text-sm text-text-secondary mb-4">

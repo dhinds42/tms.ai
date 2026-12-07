@@ -79,7 +79,7 @@ Return structured JSON.`,
             AI Rate Suggestions
             <Badge className="bg-purple-600 text-xs">LIVE</Badge>
           </CardTitle>
-          <Button onClick={generateSuggestions} size="sm" variant="ghost">
+          <Button aria-label="Refresh" onClick={generateSuggestions} size="sm" variant="ghost">
             <RefreshCw className="w-3 h-3" />
           </Button>
         </div>

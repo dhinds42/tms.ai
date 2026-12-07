@@ -23,7 +23,7 @@ export default function LaneBidding() {
           <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-amber-600 to-orange-600 rounded-2xl mb-4">
             <Gavel className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-amber-900 to-orange-900 bg-clip-text text-transparent">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-amber-900 to-orange-900 bg-clip-text text-transparent">
             Lane Bidding & Auction Platform
           </h1>
           <p className="text-slate-600 mt-2">Let carriers bid on your contracted lanes</p>
@@ -86,7 +86,7 @@ export default function LaneBidding() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <h3 className="text-xl font-bold text-slate-900">{bid.lane}</h3>
+                    <h3 className="text-lg font-semibold leading-snug text-slate-900">{bid.lane}</h3>
                     <p className="text-sm text-slate-600">{bid.bids} bids • Ends in {bid.time_left}</p>
                   </div>
                   <Badge className="bg-amber-600">LIVE</Badge>

@@ -1,3 +1,5 @@
+import FocusManagedDialog from '@/components/ui/FocusManagedDialog';
+import LoadingSkeleton from '@/components/design-system/LoadingSkeleton';
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
@@ -100,27 +102,23 @@ Provide realistic market rates for LTL shipping in current market conditions.`,
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
+    <FocusManagedDialog title="Get Rates" onClose={onClose}><div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
       <div className="bg-white rounded-2xl shadow-2xl max-w-5xl w-full my-8">
         <div className="sticky top-0 bg-white border-b border-slate-200 p-6 flex items-center justify-between rounded-t-2xl z-10">
           <div>
-            <h2 className="text-2xl font-bold text-slate-900">LTL Carrier Rates</h2>
+            <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900">LTL Carrier Rates</h2>
             <p className="text-slate-600 mt-1">
               {order.pickup_location?.city}, {order.pickup_location?.state} → {order.delivery_location?.city}, {order.delivery_location?.state}
             </p>
           </div>
-          <button onClick={onClose} className="p-2 hover:bg-slate-100 rounded-lg">
+          <button aria-label="Close" onClick={onClose} className="p-2 hover:bg-slate-100 rounded-lg">
             <X className="w-5 h-5 text-slate-500" />
           </button>
         </div>
 
         <div className="p-6">
           {isLoading ? (
-            <div className="text-center py-12">
-              <Loader2 className="w-12 h-12 text-purple-600 animate-spin mx-auto mb-4" />
-              <p className="text-slate-600">Fetching rates from carriers...</p>
-              <p className="text-sm text-slate-500 mt-2">This may take a few moments</p>
-            </div>
+            <LoadingSkeleton />
           ) : rates.length === 0 ? (
             <div className="text-center py-12">
               <Truck className="w-16 h-16 text-slate-300 mx-auto mb-4" />
@@ -135,7 +133,7 @@ Provide realistic market rates for LTL shipping in current market conditions.`,
                 >
                   <div className="flex items-start justify-between mb-4">
                     <div>
-                      <h3 className="text-xl font-bold text-slate-900">{rate.carrier_name}</h3>
+                      <h3 className="text-lg font-semibold leading-snug text-slate-900">{rate.carrier_name}</h3>
                       <p className="text-slate-600">{rate.service_level}</p>
                       <Badge className="mt-2 bg-blue-100 text-blue-800">
                         {rate.transit_days} Business Days
@@ -236,6 +234,6 @@ Provide realistic market rates for LTL shipping in current market conditions.`,
           </div>
         </div>
       </div>
-    </div>
+    </div></FocusManagedDialog>
   );
 }

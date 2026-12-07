@@ -18,7 +18,7 @@ export default function FinalMileDelivery() {
       <div className="max-w-7xl mx-auto space-y-6">
         
         <div>
-          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-amber-900 to-orange-900 bg-clip-text text-transparent">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-amber-900 to-orange-900 bg-clip-text text-transparent">
             Final Mile Delivery
           </h1>
           <p className="text-slate-600 mt-2">White glove, installation, and last-mile services</p>
@@ -76,7 +76,7 @@ export default function FinalMileDelivery() {
 
         <Card className="border-0 shadow-xl bg-white">
           <CardContent className="p-6">
-            <h3 className="text-lg font-bold text-slate-900 mb-4">Final Mile Services</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4">Final Mile Services</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="p-4 bg-amber-50 border border-amber-200 rounded-lg">
                 <h4 className="font-semibold text-amber-900 mb-2">White Glove Delivery</h4>
@@ -102,7 +102,7 @@ export default function FinalMileDelivery() {
 
         <Card className="border-0 shadow-xl bg-white">
           <CardContent className="p-6">
-            <h3 className="text-lg font-bold text-slate-900 mb-4">Active Final Mile Deliveries</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4">Active Final Mile Deliveries</h3>
             {finalMileLoads.length === 0 ? (
               <div className="text-center py-12">
                 <Package className="w-16 h-16 text-slate-300 mx-auto mb-4" />

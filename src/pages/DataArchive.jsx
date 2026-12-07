@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState, useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useScopedEntity } from "@/components/shared/hooks";
@@ -52,7 +53,7 @@ export default function DataArchive() {
         
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-slate-900">Data Archival System</h1>
+            <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight text-slate-900">Data Archival System</h1>
             <p className="text-slate-600 mt-1">Smart archival with 3-year retention policy</p>
           </div>
           <Button onClick={handleBatchArchive} className="bg-indigo-600" disabled={!stats || stats.eligibleForArchival === 0}>
@@ -175,7 +176,7 @@ export default function DataArchive() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex gap-2">
-              <Input
+              <DebouncedSearchInput
                 placeholder="Search by load number, location, commodity..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}

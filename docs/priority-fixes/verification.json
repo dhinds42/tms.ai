@@ -1,0 +1,29 @@
+{
+  "baseline_commit": "854b8ac499b7f829d509071d481b3fd35c39053b",
+  "passed_suites": 52,
+  "passed_tests": 430,
+  "failed_tests": 0,
+  "new_cases": 22,
+  "strict_priority_types": "passed",
+  "strict_enterprise_types": "passed",
+  "configured_changed_jsx_lint": "passed",
+  "vite_build": "passed",
+  "browser_interaction": "blocked - missing Chromium binary and failed replacement download",
+  "search_inputs": 66,
+  "search_input_files": 64,
+  "icon_button_labels": 117,
+  "newly_focus_managed_overlays": 34,
+  "native_table_files_migrated": 21,
+  "heading_form_elements_standardized": 636,
+  "excluded_legacy_suite_patterns": 33,
+  "dependency_audit": {
+    "info": 0,
+    "low": 1,
+    "moderate": 28,
+    "high": 22,
+    "critical": 2,
+    "total": 53
+  },
+  "deployed": false,
+  "live_schema_changes": false
+}

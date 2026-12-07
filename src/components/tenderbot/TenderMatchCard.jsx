@@ -41,7 +41,7 @@ export default function TenderMatchCard({ load, matches, onSendTender }) {
       </CardHeader>
       <CardContent className="pt-6">
         
-        <h3 className="font-semibold text-slate-900 mb-4">Top Carrier Matches</h3>
+        <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4">Top Carrier Matches</h3>
 
         <div className="space-y-4">
           {matches.map((match, index) => {

@@ -1,3 +1,4 @@
+import FocusManagedDialog from '@/components/ui/FocusManagedDialog';
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -43,14 +44,14 @@ export default function QuoteApprovalModal({ quote, carriers, onApprove, onRejec
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
+    <FocusManagedDialog title="Quote Approval" onClose={onClose}><div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
       <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full my-8">
         
         {/* Header */}
         <div className="p-6 border-b border-slate-200">
           <div className="flex items-start justify-between">
             <div>
-              <h2 className="text-2xl font-bold text-slate-900">Approve Spot Quote</h2>
+              <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900">Approve Spot Quote</h2>
               <p className="text-sm text-slate-600 mt-1">
                 {quote.quote_number} - Review and assign to carrier
               </p>
@@ -67,7 +68,7 @@ export default function QuoteApprovalModal({ quote, carriers, onApprove, onRejec
             <CardContent className="p-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <h3 className="font-bold text-slate-900 mb-3">Route Information</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-3">Route Information</h3>
                   <div className="space-y-3">
                     <div className="flex items-start gap-2">
                       <MapPin className="w-5 h-5 text-emerald-600 mt-0.5" />
@@ -101,7 +102,7 @@ export default function QuoteApprovalModal({ quote, carriers, onApprove, onRejec
                 </div>
 
                 <div>
-                  <h3 className="font-bold text-slate-900 mb-3">Load Details</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-3">Load Details</h3>
                   <div className="grid grid-cols-2 gap-3 text-sm">
                     <div>
                       <p className="text-slate-600">Mode</p>
@@ -131,7 +132,7 @@ export default function QuoteApprovalModal({ quote, carriers, onApprove, onRejec
 
           {/* Carrier Selection */}
           <div>
-            <h3 className="font-bold text-slate-900 mb-3">Assign to Carrier</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-3">Assign to Carrier</h3>
             <p className="text-sm text-slate-600 mb-4">
               {matchingCarriers.length} carriers available with {quote.equipment_type?.replace('_', ' ')} equipment
             </p>
@@ -256,6 +257,6 @@ export default function QuoteApprovalModal({ quote, carriers, onApprove, onRejec
         </div>
 
       </div>
-    </div>
+    </div></FocusManagedDialog>
   );
 }

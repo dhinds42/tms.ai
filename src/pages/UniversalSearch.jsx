@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -423,7 +424,7 @@ Provide comprehensive credit analysis including:
                   <Search className="w-8 h-8 text-white" />
                 </div>
                 <div>
-                  <h1 className="text-3xl md:text-4xl font-bold text-white tracking-tight">Universal Search</h1>
+                  <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight text-white">Universal Search</h1>
                   <p className="text-blue-100 text-base mt-1">Search loads, carriers & customers • FMCSA verification • Credit checks</p>
                 </div>
               </div>
@@ -442,7 +443,7 @@ Provide comprehensive credit analysis including:
             <div className="flex flex-col md:flex-row gap-3">
               <div className="flex-1 relative">
                 <Search className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
-                <Input
+                <DebouncedSearchInput
                   placeholder="Search by load #, carrier name, MC/DOT number, city..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
@@ -522,7 +523,7 @@ Provide comprehensive credit analysis including:
                   <div className="w-20 h-20 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Search className="w-10 h-10 text-blue-400" />
                   </div>
-                  <h3 className="text-xl font-semibold text-slate-800 mb-2">Start Your Search</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-slate-800 mb-2">Start Your Search</h3>
                   <p className="text-slate-500 mb-6 max-w-md mx-auto">
                     Search for loads, carriers, customers, or locations. Use MC/DOT numbers to verify carriers or run credit checks.
                   </p>
@@ -685,7 +686,7 @@ Provide comprehensive credit analysis including:
                       <Truck className="w-8 h-8 text-emerald-600" />
                     </div>
                     <div className="flex-1">
-                      <h3 className="text-xl font-bold text-slate-900">{carrierVerification.fmcsa_data?.legal_name}</h3>
+                      <h3 className="text-lg font-semibold leading-snug text-slate-900">{carrierVerification.fmcsa_data?.legal_name}</h3>
                       {carrierVerification.fmcsa_data?.dba_name && (
                         <p className="text-slate-600">DBA: {carrierVerification.fmcsa_data.dba_name}</p>
                       )}
@@ -835,7 +836,7 @@ Provide comprehensive credit analysis including:
                       <Building2 className="w-8 h-8 text-indigo-600" />
                     </div>
                     <div>
-                      <h3 className="text-xl font-bold text-slate-900">{brokerCredit.company_info?.legal_name}</h3>
+                      <h3 className="text-lg font-semibold leading-snug text-slate-900">{brokerCredit.company_info?.legal_name}</h3>
                       <div className="flex flex-wrap gap-3 mt-2">
                         <Badge variant="outline">MC: {brokerCredit.company_info?.mc_number}</Badge>
                         <Badge variant="outline">{brokerCredit.company_info?.years_in_business} years in business</Badge>

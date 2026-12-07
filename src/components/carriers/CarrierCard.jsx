@@ -25,7 +25,7 @@ export default function CarrierCard({ carrier, onEdit }) {
   const rating = Math.floor(carrier.rating || 0);
   
   return (
-    <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-300 bg-white overflow-hidden">
+    <Card className="border-0 shadow-xl hover:bg-gray-50 transition-colors hover:shadow-2xl transition-all duration-300 bg-white overflow-hidden">
       <div className="h-2 bg-gradient-to-r from-blue-600 to-indigo-600"></div>
       <CardContent className="p-6">
         
@@ -37,7 +37,7 @@ export default function CarrierCard({ carrier, onEdit }) {
                 <Building2 className="w-5 h-5 text-blue-600" />
               </div>
               <div>
-                <h3 className="text-xl font-bold text-slate-900">
+                <h3 className="text-lg font-semibold leading-snug text-slate-900">
                   {carrier.company_name}
                 </h3>
                 <div className="flex items-center gap-2 mt-1">
@@ -68,7 +68,7 @@ export default function CarrierCard({ carrier, onEdit }) {
               )}
             </div>
           </div>
-          <Button variant="outline" size="sm" onClick={() => onEdit(carrier)}>
+          <Button aria-label="Edit" variant="outline" size="sm" onClick={() => onEdit(carrier)}>
             <Edit className="w-4 h-4" />
           </Button>
         </div>

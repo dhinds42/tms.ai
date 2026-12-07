@@ -115,7 +115,7 @@ export default function ContractGenerator({ carriers, shippers, ownerOperators, 
     <div className="space-y-6">
       
       <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
-        <h3 className="font-semibold text-purple-900 mb-2 flex items-center gap-2">
+        <h3 className="text-lg font-semibold leading-snug text-purple-900 mb-2 flex items-center gap-2">
           <Sparkles className="w-5 h-5" />
           AI-Powered Contract Generation
         </h3>

@@ -185,7 +185,7 @@ export default function ComplianceChecklist({ items, isLoading, onUpdateItem }) 
                           <div className="flex items-center gap-2">
                             {item.document_url && (
                               <>
-                                <Button
+                                <Button aria-label="External Link"
                                   variant="outline"
                                   size="sm"
                                   onClick={() => window.open(item.document_url, '_blank')}
@@ -199,7 +199,7 @@ export default function ComplianceChecklist({ items, isLoading, onUpdateItem }) 
                                 />
                               </>
                             )}
-                            <Button
+                            <Button aria-label="History"
                               variant="outline"
                               size="sm"
                               onClick={() => handleShowHistory(item)}

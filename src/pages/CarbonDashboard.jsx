@@ -18,7 +18,7 @@ export default function CarbonDashboard() {
       <div className="max-w-7xl mx-auto space-y-6">
         
         <div>
-          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-green-900 to-emerald-900 bg-clip-text text-transparent">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-green-900 to-emerald-900 bg-clip-text text-transparent">
             Carbon Footprint Dashboard
           </h1>
           <p className="text-slate-600 mt-2">ESG reporting and sustainability metrics</p>
@@ -81,7 +81,7 @@ export default function CarbonDashboard() {
         <Card className="border-0 shadow-xl bg-white">
           <CardContent className="p-12 text-center">
             <Leaf className="w-16 h-16 text-green-600 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-slate-900 mb-2">Sustainability Tracking</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">Sustainability Tracking</h3>
             <p className="text-slate-600 mb-4">
               Monitor carbon emissions across all shipments and modes
             </p>

@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { useScopedEntity } from "@/components/shared/hooks";
 import { Button } from "@/components/ui/button";
@@ -35,7 +36,7 @@ export default function ContainerTracking() {
       <div className="max-w-7xl mx-auto space-y-6">
         
         <div>
-          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-blue-900 to-cyan-900 bg-clip-text text-transparent">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-blue-900 to-cyan-900 bg-clip-text text-transparent">
             Container Tracking
           </h1>
           <p className="text-slate-600 mt-2">Ocean freight and intermodal container visibility</p>
@@ -99,7 +100,7 @@ export default function ContainerTracking() {
           <CardContent className="p-6">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
-              <Input
+              <DebouncedSearchInput
                 placeholder="Search by container or booking number..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -156,7 +157,7 @@ export default function ContainerTracking() {
           <Card className="border-0 shadow-xl bg-white">
             <CardContent className="p-12 text-center">
               <Container className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-slate-900 mb-2">No containers found</h3>
+              <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">No containers found</h3>
               <p className="text-slate-600">Search for a container to track</p>
             </CardContent>
           </Card>

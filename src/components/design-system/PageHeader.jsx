@@ -1,3 +1,4 @@
+import { typography } from '@/styles/typography';
 import React from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -37,7 +38,7 @@ export default function PageHeader({
             </div>
           )}
           <div>
-            <h1 style={{ color: 'var(--text-primary)' }} className="text-2xl font-bold">
+            <h1 style={{ color: 'var(--text-primary)' }} className={typography.h1}>
               {title}
             </h1>
             {subtitle && (
@@ -69,7 +70,7 @@ export default function PageHeader({
           {secondaryActions.length > 0 && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="icon">
+                <Button aria-label="More actions" variant="outline" size="icon">
                   <MoreVertical className="w-4 h-4" />
                 </Button>
               </DropdownMenuTrigger>

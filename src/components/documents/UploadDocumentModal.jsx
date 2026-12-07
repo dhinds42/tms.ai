@@ -22,8 +22,8 @@ import {
 import { Upload, Loader2, CheckCircle, AlertTriangle } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useCurrentOrgId } from '@/components/hooks/useCurrentOrg';
-import { validateDocumentSize, withUploadTimeout } from '@/lib/documentUpload';
-import { validateUploadFormat, logDocumentAction, SUPPORTED_FORMATS, getFormatBadgeColor } from "../utils/documentFormatHandler.jsx";
+import { validateDocumentFile, withUploadTimeout } from '@/lib/documentUpload';
+import { validateUploadFormat, logDocumentAction, getFormatBadgeColor } from "../utils/documentFormatHandler.jsx";
 
 export default function UploadDocumentModal({ loads, onSave, onClose, isLoading }) {
   const orgId = useCurrentOrgId();
@@ -39,7 +39,7 @@ export default function UploadDocumentModal({ loads, onSave, onClose, isLoading 
   const handleFileChange = (e) => {
     if (e.target.files && e.target.files[0]) {
       const selectedFile = e.target.files[0];
-      try { validateDocumentSize(selectedFile); }
+      try { validateDocumentFile(selectedFile); }
       catch (error) { setValidationError(error.message); setFile(null); return; }
       
       // Validate format
@@ -65,7 +65,7 @@ export default function UploadDocumentModal({ loads, onSave, onClose, isLoading 
     setUploading(true);
     setValidationError(null);
     try {
-      validateDocumentSize(file);
+      validateDocumentFile(file);
       // Get current user
       const user = await base44.auth.me();
       
@@ -131,7 +131,7 @@ export default function UploadDocumentModal({ loads, onSave, onClose, isLoading 
                 id="document-file"
                 type="file"
                 onChange={handleFileChange}
-                accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.xlsx,.xls,.csv"
+                accept="application/pdf,image/jpeg,image/png"
                 className="cursor-pointer"
               />
               
@@ -169,7 +169,7 @@ export default function UploadDocumentModal({ loads, onSave, onClose, isLoading 
               <div className="mt-3 p-3 bg-blue-50 border border-blue-200 rounded-lg">
                 <p className="text-xs font-semibold text-blue-900 mb-1">✅ Supported Formats:</p>
                 <div className="flex flex-wrap gap-2">
-                  {SUPPORTED_FORMATS.UPLOAD.map(fmt => (
+                  {['pdf', 'jpg', 'png'].map(fmt => (
                     <Badge key={fmt} className={getFormatBadgeColor(fmt)} style={{ fontSize: '10px' }}>
                       {fmt.toUpperCase()}
                     </Badge>

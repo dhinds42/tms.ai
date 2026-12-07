@@ -199,7 +199,7 @@ export default function ChargebackManagement() {
                     <div className="flex items-start justify-between mb-2">
                       <div>
                         <div className="flex items-center gap-2 mb-1">
-                          <h3 className="font-semibold text-slate-900">{cb.chargeback_number}</h3>
+                          <h3 className="text-lg font-semibold leading-snug text-slate-900">{cb.chargeback_number}</h3>
                           <Badge className={
                             cb.status === 'OPEN' ? 'bg-amber-100 text-amber-800' :
                             cb.status === 'DISPUTED' ? 'bg-red-100 text-red-800' :

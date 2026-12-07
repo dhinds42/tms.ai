@@ -211,7 +211,7 @@ export default function CustomerOnboarding() {
           <Card className="border-2 border-green-200 bg-green-50">
             <CardContent className="p-12 text-center">
               <CheckCircle className="w-20 h-20 text-green-600 mx-auto mb-4" />
-              <h2 className="text-2xl font-bold text-slate-900 mb-2">Onboarding Complete!</h2>
+              <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900 mb-2">Onboarding Complete!</h2>
               <p className="text-slate-600 mb-6">Your customer account has been successfully set up.</p>
               <div className="flex gap-3 justify-center">
                 <Button onClick={() => window.location.href = '/CustomerLaneManagement'} className="bg-indigo-600">

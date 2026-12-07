@@ -1,3 +1,4 @@
+import FocusManagedDialog from '@/components/ui/FocusManagedDialog';
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -66,7 +67,7 @@ export default function SpotQuoteRequestModal({ onSubmit, onClose, isLoading }) 
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
+    <FocusManagedDialog title="Spot Quote Request" onClose={onClose}><div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
       <div className="bg-white rounded-2xl shadow-2xl max-w-5xl w-full my-8">
         <div className="sticky top-0 bg-gradient-to-r from-indigo-600 to-purple-600 p-6 flex items-center justify-between rounded-t-2xl z-10">
           <div className="flex items-center gap-3">
@@ -74,14 +75,14 @@ export default function SpotQuoteRequestModal({ onSubmit, onClose, isLoading }) 
               <Zap className="w-6 h-6 text-white" />
             </div>
             <div>
-              <h2 className="text-2xl font-bold text-white">Request Spot Freight Quote</h2>
+              <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-white">Request Spot Freight Quote</h2>
               <p className="text-indigo-100 text-sm">Get competitive rates from carriers quickly</p>
             </div>
           </div>
           <button onClick={onClose} className="p-2 hover:bg-white/10 rounded-lg text-white">✕</button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6">
+        <form onSubmit={handleSubmit} className="p-4">
           <Tabs value={activeTab} onValueChange={setActiveTab}>
             <TabsList className="mb-6">
               <TabsTrigger value="basic">Basic Info</TabsTrigger>
@@ -174,7 +175,7 @@ export default function SpotQuoteRequestModal({ onSubmit, onClose, isLoading }) 
                 <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-lg">
                   <div className="flex items-center gap-2 mb-2">
                     <CheckCircle className="w-5 h-5 text-emerald-600" />
-                    <h3 className="font-bold text-emerald-900">Validated Pickup Address</h3>
+                    <h3 className="text-lg font-semibold leading-snug text-emerald-900">Validated Pickup Address</h3>
                   </div>
                   <div className="text-sm text-slate-900">
                     <p className="font-semibold">{formData.pickup_location.address}</p>
@@ -247,7 +248,7 @@ export default function SpotQuoteRequestModal({ onSubmit, onClose, isLoading }) 
                 <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-lg">
                   <div className="flex items-center gap-2 mb-2">
                     <CheckCircle className="w-5 h-5 text-emerald-600" />
-                    <h3 className="font-bold text-emerald-900">Validated Delivery Address</h3>
+                    <h3 className="text-lg font-semibold leading-snug text-emerald-900">Validated Delivery Address</h3>
                   </div>
                   <div className="text-sm text-slate-900">
                     <p className="font-semibold">{formData.dropoff_location.address}</p>
@@ -379,6 +380,6 @@ export default function SpotQuoteRequestModal({ onSubmit, onClose, isLoading }) 
           </div>
         </form>
       </div>
-    </div>
+    </div></FocusManagedDialog>
   );
 }

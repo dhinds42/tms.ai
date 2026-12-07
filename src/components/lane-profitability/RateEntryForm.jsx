@@ -57,7 +57,7 @@ export default function RateEntryForm({ lanePreference, onComplete }) {
         </CardHeader>
         
         <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="p-4 space-y-4">
             
             <div>
               <Label>Rate Type</Label>

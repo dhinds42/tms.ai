@@ -182,7 +182,7 @@ Provide detailed cost breakdown and actionable recommendations to maximize profi
           <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-blue-600 to-cyan-600 rounded-2xl mb-4 shadow-lg shadow-blue-500/30">
             <DollarSign className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-blue-900 to-cyan-900 bg-clip-text text-transparent mb-2">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-blue-900 to-cyan-900 bg-clip-text text-transparent mb-2">
             AI Route Cost Analysis
           </h1>
           <p className="text-slate-600 text-lg">
@@ -196,7 +196,7 @@ Provide detailed cost breakdown and actionable recommendations to maximize profi
           <CardContent className="p-6">
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div className="flex-1">
-                <h3 className="font-semibold text-slate-900 text-lg mb-2">Select Load for Analysis</h3>
+                <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">Select Load for Analysis</h3>
                 <Select value={selectedLoad?.id} onValueChange={(id) => setSelectedLoad(loads.find(l => l.id === id))}>
                   <SelectTrigger className="w-full max-w-md">
                     <SelectValue placeholder="Choose a load..." />

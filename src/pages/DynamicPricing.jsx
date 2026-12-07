@@ -10,7 +10,7 @@ export default function DynamicPricing() {
       <div className="max-w-7xl mx-auto space-y-6">
         
         <div>
-          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-yellow-900 to-orange-900 bg-clip-text text-transparent">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-yellow-900 to-orange-900 bg-clip-text text-transparent">
             Dynamic Pricing Engine
           </h1>
           <p className="text-slate-600 mt-2">AI-powered real-time rate optimization</p>

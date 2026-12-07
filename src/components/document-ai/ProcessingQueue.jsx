@@ -15,7 +15,7 @@ export default function ProcessingQueue({ documents, isLoading }) {
       <Card className="border-0 shadow-xl bg-white">
         <CardContent className="p-12 text-center">
           <FileText className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-          <h3 className="text-xl font-semibold text-slate-900 mb-2">All Caught Up!</h3>
+          <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">All Caught Up!</h3>
           <p className="text-slate-600">No documents pending processing</p>
         </CardContent>
       </Card>

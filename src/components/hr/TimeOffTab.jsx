@@ -1,3 +1,4 @@
+import LoadingSkeleton from '@/components/design-system/LoadingSkeleton';
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -86,7 +87,7 @@ export default function TimeOffTab() {
         <CardContent className="p-6">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
-              <h2 className="text-2xl font-bold text-slate-900">Time Off Requests</h2>
+              <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900">Time Off Requests</h2>
               <p className="text-slate-600 mt-1">Manage employee time off and PTO</p>
             </div>
             <Button onClick={() => setShowAddModal(true)} className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white">
@@ -107,14 +108,12 @@ export default function TimeOffTab() {
       </Card>
 
       {isLoading ? (
-        <div className="text-center py-12">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
-        </div>
+        <LoadingSkeleton />
       ) : filteredRequests.length === 0 ? (
         <Card className="border-0 shadow-xl bg-white">
           <CardContent className="p-12 text-center">
             <Calendar className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-slate-900 mb-2">No time off requests</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">No time off requests</h3>
             <p className="text-slate-600">No requests found for this status</p>
           </CardContent>
         </Card>
@@ -131,7 +130,7 @@ export default function TimeOffTab() {
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
-                          <h3 className="font-bold text-slate-900 text-lg">
+                          <h3 className="text-lg font-semibold leading-snug text-slate-900">
                             {getEmployeeName(request.employee_id)}
                           </h3>
                           <Badge className={getStatusColor(request.status)}>

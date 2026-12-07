@@ -73,7 +73,7 @@ export default function ElectronicDispatch({ load, carrier, driver }) {
 
         {/* Load Summary */}
         <div className="p-4 bg-slate-50 rounded-lg">
-          <h3 className="font-bold text-slate-900 mb-3">Dispatch Summary</h3>
+          <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-3">Dispatch Summary</h3>
           <div className="grid grid-cols-2 gap-3 text-sm">
             <div>
               <p className="text-slate-600">Load Number</p>
@@ -96,7 +96,7 @@ export default function ElectronicDispatch({ load, carrier, driver }) {
 
         {/* Dispatch Method Selection */}
         <div>
-          <h3 className="font-bold text-slate-900 mb-3">Select Dispatch Method</h3>
+          <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-3">Select Dispatch Method</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {dispatchMethods.map(method => (
               <button
@@ -173,7 +173,7 @@ export default function ElectronicDispatch({ load, carrier, driver }) {
 
         {/* Dispatch History */}
         <div>
-          <h3 className="font-bold text-slate-900 mb-3">Recent Dispatch History</h3>
+          <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-3">Recent Dispatch History</h3>
           <div className="space-y-2">
             {dispatchHistory.map(dispatch => (
               <div key={dispatch.id} className="p-3 bg-slate-50 rounded-lg flex items-center justify-between">

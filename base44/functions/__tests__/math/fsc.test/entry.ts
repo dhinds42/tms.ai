@@ -19,9 +19,9 @@ describe('Fuel Surcharge Calculations', () => {
     expect(fsc).toBe(4000);
   });
   
-  test('returns 0 if price not in any bracket', () => {
+  test('clamps an above-range price to the highest bracket', () => {
     const fsc = calcFSC(100, 5.00, fscSchedule);
-    expect(fsc).toBe(0);
+    expect(fsc).toBe(4500);
   });
   
   test('calculates FSC from index ratio', () => {

@@ -400,10 +400,10 @@ export default function AppointmentScheduler() {
         {selectedLoad && (
           <div className="p-6 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl border-2 border-indigo-300">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-bold text-indigo-900">
+              <h3 className="text-lg font-semibold leading-snug text-indigo-900">
                 Request Appointment: {selectedLoad.load_number || selectedLoad.external_load_number}
               </h3>
-              <Button onClick={() => setSelectedLoad(null)} variant="outline" size="sm">
+              <Button aria-label="Cancel" onClick={() => setSelectedLoad(null)} variant="outline" size="sm">
                 <XCircle className="w-4 h-4" />
               </Button>
             </div>

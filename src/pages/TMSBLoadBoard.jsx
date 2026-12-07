@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { normalizeLoad } from "@/components/utils/loadFieldMapper";
@@ -63,7 +64,7 @@ export default function TMSBLoadBoard() {
         <div className="bg-gradient-to-r from-blue-600 to-cyan-600 rounded-2xl p-8 text-white">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl md:text-4xl font-bold">My Loads</h1>
+              <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight">My Loads</h1>
               <p className="text-blue-100 mt-2">Driver Operations Portal</p>
               {driver && <p className="text-sm mt-1">Welcome, {driver.first_name} {driver.last_name}</p>}
             </div>
@@ -134,7 +135,7 @@ export default function TMSBLoadBoard() {
           <CardHeader>
             <div className="flex items-center justify-between">
               <CardTitle>Assigned Loads</CardTitle>
-              <Input
+              <DebouncedSearchInput
                 placeholder="Search loads..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -150,7 +151,7 @@ export default function TMSBLoadBoard() {
                     <div className="flex items-start justify-between mb-4">
                       <div>
                         <div className="flex items-center gap-2 mb-2">
-                          <h3 className="text-xl font-bold text-slate-900">{load.load_number}</h3>
+                          <h3 className="text-lg font-semibold leading-snug text-slate-900">{load.load_number}</h3>
                           <Badge className={getStatusColor(load.status)}>{load.status}</Badge>
                         </div>
                         <p className="text-sm text-slate-600">{load.commodity || 'General Freight'}</p>

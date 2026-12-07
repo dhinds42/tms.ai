@@ -1,0 +1,445 @@
+{
+  "changes": [
+    {
+      "file": "src/components/accounting/APDashboard.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/components/accounting/ARDashboard.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/components/accounting/CommissionsManagement.jsx",
+      "labels": 2,
+      "modals": 0
+    },
+    {
+      "file": "src/components/accounting/PaymentProcessing.jsx",
+      "labels": 2,
+      "modals": 0
+    },
+    {
+      "file": "src/components/alerts/ErrorAlertSystem.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/components/analytics/AdvancedAnalyticsFilters.jsx",
+      "labels": 2,
+      "modals": 0
+    },
+    {
+      "file": "src/components/assets/FuelCardManager.jsx",
+      "labels": 2,
+      "modals": 0
+    },
+    {
+      "file": "src/components/assets/TransponderManager.jsx",
+      "labels": 2,
+      "modals": 0
+    },
+    {
+      "file": "src/components/carriers/CarrierCard.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/components/carriers/CreateCarrierModal.jsx",
+      "labels": 0,
+      "modals": 1
+    },
+    {
+      "file": "src/components/carriers/EnhancedVettingModal.jsx",
+      "labels": 1,
+      "modals": 1
+    },
+    {
+      "file": "src/components/claims/CreateClaimModal.jsx",
+      "labels": 1,
+      "modals": 1
+    },
+    {
+      "file": "src/components/collaboration/CollaborationHub.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/components/compliance/ComplianceChecklist.jsx",
+      "labels": 2,
+      "modals": 0
+    },
+    {
+      "file": "src/components/design-system/PageHeader.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/components/dispatch/ActiveLoadCard.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/components/document-processor/ExtractedDataReview.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/components/documents/DataBotProcessor.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/components/drivers/CreateDriverModal.jsx",
+      "labels": 0,
+      "modals": 1
+    },
+    {
+      "file": "src/components/drivers/DriverCard.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/components/forms/FormSubmissionList.jsx",
+      "labels": 2,
+      "modals": 0
+    },
+    {
+      "file": "src/components/forms/FormTemplateEditor.jsx",
+      "labels": 2,
+      "modals": 0
+    },
+    {
+      "file": "src/components/invoicing/InvoiceCard.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/components/lane-profitability/AIRateSuggestions.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/components/lane-rates/LaneRateForm.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/components/load-management/ActivityPlanningWidget.jsx",
+      "labels": 3,
+      "modals": 0
+    },
+    {
+      "file": "src/components/load-management/QuickActionsBar.jsx",
+      "labels": 4,
+      "modals": 0
+    },
+    {
+      "file": "src/components/loadboard/AdvancedLoadFilters.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/components/loadboard/CreateLoadModal.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/components/loadboard/DirectionForwardingModal.jsx",
+      "labels": 0,
+      "modals": 1
+    },
+    {
+      "file": "src/components/loadboard/LoadShortcutsMenu.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/components/loadboard/modals/AssignCarrierModal.jsx",
+      "labels": 1,
+      "modals": 1
+    },
+    {
+      "file": "src/components/loadboard/modals/AssignDriverModal.jsx",
+      "labels": 1,
+      "modals": 1
+    },
+    {
+      "file": "src/components/loadboard/modals/LogCheckCallModal.jsx",
+      "labels": 1,
+      "modals": 1
+    },
+    {
+      "file": "src/components/loadboard/modals/PostToLoadBoardsModal.jsx",
+      "labels": 1,
+      "modals": 1
+    },
+    {
+      "file": "src/components/loadboard/modals/RequestDocsModal.jsx",
+      "labels": 1,
+      "modals": 1
+    },
+    {
+      "file": "src/components/loadboard/modals/SendTrackingModal.jsx",
+      "labels": 1,
+      "modals": 1
+    },
+    {
+      "file": "src/components/loadboard/modals/ViewLoadLogModal.jsx",
+      "labels": 1,
+      "modals": 1
+    },
+    {
+      "file": "src/components/ltl/BookShipmentModal.jsx",
+      "labels": 1,
+      "modals": 1
+    },
+    {
+      "file": "src/components/ltl/CreateLTLOrderModal.jsx",
+      "labels": 1,
+      "modals": 1
+    },
+    {
+      "file": "src/components/ltl/GetRatesModal.jsx",
+      "labels": 1,
+      "modals": 1
+    },
+    {
+      "file": "src/components/ltl/PricingQuoteModal.jsx",
+      "labels": 1,
+      "modals": 1
+    },
+    {
+      "file": "src/components/negotiation/NegotiationAssistant.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/components/notifications/NotificationCenter.jsx",
+      "labels": 3,
+      "modals": 0
+    },
+    {
+      "file": "src/components/opendock/AppointmentScheduler.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/components/opendock/WebhookManager.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/components/owner-operators/CreateOwnerOperatorModal.jsx",
+      "labels": 1,
+      "modals": 1
+    },
+    {
+      "file": "src/components/owner-operators/OwnerOperatorCard.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/components/quotes/QuoteApprovalModal.jsx",
+      "labels": 0,
+      "modals": 1
+    },
+    {
+      "file": "src/components/quotes/SpotQuoteRequestModal.jsx",
+      "labels": 0,
+      "modals": 1
+    },
+    {
+      "file": "src/components/settings/RolePermissionsTab.jsx",
+      "labels": 4,
+      "modals": 0
+    },
+    {
+      "file": "src/components/settings/UserManagementTab.jsx",
+      "labels": 2,
+      "modals": 0
+    },
+    {
+      "file": "src/components/shippers/CreateShipperModal.jsx",
+      "labels": 0,
+      "modals": 1
+    },
+    {
+      "file": "src/components/shippers/ShipperCard.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/components/templates/CreateTemplateModal.jsx",
+      "labels": 2,
+      "modals": 1
+    },
+    {
+      "file": "src/components/templates/TemplateCard.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/components/trip-planner/TripCommentsModal.jsx",
+      "labels": 0,
+      "modals": 1
+    },
+    {
+      "file": "src/components/truckload/CarrierLaneManagement.jsx",
+      "labels": 2,
+      "modals": 0
+    },
+    {
+      "file": "src/components/ui/toast.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/components/workflow/NotificationCenter.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/components/workflow/WorkflowBuilder.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/pages/ABTestingDashboard.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/pages/APIDesigner.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/pages/APIDocumentation.jsx",
+      "labels": 2,
+      "modals": 0
+    },
+    {
+      "file": "src/pages/Accessorials.jsx",
+      "labels": 3,
+      "modals": 0
+    },
+    {
+      "file": "src/pages/AdvancedQueryBuilder.jsx",
+      "labels": 2,
+      "modals": 0
+    },
+    {
+      "file": "src/pages/CustomerFSCTableBuilder.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/pages/CustomerLaneManagement.jsx",
+      "labels": 2,
+      "modals": 0
+    },
+    {
+      "file": "src/pages/DashboardBuilder.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/pages/DispatchConsole.jsx",
+      "labels": 3,
+      "modals": 0
+    },
+    {
+      "file": "src/pages/DispatchOptimizationAI.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/pages/DocumentFormatTest.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/pages/LaneRateManagement.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/pages/LoadPlanning3D.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/pages/LoadTemplates.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/pages/LoadTestingScripts.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/pages/MemberManagement.jsx",
+      "labels": 2,
+      "modals": 0
+    },
+    {
+      "file": "src/pages/OpendockLoadBrowser.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/pages/OrganizationAdmin.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/pages/PolicyAlertsManagement.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/pages/SavedSearches.jsx",
+      "labels": 2,
+      "modals": 0
+    },
+    {
+      "file": "src/pages/ShipmentDetail.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/pages/SmartLoadMatching.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/pages/TMSBDocuments.jsx",
+      "labels": 2,
+      "modals": 0
+    },
+    {
+      "file": "src/pages/TripPlanner.jsx",
+      "labels": 2,
+      "modals": 0
+    },
+    {
+      "file": "src/pages/UserRoles.jsx",
+      "labels": 4,
+      "modals": 0
+    },
+    {
+      "file": "src/pages/VoiceAssistant.jsx",
+      "labels": 1,
+      "modals": 0
+    },
+    {
+      "file": "src/pages/WebhookIntegrations.jsx",
+      "labels": 2,
+      "modals": 0
+    }
+  ],
+  "unresolved": []
+}

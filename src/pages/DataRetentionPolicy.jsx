@@ -1,3 +1,4 @@
+import { Table as VirtualizedTable, TableBody as VirtualizedTableBody } from '@/components/ui/table';
 import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -78,7 +79,7 @@ export default function DataRetentionPolicyPage() {
         {/* Header */}
         <div className="flex justify-between items-start">
           <div>
-            <h1 className="text-3xl font-bold bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent">
+            <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent">
               Data Retention & Deletion Policy
             </h1>
             <p className="text-slate-600 mt-2">
@@ -132,7 +133,7 @@ export default function DataRetentionPolicyPage() {
               </CardHeader>
               <CardContent>
                 <div className="overflow-x-auto">
-                  <table className="w-full border-collapse text-sm">
+                  <VirtualizedTable className="w-full border-collapse text-sm">
                     <thead>
                       <tr className="bg-slate-100">
                         <th className="border p-3 text-left">Entity</th>
@@ -142,7 +143,7 @@ export default function DataRetentionPolicyPage() {
                         <th className="border p-3 text-left">Affected Fields</th>
                       </tr>
                     </thead>
-                    <tbody>
+                    <VirtualizedTableBody>
                       {policies.map((p, i) => (
                         <tr key={i} className="hover:bg-slate-50">
                           <td className="border p-3 font-bold">{p.entity}</td>
@@ -159,8 +160,8 @@ export default function DataRetentionPolicyPage() {
                           <td className="border p-3 text-xs font-mono">{p.fields}</td>
                         </tr>
                       ))}
-                    </tbody>
-                  </table>
+                    </VirtualizedTableBody>
+                  </VirtualizedTable>
                 </div>
               </CardContent>
             </Card>

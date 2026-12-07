@@ -71,7 +71,7 @@ export default function LoadTestingScripts() {
                     <Play className="w-4 h-4 mr-2" />
                     Run Test
                   </Button>
-                  <Button variant="outline">
+                  <Button aria-label="Download" variant="outline">
                     <Download className="w-4 h-4" />
                   </Button>
                 </div>

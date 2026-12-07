@@ -332,7 +332,7 @@ export default function Settings() {
         <div className="p-4 bg-emerald-50 border-2 border-emerald-300 rounded-lg flex items-start gap-3">
           <Shield className="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0" />
           <div className="flex-1">
-            <h3 className="font-bold text-emerald-900 mb-1">🔐 Secure Credential Storage</h3>
+            <h3 className="text-lg font-semibold leading-snug text-emerald-900 mb-1">🔐 Secure Credential Storage</h3>
             <p className="text-sm text-emerald-800">
               All credentials are encrypted and stored securely. Access is controlled by your operating mode.
               <strong> {operatingMode === 'broker' ? 'Broker-only' : 'Carrier-only'}</strong> credentials are isolated from other roles.
@@ -380,7 +380,7 @@ export default function Settings() {
                 <div className="p-6 border-2 border-indigo-200 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl">
                   <div className="flex items-center justify-between">
                     <div className="flex-1">
-                      <h3 className="font-bold text-lg text-indigo-900">Enable Production Mode</h3>
+                      <h3 className="text-lg font-semibold leading-snug text-indigo-900">Enable Production Mode</h3>
                       <p className="text-sm text-indigo-700 mt-1">
                         Switch to production mode when your TMS is ready for live operations. 
                         This will hide example data indicators and enable production-ready features.
@@ -559,7 +559,7 @@ export default function Settings() {
                 
                 {/* Epay Manager */}
                 <div className="p-4 border border-slate-200 rounded-lg">
-                  <h3 className="font-bold text-lg mb-4">Epay Manager</h3>
+                  <h3 className="text-lg font-semibold leading-snug mb-4">Epay Manager</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <FormField label="API Key">
                       <Input
@@ -581,7 +581,7 @@ export default function Settings() {
 
                 {/* RoadSync Pay */}
                 <div className="p-4 border border-slate-200 rounded-lg">
-                  <h3 className="font-bold text-lg mb-4">RoadSync Pay</h3>
+                  <h3 className="text-lg font-semibold leading-snug mb-4">RoadSync Pay</h3>
                   <FormField label="API Key">
                     <Input
                       type="password"
@@ -594,7 +594,7 @@ export default function Settings() {
 
                 {/* TriumphPay */}
                 <div className="p-4 border border-slate-200 rounded-lg">
-                  <h3 className="font-bold text-lg mb-4">TriumphPay</h3>
+                  <h3 className="text-lg font-semibold leading-snug mb-4">TriumphPay</h3>
                   <FormField label="API Key">
                     <Input
                       type="password"
@@ -624,7 +624,7 @@ export default function Settings() {
               <CardContent className="space-y-6">
                 
                 <div className="p-4 border border-slate-200 rounded-lg">
-                  <h3 className="font-bold text-lg mb-4">QuickBooks Online</h3>
+                  <h3 className="text-lg font-semibold leading-snug mb-4">QuickBooks Online</h3>
                   <FormField label="API Key / OAuth Token">
                     <Input
                       type="password"
@@ -655,7 +655,7 @@ export default function Settings() {
                 <CardContent className="space-y-6">
                   
                   <div className="p-4 border border-slate-200 rounded-lg">
-                    <h3 className="font-bold text-lg mb-4">Breakthrough Fuel</h3>
+                    <h3 className="text-lg font-semibold leading-snug mb-4">Breakthrough Fuel</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
                         <Label>API Key</Label>
@@ -680,7 +680,7 @@ export default function Settings() {
                   </div>
 
                   <div className="p-4 border border-slate-200 rounded-lg">
-                    <h3 className="font-bold text-lg mb-4">KeepTruckin ELD</h3>
+                    <h3 className="text-lg font-semibold leading-snug mb-4">KeepTruckin ELD</h3>
                     <div>
                       <Label>API Key</Label>
                       <Input
@@ -714,7 +714,7 @@ export default function Settings() {
                 <CardContent className="space-y-6">
                   
                   <div className="p-4 border border-slate-200 rounded-lg">
-                    <h3 className="font-bold text-lg mb-4">Highway</h3>
+                    <h3 className="text-lg font-semibold leading-snug mb-4">Highway</h3>
                     <div>
                       <Label>API Key</Label>
                       <Input
@@ -728,7 +728,7 @@ export default function Settings() {
                   </div>
 
                   <div className="p-4 border border-slate-200 rounded-lg">
-                    <h3 className="font-bold text-lg mb-4">MyCarrierPortal</h3>
+                    <h3 className="text-lg font-semibold leading-snug mb-4">MyCarrierPortal</h3>
                     <div>
                       <Label>API Key</Label>
                       <Input
@@ -742,7 +742,7 @@ export default function Settings() {
                   </div>
 
                   <div className="p-4 border border-slate-200 rounded-lg">
-                    <h3 className="font-bold text-lg mb-4">RMIS</h3>
+                    <h3 className="text-lg font-semibold leading-snug mb-4">RMIS</h3>
                     <div>
                       <Label>API Key</Label>
                       <Input
@@ -776,7 +776,7 @@ export default function Settings() {
                 <CardContent className="space-y-6">
                   
                   <div className="p-4 border border-slate-200 rounded-lg">
-                    <h3 className="font-bold text-lg mb-4">123 Loadboard</h3>
+                    <h3 className="text-lg font-semibold leading-snug mb-4">123 Loadboard</h3>
                     <div>
                       <Label>API Key</Label>
                       <Input
@@ -790,7 +790,7 @@ export default function Settings() {
                   </div>
 
                   <div className="p-4 border border-slate-200 rounded-lg">
-                    <h3 className="font-bold text-lg mb-4">DAT</h3>
+                    <h3 className="text-lg font-semibold leading-snug mb-4">DAT</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
                         <Label>Username</Label>
@@ -825,7 +825,7 @@ export default function Settings() {
                   </div>
                   
                   <div className="p-4 border border-slate-200 rounded-lg">
-                    <h3 className="font-bold text-lg mb-4">Trucker Tools</h3>
+                    <h3 className="text-lg font-semibold leading-snug mb-4">Trucker Tools</h3>
                     <div>
                       <Label>API Key</Label>
                       <Input
@@ -839,7 +839,7 @@ export default function Settings() {
                   </div>
 
                   <div className="p-4 border border-slate-200 rounded-lg">
-                    <h3 className="font-bold text-lg mb-4">Truckstop.com</h3>
+                    <h3 className="text-lg font-semibold leading-snug mb-4">Truckstop.com</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
                         <Label>Username</Label>
@@ -894,7 +894,7 @@ export default function Settings() {
                 <CardContent className="space-y-6">
                   
                   <div className="p-4 border border-slate-200 rounded-lg">
-                    <h3 className="font-bold text-lg mb-4">FedEx Express</h3>
+                    <h3 className="text-lg font-semibold leading-snug mb-4">FedEx Express</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
                         <Label>API Key</Label>
@@ -919,7 +919,7 @@ export default function Settings() {
                   </div>
 
                   <div className="p-4 border border-slate-200 rounded-lg">
-                    <h3 className="font-bold text-lg mb-4">Averitt Rating API</h3>
+                    <h3 className="text-lg font-semibold leading-snug mb-4">Averitt Rating API</h3>
                     <div>
                       <Label>API Key</Label>
                       <Input
@@ -953,7 +953,7 @@ export default function Settings() {
                 <CardContent className="space-y-6">
                   
                   <div className="p-4 border border-slate-200 rounded-lg">
-                    <h3 className="font-bold text-lg mb-4">FreightWaves SONAR</h3>
+                    <h3 className="text-lg font-semibold leading-snug mb-4">FreightWaves SONAR</h3>
                     <div>
                       <Label>API Key</Label>
                       <Input
@@ -986,7 +986,7 @@ export default function Settings() {
               <CardContent className="space-y-6">
                 
                 <div className="p-4 border border-slate-200 rounded-lg">
-                  <h3 className="font-bold text-lg mb-4">Project 44</h3>
+                  <h3 className="text-lg font-semibold leading-snug mb-4">Project 44</h3>
                   <div>
                     <Label>API Key</Label>
                     <Input
@@ -1000,7 +1000,7 @@ export default function Settings() {
                 </div>
 
                 <div className="p-4 border border-slate-200 rounded-lg">
-                  <h3 className="font-bold text-lg mb-4">FourKites</h3>
+                  <h3 className="text-lg font-semibold leading-snug mb-4">FourKites</h3>
                   <div>
                     <Label>API Key</Label>
                     <Input
@@ -1014,7 +1014,7 @@ export default function Settings() {
                 </div>
 
                 <div className="p-4 border border-slate-200 rounded-lg">
-                  <h3 className="font-bold text-lg mb-4">MacroPoint</h3>
+                  <h3 className="text-lg font-semibold leading-snug mb-4">MacroPoint</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <Label>Username</Label>
@@ -1049,7 +1049,7 @@ export default function Settings() {
                 </div>
 
                 <div className="p-4 border border-slate-200 rounded-lg">
-                  <h3 className="font-bold text-lg mb-4">Transporeon</h3>
+                  <h3 className="text-lg font-semibold leading-snug mb-4">Transporeon</h3>
                   <div>
                     <Label>API Key</Label>
                     <Input
@@ -1082,7 +1082,7 @@ export default function Settings() {
                 <CardContent className="space-y-6">
                   
                   <div className="p-4 border border-slate-200 rounded-lg">
-                    <h3 className="font-bold text-lg mb-4">Freightos Freight Rate Estimator</h3>
+                    <h3 className="text-lg font-semibold leading-snug mb-4">Freightos Freight Rate Estimator</h3>
                     <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded">
                       <p className="text-sm text-blue-800">
                         <strong>API Endpoint:</strong> https://sandbox.freightos.com/api/v1<br/>
@@ -1152,7 +1152,7 @@ export default function Settings() {
                 </div>
 
                 <div className="p-4 border border-slate-200 rounded-lg">
-                  <h3 className="font-bold text-lg mb-4">OAuth 2.0 Credentials</h3>
+                  <h3 className="text-lg font-semibold leading-snug mb-4">OAuth 2.0 Credentials</h3>
                   
                   <div className="space-y-4">
                     <div>

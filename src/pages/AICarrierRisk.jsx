@@ -279,7 +279,7 @@ Provide a comprehensive, data-driven risk assessment with clear actionable insig
           <CardContent className="p-6">
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div className="flex-1">
-                <h3 className="font-semibold text-slate-900 text-lg mb-2">Select Carrier for Risk Assessment</h3>
+                <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">Select Carrier for Risk Assessment</h3>
                 <Select value={selectedCarrier?.id} onValueChange={(id) => setSelectedCarrier(carriers.find(c => c.id === id))}>
                   <SelectTrigger className="w-full max-w-md">
                     <SelectValue placeholder="Choose a carrier..." />

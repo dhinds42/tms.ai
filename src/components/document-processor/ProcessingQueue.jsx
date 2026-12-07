@@ -11,7 +11,7 @@ export default function ProcessingQueue({ documents, onProcess, isProcessing, pr
       <Card className="border-0 shadow-xl bg-gradient-to-r from-emerald-50 to-green-50">
         <CardContent className="p-8 text-center">
           <Zap className="w-12 h-12 text-emerald-600 mx-auto mb-3" />
-          <h3 className="font-semibold text-emerald-900 mb-2">All Documents Processed!</h3>
+          <h3 className="text-lg font-semibold leading-snug text-emerald-900 mb-2">All Documents Processed!</h3>
           <p className="text-sm text-emerald-700">
             No documents waiting for AI processing
           </p>

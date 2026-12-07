@@ -27,7 +27,7 @@ export default function OwnerOperatorCard({ ownerOperator, onEdit }) {
         {/* Header */}
         <div className="flex items-start justify-between mb-4">
           <div className="flex-1">
-            <h3 className="text-xl font-bold text-slate-900 mb-1">
+            <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-1">
               {ownerOperator.full_name}
             </h3>
             {ownerOperator.company_name && (
@@ -45,7 +45,7 @@ export default function OwnerOperatorCard({ ownerOperator, onEdit }) {
               )}
             </div>
           </div>
-          <Button
+          <Button aria-label="Edit"
             onClick={() => onEdit(ownerOperator)}
             size="sm"
             variant="outline"

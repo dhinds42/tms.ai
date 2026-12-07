@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
@@ -54,7 +55,7 @@ export default function CompanyLoadboard() {
         <Card>
           <CardContent className="pt-6">
             <div className="flex gap-4 items-center flex-wrap">
-              <Input
+              <DebouncedSearchInput
                 placeholder="Search by load #, origin, destination..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}

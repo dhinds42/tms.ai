@@ -1,3 +1,5 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
+import LoadingSkeleton from '@/components/design-system/LoadingSkeleton';
 import React, { useState } from "react";
 import { useScopedEntity } from "@/components/shared/hooks";
 import { Card, CardContent } from "@/components/ui/card";
@@ -45,7 +47,7 @@ export default function CustomerManagement() {
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-purple-900 to-indigo-900 bg-clip-text text-transparent">
+            <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-purple-900 to-indigo-900 bg-clip-text text-transparent">
               {operatingMode === 'carrier' ? 'Customer Management' : 'Customer Management'}
             </h1>
             <p className="text-slate-600 mt-2">
@@ -112,7 +114,7 @@ export default function CustomerManagement() {
         <div className="bg-white rounded-2xl shadow-xl p-6 border border-slate-200">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
-            <Input
+            <DebouncedSearchInput
               placeholder="Search customers by company name, contact, or email..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -123,14 +125,11 @@ export default function CustomerManagement() {
 
         {/* Customer Grid */}
         {shippersLoading ? (
-          <div className="text-center py-12">
-            <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600"></div>
-            <p className="mt-4 text-slate-600">Loading customers...</p>
-          </div>
+          <LoadingSkeleton />
         ) : filteredShippers.length === 0 ? (
           <div className="bg-white rounded-2xl shadow-xl p-12 text-center border border-slate-200">
             <Package className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-slate-900 mb-2">No customers found</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">No customers found</h3>
             <p className="text-slate-600 mb-6">
               {searchTerm ? 'Try adjusting your search' : 'Add your first customer to get started'}
             </p>
@@ -148,7 +147,7 @@ export default function CustomerManagement() {
                 <CardContent className="p-6">
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex-1">
-                      <h3 className="text-lg font-bold text-slate-900 mb-1">
+                      <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-1">
                         {shipper.company_name}
                       </h3>
                       <p className="text-sm text-slate-600">{shipper.contact_name}</p>

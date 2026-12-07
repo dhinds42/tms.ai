@@ -37,7 +37,7 @@ export default function ShipperLoadsList({ loads, isLoading }) {
         {loads.length === 0 ? (
           <div className="text-center py-12">
             <Package className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-            <h3 className="text-lg font-semibold text-slate-900 mb-2">No loads posted yet</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">No loads posted yet</h3>
             <p className="text-slate-600">Click "Post New Load" to get started</p>
           </div>
         ) : (

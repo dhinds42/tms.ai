@@ -150,7 +150,7 @@ export default function AILoadForecasting() {
                   <Brain className="w-8 h-8 text-white" />
                 </div>
                 <div>
-                  <h1 className="text-3xl md:text-4xl font-bold text-white tracking-tight">AI Load Forecasting</h1>
+                  <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight text-white">AI Load Forecasting</h1>
                   <p className="text-purple-200 text-base mt-1">Predictive analytics powered by machine learning</p>
                 </div>
               </div>

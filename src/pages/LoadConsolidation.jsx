@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useScopedEntity } from "@/components/shared/hooks";
@@ -96,7 +97,7 @@ Find loads that can be consolidated based on similar lanes and timing.`,
                   <Layers className="w-8 h-8 text-white" />
                 </div>
                 <div>
-                  <h1 className="text-3xl md:text-4xl font-bold text-white tracking-tight">Load Consolidation AI</h1>
+                  <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight text-white">Load Consolidation AI</h1>
                   <p className="text-purple-200 text-base mt-1">Smart grouping to maximize trailer utilization & reduce costs</p>
                 </div>
               </div>
@@ -115,7 +116,7 @@ Find loads that can be consolidated based on similar lanes and timing.`,
             <div className="flex flex-col md:flex-row gap-3">
               <div className="flex-1 relative">
                 <Search className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
-                <Input
+                <DebouncedSearchInput
                   placeholder="Search loads by origin, destination, or load number..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
@@ -252,7 +253,7 @@ Find loads that can be consolidated based on similar lanes and timing.`,
                     <div className="w-20 h-20 bg-purple-50 rounded-full flex items-center justify-center mx-auto mb-4">
                       <Layers className="w-10 h-10 text-purple-300" />
                     </div>
-                    <h3 className="text-lg font-semibold text-slate-700 mb-2">No Opportunities Yet</h3>
+                    <h3 className="text-lg font-semibold leading-snug text-slate-700 mb-2">No Opportunities Yet</h3>
                     <p className="text-slate-500 mb-4">Click "Find Opportunities" to analyze your loads</p>
                     <Button onClick={findConsolidationOpportunities} disabled={analyzing} className="bg-purple-600">
                       <Brain className="w-4 h-4 mr-2" />

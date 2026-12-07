@@ -1,0 +1,26 @@
+[
+  {
+    "file": "src/pages/ShipmentDetail.jsx",
+    "replacements": 1
+  },
+  {
+    "file": "src/components/drivers/DriverPerformanceLeaderboard.jsx",
+    "replacements": 1
+  },
+  {
+    "file": "src/components/loadboard/LoadBoardGrid.jsx",
+    "replacements": 1
+  },
+  {
+    "file": "src/components/market/AutomatedMarketRateEngine.jsx",
+    "replacements": 1
+  },
+  {
+    "file": "src/components/onboarding/OnboardingQueue.jsx",
+    "replacements": 1
+  },
+  {
+    "file": "src/components/quotes/QuotesList.jsx",
+    "replacements": 1
+  }
+]

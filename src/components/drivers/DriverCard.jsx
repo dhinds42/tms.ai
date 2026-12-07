@@ -31,7 +31,7 @@ export default function DriverCard({ driver, onEdit, onUpdateHOS }) {
                 <User className="w-5 h-5 text-cyan-600" />
               </div>
               <div>
-                <h3 className="text-xl font-bold text-slate-900">
+                <h3 className="text-lg font-semibold leading-snug text-slate-900">
                   {driver.full_name}
                 </h3>
                 <p className="text-sm text-slate-600">{driver.cdl_number}</p>
@@ -50,7 +50,7 @@ export default function DriverCard({ driver, onEdit, onUpdateHOS }) {
               )}
             </div>
           </div>
-          <Button variant="outline" size="sm" onClick={() => onEdit(driver)}>
+          <Button aria-label="Edit" variant="outline" size="sm" onClick={() => onEdit(driver)}>
             <Edit className="w-4 h-4" />
           </Button>
         </div>

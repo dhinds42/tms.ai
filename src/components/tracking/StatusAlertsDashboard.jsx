@@ -268,7 +268,7 @@ export default function StatusAlertsDashboard({ loads, drivers, carriers, operat
         {filteredAlerts.length === 0 && (
           <div className="text-center py-12">
             <CheckCircle className="w-16 h-16 text-emerald-500 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-slate-900 mb-2">All Clear!</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">All Clear!</h3>
             <p className="text-slate-600">No alerts matching the current filter</p>
           </div>
         )}

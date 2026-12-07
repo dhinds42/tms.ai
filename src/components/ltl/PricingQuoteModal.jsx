@@ -1,3 +1,4 @@
+import FocusManagedDialog from '@/components/ui/FocusManagedDialog';
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -64,14 +65,14 @@ TRANSIT: ${order.selected_rate?.transit_days} days
 TOTAL: $${customerRate.toFixed(2)}`;
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
+    <FocusManagedDialog title="Pricing Quote" onClose={onClose}><div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
       <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full my-8">
         <div className="sticky top-0 bg-white border-b border-slate-200 p-6 flex items-center justify-between rounded-t-2xl z-10">
           <div>
-            <h2 className="text-2xl font-bold text-slate-900">Pricing & Quote</h2>
+            <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900">Pricing & Quote</h2>
             <p className="text-slate-600 mt-1">{order.order_number}</p>
           </div>
-          <button onClick={onClose} className="p-2 hover:bg-slate-100 rounded-lg">
+          <button aria-label="Close" onClick={onClose} className="p-2 hover:bg-slate-100 rounded-lg">
             <X className="w-5 h-5 text-slate-500" />
           </button>
         </div>
@@ -80,7 +81,7 @@ TOTAL: $${customerRate.toFixed(2)}`;
           
           {/* Rate Summary */}
           <div className="p-6 bg-indigo-50 rounded-xl border border-indigo-200">
-            <h3 className="font-bold text-lg mb-4">Selected Rate</h3>
+            <h3 className="text-lg font-semibold leading-snug mb-4">Selected Rate</h3>
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <p className="text-sm text-slate-600">Carrier</p>
@@ -95,7 +96,7 @@ TOTAL: $${customerRate.toFixed(2)}`;
 
           {/* Markup */}
           <div className="border-2 border-purple-200 rounded-xl p-6">
-            <h3 className="font-bold text-lg mb-4">Configure Markup</h3>
+            <h3 className="text-lg font-semibold leading-snug mb-4">Configure Markup</h3>
             
             <div className="grid grid-cols-2 gap-4 mb-4">
               <div>
@@ -142,7 +143,7 @@ TOTAL: $${customerRate.toFixed(2)}`;
 
           {/* Send Quote */}
           <div className="border-2 border-slate-200 rounded-xl p-6">
-            <h3 className="font-bold text-lg mb-4">Send Quote</h3>
+            <h3 className="text-lg font-semibold leading-snug mb-4">Send Quote</h3>
             
             <div className="space-y-4">
               <div>
@@ -182,7 +183,7 @@ TOTAL: $${customerRate.toFixed(2)}`;
 
           {/* Book */}
           <div className="p-6 bg-emerald-50 rounded-xl border border-emerald-200">
-            <h3 className="font-bold text-lg mb-2">Ready to Book?</h3>
+            <h3 className="text-lg font-semibold leading-snug mb-2">Ready to Book?</h3>
             <p className="text-slate-600 mb-4">Skip quote and book immediately</p>
             <Button
               onClick={onBookShipment}
@@ -195,6 +196,6 @@ TOTAL: $${customerRate.toFixed(2)}`;
 
         </div>
       </div>
-    </div>
+    </div></FocusManagedDialog>
   );
 }

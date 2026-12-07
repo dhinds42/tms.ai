@@ -1,0 +1,7 @@
+const fs=require('fs'),path=require('path'),parser=require('@babel/parser'),traverse=require('@babel/traverse').default;
+const changes=[];
+function scan(dir){for(const file of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,file.name);if(file.isDirectory()){if(!['docs','__tests__'].includes(file.name))scan(p);continue;}if(!/\.[jt]sx$/.test(p)||p.endsWith('.md.jsx')||p.includes('LoadingSkeleton'))continue;let s=fs.readFileSync(p,'utf8'),ast;try{ast=parser.parse(s,{sourceType:'module',plugins:['jsx','typescript']});}catch{continue;}
+const edits=[];traverse(ast,{ReturnStatement(n){const arg=n.node.argument;if(!arg||!['JSXElement','JSXFragment'].includes(arg.type))return;const guard=n.findParent(a=>a.isIfStatement());if(!guard||!/[Ll]oading|isFetching/.test(s.slice(guard.node.test.start,guard.node.test.end)))return;const html=s.slice(arg.start,arg.end);if(!/animate-spin|<Spinner|<Loader/.test(html)||/<Button|<button|onClick=/.test(html))return;edits.push({start:arg.start,end:arg.end,text:'<LoadingSkeleton />'});}});
+if(edits.length){for(const e of edits.sort((a,b)=>b.start-a.start))s=s.slice(0,e.start)+e.text+s.slice(e.end);s="import LoadingSkeleton from '@/components/design-system/LoadingSkeleton';\n"+s;fs.writeFileSync(p,s);changes.push({file:p,replacements:edits.length});}}}
+scan('src/pages');scan('src/components');
+fs.writeFileSync('docs/priority-fixes/skeleton-changes.json',JSON.stringify(changes,null,2)+'\n');console.log(JSON.stringify({files:changes.length,replacements:changes.reduce((n,x)=>n+x.replacements,0)}));

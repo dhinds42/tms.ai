@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -23,7 +24,7 @@ export default function QuickActionsBar({
         {/* Search */}
         <div className="flex-1 relative">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-4 h-4" />
-          <Input
+          <DebouncedSearchInput
             placeholder="Search by load #, city, customer, or commodity..."
             value={searchTerm}
             onChange={(e) => onSearchChange(e.target.value)}
@@ -35,7 +36,7 @@ export default function QuickActionsBar({
         <div className="flex items-center gap-2">
           {/* View Mode Toggle */}
           <div className="flex items-center bg-slate-100 rounded-lg p-0.5">
-            <Button
+            <Button aria-label="List"
               size="sm"
               variant={viewMode === 'list' ? 'default' : 'ghost'}
               className={`h-8 px-3 ${viewMode === 'list' ? 'bg-white shadow-sm' : ''}`}
@@ -43,7 +44,7 @@ export default function QuickActionsBar({
             >
               <List className="w-4 h-4" />
             </Button>
-            <Button
+            <Button aria-label="Layout Grid"
               size="sm"
               variant={viewMode === 'grid' ? 'default' : 'ghost'}
               className={`h-8 px-3 ${viewMode === 'grid' ? 'bg-white shadow-sm' : ''}`}
@@ -51,7 +52,7 @@ export default function QuickActionsBar({
             >
               <LayoutGrid className="w-4 h-4" />
             </Button>
-            <Button
+            <Button aria-label="Map Pin"
               size="sm"
               variant={viewMode === 'map' ? 'default' : 'ghost'}
               className={`h-8 px-3 ${viewMode === 'map' ? 'bg-white shadow-sm' : ''}`}
@@ -73,7 +74,7 @@ export default function QuickActionsBar({
             Filters
           </Button>
 
-          <Button
+          <Button aria-label="Refresh"
             size="sm"
             variant="outline"
             onClick={onRefresh}

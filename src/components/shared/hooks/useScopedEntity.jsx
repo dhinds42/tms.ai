@@ -10,11 +10,11 @@ export const useScopedEntity = (entityName, options = {}) => {
   
   const { sort = '-created_date', limit = 100, enabled = true } = options;
 
-  return useQuery({
+  const query = useQuery({
     queryKey,
     queryFn: () => scopedList(base44.entities[entityName], orgId, { sort, limit }),
-    initialData: [],
-    enabled,
-    ...options
+    ...options,
+    enabled: enabled && Boolean(orgId)
   });
+  return { ...query, data: query.data ?? [] };
 };

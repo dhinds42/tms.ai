@@ -30,7 +30,7 @@ export default function FormBuilder() {
         
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent">
+            <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent">
               Intelligent Form System
             </h1>
             <p className="text-slate-600 mt-2">Paperless forms with dual CRM/TMS sync</p>
@@ -112,7 +112,7 @@ export default function FormBuilder() {
                     
                     return (
                       <div key={category}>
-                        <h3 className="font-bold text-lg text-slate-900 mb-3 capitalize">{category} Forms</h3>
+                        <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-3 capitalize">{category} Forms</h3>
                         <div className="grid grid-cols-3 gap-4">
                           {categoryForms.map(template => (
                             <Card key={template.id} className="border border-slate-200">

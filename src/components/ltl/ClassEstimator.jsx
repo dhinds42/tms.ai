@@ -1,3 +1,4 @@
+import { Table as VirtualizedTable, TableBody as VirtualizedTableBody } from '@/components/ui/table';
 import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -149,7 +150,7 @@ export default function ClassEstimator() {
         {estimatedClass && (
           <div className="p-6 bg-gradient-to-br from-emerald-50 to-green-50 rounded-lg border-2 border-emerald-200">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-bold text-slate-900">Estimated Freight Class</h3>
+              <h3 className="text-lg font-semibold leading-snug text-slate-900">Estimated Freight Class</h3>
               <Badge className="bg-emerald-600 text-white text-lg px-4 py-2">
                 Class {estimatedClass.class}
               </Badge>
@@ -179,7 +180,7 @@ export default function ClassEstimator() {
         <div className="space-y-2">
           <h4 className="font-bold text-slate-900 mb-3">Freight Class Reference Table</h4>
           <div className="max-h-96 overflow-y-auto border border-slate-200 rounded-lg">
-            <table className="w-full text-sm">
+            <VirtualizedTable className="w-full text-sm">
               <thead className="bg-slate-100 sticky top-0">
                 <tr>
                   <th className="text-left p-2 font-semibold">Class</th>
@@ -187,7 +188,7 @@ export default function ClassEstimator() {
                   <th className="text-left p-2 font-semibold">Description</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200">
+              <VirtualizedTableBody className="divide-y divide-slate-200">
                 {freightClasses.map(fc => (
                   <tr key={fc.class} className="hover:bg-slate-50">
                     <td className="p-2 font-semibold text-blue-600">{fc.class}</td>
@@ -195,8 +196,8 @@ export default function ClassEstimator() {
                     <td className="p-2 text-xs">{fc.description}</td>
                   </tr>
                 ))}
-              </tbody>
-            </table>
+              </VirtualizedTableBody>
+            </VirtualizedTable>
           </div>
         </div>
 

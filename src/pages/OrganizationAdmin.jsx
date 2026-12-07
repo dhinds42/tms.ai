@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -118,7 +119,7 @@ export default function OrganizationAdmin() {
                 <div className="flex gap-3">
                   <div className="relative flex-1">
                     <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-4 h-4" />
-                    <Input 
+                    <DebouncedSearchInput
                       placeholder="Search organizations..." 
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
@@ -152,7 +153,7 @@ export default function OrganizationAdmin() {
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-2">
                           <Building className="w-4 h-4 text-indigo-600" />
-                          <h3 className="font-bold text-slate-900">{org.name}</h3>
+                          <h3 className="text-lg font-semibold leading-snug text-slate-900">{org.name}</h3>
                           <Badge className={getOrgTypeColor(org.org_type)}>
                             {org.org_type}
                           </Badge>
@@ -163,7 +164,7 @@ export default function OrganizationAdmin() {
                           {org.dot_number && <span>DOT: {org.dot_number}</span>}
                         </div>
                       </div>
-                      <Button size="sm" variant="ghost" onClick={(e) => {
+                      <Button aria-label="Edit" size="sm" variant="ghost" onClick={(e) => {
                         e.stopPropagation();
                         setEditingOrg(org);
                         setShowCreateModal(true);

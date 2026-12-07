@@ -1,3 +1,4 @@
+import { Table as VirtualizedTable, TableBody as VirtualizedTableBody } from '@/components/ui/table';
 import React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -14,7 +15,7 @@ export default function CustomerPricingExplainer() {
           <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-2xl mb-4 shadow-lg">
             <DollarSign className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 bg-clip-text text-transparent mb-2">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 bg-clip-text text-transparent mb-2">
             Understanding Your Freight Pricing
           </h1>
           <p className="text-slate-600 text-lg">
@@ -31,7 +32,7 @@ export default function CustomerPricingExplainer() {
                 <Shield className="w-6 h-6 text-white" />
               </div>
               <div>
-                <h2 className="text-xl font-bold text-blue-900 mb-2">Our Pricing Commitment</h2>
+                <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-blue-900 mb-2">Our Pricing Commitment</h2>
                 <p className="text-blue-800 leading-relaxed">
                   Every quote you receive is calculated using the same transparent formula, 
                   every time. Your pricing is based on distance, service type, and market conditions—not 
@@ -233,19 +234,19 @@ export default function CustomerPricingExplainer() {
                   </p>
                   <div className="p-3 bg-orange-50 rounded border border-orange-200 text-xs space-y-2">
                     <p className="font-semibold">How It Works:</p>
-                    <table className="w-full text-xs mt-2">
+                    <VirtualizedTable className="w-full text-xs mt-2">
                       <thead>
                         <tr className="border-b border-orange-300">
                           <th className="text-left p-1">Diesel Price</th>
                           <th className="text-right p-1">FSC per Mile</th>
                         </tr>
                       </thead>
-                      <tbody>
+                      <VirtualizedTableBody>
                         <tr><td className="p-1">$3.00 - $3.49</td><td className="text-right p-1">$0.10</td></tr>
                         <tr><td className="p-1">$3.50 - $3.99</td><td className="text-right p-1">$0.15</td></tr>
                         <tr><td className="p-1">$4.00 - $4.49</td><td className="text-right p-1">$0.20</td></tr>
-                      </tbody>
-                    </table>
+                      </VirtualizedTableBody>
+                    </VirtualizedTable>
                     <p className="text-orange-800 italic mt-2">
                       * Current diesel: $3.75 → FSC = $0.15/mi × 925 mi = $138.75
                     </p>
@@ -492,7 +493,7 @@ export default function CustomerPricingExplainer() {
         {/* Contact */}
         <Card className="border-2 border-indigo-200 bg-gradient-to-r from-indigo-50 to-blue-50">
           <CardContent className="p-6 text-center">
-            <h3 className="font-bold text-indigo-900 text-lg mb-2">Questions About Your Pricing?</h3>
+            <h3 className="text-lg font-semibold leading-snug text-indigo-900 mb-2">Questions About Your Pricing?</h3>
             <p className="text-indigo-800 mb-4">
               Our team is here to help explain any quote or invoice.
             </p>

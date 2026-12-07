@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -167,7 +168,7 @@ export default function DispatchConsole() {
           <CardContent className="p-3">
             <div className="relative">
               <Search className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-              <Input 
+              <DebouncedSearchInput
                 placeholder="Search loads by number, origin, or destination..." 
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -257,7 +258,7 @@ export default function DispatchConsole() {
                   <Badge variant="secondary" className="ml-1">{filteredActiveLoads.length}</Badge>
                 </CardTitle>
                 <div className="flex items-center gap-2">
-                  <Button variant="ghost" size="sm" className="h-8 px-2">
+                  <Button aria-label="Filter" variant="ghost" size="sm" className="h-8 px-2">
                     <Filter className="w-4 h-4" />
                   </Button>
                 </div>
@@ -319,7 +320,7 @@ export default function DispatchConsole() {
                         }`}
                       >
                         <div className="flex items-center justify-between mb-2">
-                          <h3 className="font-semibold text-slate-900 text-sm">{load.load_number || load.id.slice(0, 8)}</h3>
+                          <h3 className="text-lg font-semibold leading-snug text-slate-900">{load.load_number || load.id.slice(0, 8)}</h3>
                           <Badge className={`text-xs ${getStatusColor(load.status)}`}>{load.status}</Badge>
                         </div>
 
@@ -362,7 +363,7 @@ export default function DispatchConsole() {
             <Card className="border border-slate-200 shadow-sm">
               <CardContent className="p-12 text-center">
                 <CheckCircle className="w-12 h-12 mx-auto mb-3 text-emerald-300" />
-                <h3 className="text-lg font-semibold text-slate-700 mb-1">All Caught Up!</h3>
+                <h3 className="text-lg font-semibold leading-snug text-slate-700 mb-1">All Caught Up!</h3>
                 <p className="text-sm text-slate-500">No loads pending dispatch</p>
               </CardContent>
             </Card>
@@ -419,8 +420,8 @@ export default function DispatchConsole() {
                           </Button>
                         ) : (
                           <div className="flex gap-1">
-                            <Button variant="outline" size="sm" className="flex-1 h-6 text-xs"><Phone className="w-3 h-3" /></Button>
-                            <Button variant="outline" size="sm" className="flex-1 h-6 text-xs"><MessageSquare className="w-3 h-3" /></Button>
+                            <Button aria-label="Phone" variant="outline" size="sm" className="flex-1 h-6 text-xs"><Phone className="w-3 h-3" /></Button>
+                            <Button aria-label="Message Square" variant="outline" size="sm" className="flex-1 h-6 text-xs"><MessageSquare className="w-3 h-3" /></Button>
                           </div>
                         )}
                       </div>

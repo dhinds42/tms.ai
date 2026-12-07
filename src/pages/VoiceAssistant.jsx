@@ -22,7 +22,7 @@ export default function VoiceAssistant() {
           <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-cyan-600 to-blue-600 rounded-2xl mb-4">
             <Mic className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-cyan-900 to-blue-900 bg-clip-text text-transparent">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-cyan-900 to-blue-900 bg-clip-text text-transparent">
             Voice Assistant Integration
           </h1>
           <p className="text-slate-600 mt-2">"Alexa, what's the status of load 12345?"</p>
@@ -30,7 +30,7 @@ export default function VoiceAssistant() {
 
         <Card className="border-0 shadow-xl bg-gradient-to-br from-cyan-50 to-blue-50">
           <CardContent className="p-12 text-center">
-            <Button
+            <Button aria-label="Mic"
               onClick={() => setListening(!listening)}
               className={`w-32 h-32 rounded-full ${listening ? 'bg-red-600 animate-pulse' : 'bg-cyan-600'}`}
             >

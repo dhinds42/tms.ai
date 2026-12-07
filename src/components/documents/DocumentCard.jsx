@@ -129,7 +129,7 @@ export default function DocumentCard({ document, loads, onDelete, onProcess, onV
               <div className="text-3xl">{typeIcon}</div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-2">
-                  <h3 className="font-semibold text-slate-900 truncate">
+                  <h3 className="text-lg font-semibold leading-snug text-slate-900 truncate">
                     {document.file_name || 'Untitled Document'}
                   </h3>
 

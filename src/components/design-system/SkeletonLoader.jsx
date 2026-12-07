@@ -1,3 +1,5 @@
+import { Skeleton } from '@/components/ui/skeleton';
+import LoadingSkeleton from './LoadingSkeleton';
 import React from "react";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 
@@ -10,18 +12,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
  */
 
 export function SkeletonCard() {
-  return (
-    <Card className="border border-slate-200">
-      <CardHeader>
-        <div className="skeleton h-6 w-48 rounded"></div>
-      </CardHeader>
-      <CardContent className="space-y-3">
-        <div className="skeleton h-4 w-full rounded"></div>
-        <div className="skeleton h-4 w-3/4 rounded"></div>
-        <div className="skeleton h-4 w-1/2 rounded"></div>
-      </CardContent>
-    </Card>
-  );
+  return <div role="status" aria-label="Loading card"><Skeleton className="h-32 w-full" /></div>;
 }
 
 export function SkeletonTable({ rows = 5, columns = 4 }) {
@@ -39,7 +30,7 @@ export function SkeletonTable({ rows = 5, columns = 4 }) {
           {Array.from({ length: rows }).map((_, rowIdx) => (
             <div key={rowIdx} className="grid gap-4" style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }}>
               {Array.from({ length: columns }).map((_, colIdx) => (
-                <div key={colIdx} className="skeleton h-8 rounded"></div>
+                <div key={colIdx} className="skeleton h-12 rounded"></div>
               ))}
             </div>
           ))}
@@ -62,13 +53,6 @@ export function SkeletonForm({ fields = 5 }) {
   );
 }
 
-export function PageLoader({ message = "Loading..." }) {
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50">
-      <div className="text-center">
-        <div className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-indigo-600 border-t-transparent"></div>
-        <p className="mt-4 text-sm text-slate-600">{message}</p>
-      </div>
-    </div>
-  );
+export function PageLoader({ message = 'Loading...' }) {
+  return <LoadingSkeleton message={message} />;
 }

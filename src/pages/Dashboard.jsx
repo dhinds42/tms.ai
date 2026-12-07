@@ -84,7 +84,7 @@ export default function Dashboard() {
         {!orgId && <div role="status" className="rounded-xl border border-slate-200 p-6">An active organization is required to view operational data.</div>}
         {loadsLoading && <div role="status" aria-label="Loading loads"><SkeletonCard /></div>}
         {loadsError && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-6">Loads could not be retrieved. Refresh to retry; existing records have not been changed.</div>}
-        {orgId && !loadsLoading && !loadsError && loads.length === 0 && <div role="status" className="rounded-xl border border-slate-200 bg-white p-8 text-center"><h2 className="text-xl font-semibold">No active loads yet</h2><p className="mt-2 text-slate-600">Create your first load to start tracking your operation.</p><Link className="mt-4 inline-block rounded-md bg-blue-600 px-4 py-2 text-white" to={createPageUrl('LoadBoard')}>Create Load</Link></div>}
+        {orgId && !loadsLoading && !loadsError && loads.length === 0 && <div role="status" className="rounded-xl border border-slate-200 bg-white p-8 text-center"><h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight">No active loads yet</h2><p className="mt-2 text-slate-600">Create your first load to start tracking your operation.</p><Link className="mt-4 inline-block rounded-md bg-blue-600 px-4 py-2 text-white" to={createPageUrl('LoadBoard')}>Create Load</Link></div>}
         {/* Pending Quotes Alert */}
         {pendingQuotes > 0 && (
           <div className="p-4 bg-gradient-to-r from-blue-50 to-cyan-50 border border-blue-200 rounded-xl flex items-center justify-between shadow-sm">
@@ -108,6 +108,7 @@ export default function Dashboard() {
         )}
 
         {/* KPI Grid */}
+        {(loadsLoading || loads.length > 0) && <>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <KPICard
             title="Active Loads"
@@ -143,6 +144,7 @@ export default function Dashboard() {
           />
         </div>
 
+        </>}
         {/* Charts and Tables */}
         <div className="grid lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2">

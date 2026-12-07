@@ -131,7 +131,7 @@ Provide 6 realistic carrier quotes with pricing, transit time, carrier rating, o
               <Search className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h1 className="text-xl md:text-2xl font-bold text-slate-900">Rate Shopping</h1>
+              <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight text-slate-900">Rate Shopping</h1>
               <p className="text-xs text-slate-500">Compare rates across carriers in real-time</p>
             </div>
           </div>
@@ -412,7 +412,7 @@ Provide 6 realistic carrier quotes with pricing, transit time, carrier rating, o
               <Card className="border border-dashed border-slate-300 shadow-sm">
                 <CardContent className="p-8 text-center">
                   <Search className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-                  <h3 className="text-lg font-semibold text-slate-700 mb-1">Ready to Shop</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-slate-700 mb-1">Ready to Shop</h3>
                   <p className="text-sm text-slate-500">Enter origin and destination to compare carrier rates</p>
                 </CardContent>
               </Card>

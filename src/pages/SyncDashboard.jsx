@@ -1,3 +1,4 @@
+import LoadingSkeleton from '@/components/design-system/LoadingSkeleton';
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -110,7 +111,7 @@ export default function SyncDashboard() {
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent">
+            <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent">
               Bidirectional Sync Dashboard
             </h1>
             <p className="text-slate-600 mt-2">
@@ -256,10 +257,7 @@ export default function SyncDashboard() {
           </CardHeader>
           <CardContent>
             {logsLoading ? (
-              <div className="text-center py-8">
-                <RefreshCw className="w-8 h-8 text-slate-300 mx-auto animate-spin" />
-                <p className="text-slate-500 mt-2">Loading sync logs...</p>
-              </div>
+              <LoadingSkeleton />
             ) : recentLogs.length === 0 ? (
               <div className="text-center py-8">
                 <Database className="w-12 h-12 text-slate-300 mx-auto mb-3" />

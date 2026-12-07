@@ -173,7 +173,7 @@ export default function ErrorAlertSystem() {
                 key={alert.id}
                 className={`border-l-4 border-l-${alert.color}-600 bg-${alert.color}-50 p-3 rounded-lg relative group`}
               >
-                <button
+                <button aria-label="Close"
                   onClick={() => handleDismiss(alert.id)}
                   className="absolute top-2 right-2 p-1 hover:bg-white rounded opacity-0 group-hover:opacity-100 transition-opacity"
                 >

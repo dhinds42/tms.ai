@@ -93,7 +93,7 @@ export default function TMSBDashboard() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-xl font-bold text-slate-900">{load.load_number}</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-slate-900">{load.load_number}</h3>
                   <div className="flex items-center gap-4 mt-2 text-sm text-slate-600">
                     <div className="flex items-center gap-1">
                       <MapPin className="w-4 h-4 text-emerald-600" />

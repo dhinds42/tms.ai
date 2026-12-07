@@ -1,0 +1,1 @@
+{"passed":false,"status":"blocked","reason":"Playwright is installed but the Chromium launcher points to a missing /usr/lib/chromium/chromium binary; browser interaction acceptance was not completed."}

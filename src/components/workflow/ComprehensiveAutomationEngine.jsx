@@ -254,7 +254,7 @@ export default function ComprehensiveAutomationEngine({ loads, drivers, carriers
               <div className="flex items-start justify-between mb-2">
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1">
-                    <h3 className="text-sm font-semibold text-slate-900">{automation.name}</h3>
+                    <h3 className="text-lg font-semibold leading-snug text-slate-900">{automation.name}</h3>
                     {automation.enabled ? (
                       <Badge className="bg-emerald-600 text-xs">Active</Badge>
                     ) : (

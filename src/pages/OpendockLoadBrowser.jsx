@@ -1,3 +1,5 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
+import LoadingSkeleton from '@/components/design-system/LoadingSkeleton';
 import React, { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
@@ -148,7 +150,7 @@ export default function OpendockLoadBrowser() {
           <Card className="border-2 border-red-300 bg-red-50">
             <CardContent className="p-12 text-center">
               <AlertTriangle className="w-16 h-16 text-red-600 mx-auto mb-4" />
-              <h2 className="text-2xl font-bold text-red-900 mb-2">Carrier Mode Required</h2>
+              <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-red-900 mb-2">Carrier Mode Required</h2>
               <p className="text-red-700">This feature is only available in Carrier Mode.</p>
             </CardContent>
           </Card>
@@ -164,7 +166,7 @@ export default function OpendockLoadBrowser() {
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-purple-900 to-indigo-900 bg-clip-text text-transparent">
+            <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-purple-900 to-indigo-900 bg-clip-text text-transparent">
               Opendock Load Board
             </h1>
             <p className="text-slate-600 mt-2">Browse and accept available loads from Opendock Neutron</p>
@@ -185,12 +187,12 @@ export default function OpendockLoadBrowser() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <Input
+              <DebouncedSearchInput
                 placeholder="Origin city/state"
                 value={searchOrigin}
                 onChange={(e) => setSearchOrigin(e.target.value)}
               />
-              <Input
+              <DebouncedSearchInput
                 placeholder="Destination city/state"
                 value={searchDestination}
                 onChange={(e) => setSearchDestination(e.target.value)}
@@ -264,7 +266,7 @@ export default function OpendockLoadBrowser() {
               <div className="flex items-start gap-3">
                 <AlertTriangle className="w-6 h-6 text-amber-600 mt-1" />
                 <div className="flex-1">
-                  <h3 className="font-bold text-amber-900">Connection Error</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-amber-900">Connection Error</h3>
                   <p className="text-sm text-amber-800 mt-1">{error.message}</p>
                   <p className="text-xs text-amber-700 mt-2">
                     Make sure Opendock credentials are configured in Settings → Opendock Integration
@@ -277,15 +279,12 @@ export default function OpendockLoadBrowser() {
 
         {/* Loads Grid */}
         {isLoading ? (
-          <div className="text-center py-12">
-            <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600"></div>
-            <p className="mt-4 text-slate-600">Loading available loads from Opendock...</p>
-          </div>
+          <LoadingSkeleton />
         ) : !Array.isArray(opendockLoads) || opendockLoads.length === 0 ? (
           <Card className="border-0 shadow-xl bg-white">
             <CardContent className="p-12 text-center">
               <Truck className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-slate-900 mb-2">No loads available</h3>
+              <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">No loads available</h3>
               <p className="text-slate-600">Try adjusting your search filters or check back later</p>
             </CardContent>
           </Card>
@@ -296,7 +295,7 @@ export default function OpendockLoadBrowser() {
                 <CardContent className="p-6">
                   <div className="flex items-start justify-between mb-4">
                     <div>
-                      <h3 className="text-lg font-bold text-slate-900">{load.load_number}</h3>
+                      <h3 className="text-lg font-semibold leading-snug text-slate-900">{load.load_number}</h3>
                       <Badge className="bg-purple-100 text-purple-800 mt-2">
                         {load.equipment_type?.replace(/_/g, ' ').toUpperCase()}
                       </Badge>
@@ -393,7 +392,7 @@ export default function OpendockLoadBrowser() {
                           <CheckCircle className="w-4 h-4 mr-2" />
                           Accept Load
                         </Button>
-                        <Button
+                        <Button aria-label="Cancel"
                           onClick={() => handleDeclineLoad(load)}
                           variant="outline"
                           disabled={declineLoadMutation.isPending}

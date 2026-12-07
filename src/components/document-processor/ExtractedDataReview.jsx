@@ -22,7 +22,7 @@ export default function ExtractedDataReview({ extractedData, loads, onVerify, on
               </p>
             </div>
           </div>
-          <Button variant="ghost" size="sm" onClick={onClose}>
+          <Button aria-label="Close" variant="ghost" size="sm" onClick={onClose}>
             <X className="w-4 h-4" />
           </Button>
         </div>

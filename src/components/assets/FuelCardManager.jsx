@@ -1,3 +1,6 @@
+import FocusManagedDialog from '@/components/ui/FocusManagedDialog';
+import { Table as VirtualizedTable, TableBody as VirtualizedTableBody } from '@/components/ui/table';
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -89,16 +92,16 @@ export default function FuelCardManager({ fuelCards, drivers, isLoading }) {
     };
 
     return (
-      <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+      <FocusManagedDialog title="Fuel Card Manager" onClose={() => { setShowModal(false); setSelectedCard(null); }}><div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
         <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
           <div className="p-6 border-b border-slate-200 flex items-center justify-between sticky top-0 bg-white">
-            <h2 className="text-2xl font-bold text-slate-900">
+            <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900">
               {selectedCard ? 'Edit Fuel Card' : 'Add Fuel Card'}
             </h2>
             <button onClick={() => { setShowModal(false); setSelectedCard(null); }} className="p-2 hover:bg-slate-100 rounded-lg">✕</button>
           </div>
 
-          <form onSubmit={handleSubmit} className="p-6 space-y-4">
+          <form onSubmit={handleSubmit} className="p-4 space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <Label>Card Number *</Label>
@@ -230,7 +233,7 @@ export default function FuelCardManager({ fuelCards, drivers, isLoading }) {
             </div>
           </form>
         </div>
-      </div>
+      </div></FocusManagedDialog>
     );
   };
 
@@ -251,7 +254,7 @@ export default function FuelCardManager({ fuelCards, drivers, isLoading }) {
           <div className="flex gap-4">
             <div className="flex-1 relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-4 h-4" />
-              <Input
+              <DebouncedSearchInput
                 placeholder="Search cards..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -273,7 +276,7 @@ export default function FuelCardManager({ fuelCards, drivers, isLoading }) {
 
           {/* Table */}
           <div className="overflow-x-auto">
-            <table className="w-full">
+            <VirtualizedTable className="w-full">
               <thead className="bg-slate-50 border-b-2 border-slate-200">
                 <tr>
                   <th className="text-left p-3 font-semibold text-slate-700">Card #</th>
@@ -285,7 +288,7 @@ export default function FuelCardManager({ fuelCards, drivers, isLoading }) {
                   <th className="text-left p-3 font-semibold text-slate-700">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200">
+              <VirtualizedTableBody className="divide-y divide-slate-200">
                 {filteredCards.map(card => (
                   <tr key={card.id} className="hover:bg-slate-50">
                     <td className="p-3 font-medium text-slate-900">{card.card_number}</td>
@@ -305,14 +308,14 @@ export default function FuelCardManager({ fuelCards, drivers, isLoading }) {
                     </td>
                     <td className="p-3">
                       <div className="flex gap-2">
-                        <Button
+                        <Button aria-label="Edit"
                           onClick={() => { setSelectedCard(card); setShowModal(true); }}
                           size="sm"
                           variant="outline"
                         >
                           <Edit className="w-3 h-3" />
                         </Button>
-                        <Button
+                        <Button aria-label="Delete"
                           onClick={() => { if(confirm('Delete this fuel card?')) deleteMutation.mutate(card.id); }}
                           size="sm"
                           variant="outline"
@@ -324,8 +327,8 @@ export default function FuelCardManager({ fuelCards, drivers, isLoading }) {
                     </td>
                   </tr>
                 ))}
-              </tbody>
-            </table>
+              </VirtualizedTableBody>
+            </VirtualizedTable>
           </div>
 
           {filteredCards.length === 0 && (

@@ -90,7 +90,7 @@ export default function CarrierPerformanceScore() {
           <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-yellow-500 to-amber-600 rounded-2xl mb-4 shadow-lg shadow-yellow-500/30">
             <Award className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-yellow-900 to-amber-900 bg-clip-text text-transparent mb-2">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-yellow-900 to-amber-900 bg-clip-text text-transparent mb-2">
             Carrier Performance Scoring
           </h1>
           <p className="text-slate-600 text-lg">
@@ -209,7 +209,7 @@ export default function CarrierPerformanceScore() {
                         <div className="flex items-center justify-center w-8 h-8 bg-gradient-to-br from-yellow-500 to-amber-600 rounded-lg text-white font-bold">
                           #{idx + 1}
                         </div>
-                        <h3 className="font-bold text-slate-900 text-lg">{carrier.company_name}</h3>
+                        <h3 className="text-lg font-semibold leading-snug text-slate-900">{carrier.company_name}</h3>
                       </div>
                       <Badge className={tierInfo.color}>
                         {tierInfo.tier}

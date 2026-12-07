@@ -272,7 +272,7 @@ export default function ComplianceChecklist() {
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent">
+            <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent">
               Compliance Checklist
             </h1>
             <p className="text-slate-600 mt-2">
@@ -333,7 +333,7 @@ export default function ComplianceChecklist() {
               return (
                 <div key={sectionIdx} className="border rounded-lg p-4">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-bold text-slate-900">{section.name}</h3>
+                    <h3 className="text-lg font-semibold leading-snug text-slate-900">{section.name}</h3>
                     <div className="flex items-center gap-2">
                       <Progress value={sectionScore} className="w-24 h-2" />
                       <span className={`text-sm font-bold ${getScoreColor(sectionScore)}`}>

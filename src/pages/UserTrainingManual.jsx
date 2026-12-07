@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -828,7 +829,7 @@ export default function UserTrainingManual() {
           <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-2xl mb-4">
             <BookOpen className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent">
             TMS.ai User Training Manual
           </h1>
           <p className="text-slate-600 mt-2">Complete guide to the dual-mode TMS platform</p>
@@ -860,7 +861,7 @@ export default function UserTrainingManual() {
           <CardContent className="p-4">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
-              <Input
+              <DebouncedSearchInput
                 placeholder="Search the manual..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -936,7 +937,7 @@ export default function UserTrainingManual() {
                 <CardContent className="space-y-6 pt-0">
                   {section.subsections.map((subsection) => (
                     <div key={subsection.title} className="border-l-4 border-l-indigo-600 pl-4 py-2">
-                      <h3 className="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                      <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2 flex items-center gap-2">
                         <CheckCircle2 className="w-4 h-4 text-indigo-600" />
                         {subsection.title}
                       </h3>
@@ -955,7 +956,7 @@ export default function UserTrainingManual() {
           <Card className="border-0 shadow-xl">
             <CardContent className="p-12 text-center">
               <HelpCircle className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-slate-900 mb-2">No results found</h3>
+              <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">No results found</h3>
               <p className="text-slate-600">Try different search terms</p>
             </CardContent>
           </Card>
@@ -966,7 +967,7 @@ export default function UserTrainingManual() {
           <CardContent className="p-6">
             <div className="flex flex-col md:flex-row items-center justify-between gap-4">
               <div>
-                <h3 className="text-lg font-bold mb-1">Need More Help?</h3>
+                <h3 className="text-lg font-semibold leading-snug mb-1">Need More Help?</h3>
                 <p className="text-indigo-100 text-sm">Contact support or join our community</p>
               </div>
               <div className="flex gap-2">

@@ -130,14 +130,14 @@ export default function PaymentProcessing({ loads, shippers, carriers, operating
                         ${payment.amount.toLocaleString()}
                       </p>
                       <div className="flex gap-1 mt-2">
-                        <Button 
+                        <Button aria-label="Edit"
                           onClick={() => handleModifyPayment(payment.id)}
                           size="sm" 
                           variant="outline"
                         >
                           <Edit className="w-3 h-3" />
                         </Button>
-                        <Button 
+                        <Button aria-label="Delete"
                           onClick={() => handleDeletePayment(payment.id)}
                           size="sm" 
                           variant="outline"

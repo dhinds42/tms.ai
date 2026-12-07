@@ -24,12 +24,14 @@ export function calcFSC(
   miles: number,
   doePrice: number,
   fscSchedule: FSCBracket[],
-  outOfRange: 'zero' | 'clamp' = 'zero'
+  outOfRange: 'clamp' = 'clamp'
 ): Money.Cents {
-  const distance = nonNegativeNumber(miles, 'Miles');
+  if (typeof miles !== 'number' || !Number.isFinite(miles)) throw new Error('Miles must be finite');
+  if (miles <= 0) return 0;
+  const distance = miles;
   const price = nonNegativeNumber(doePrice, 'DOE price');
   if (!Array.isArray(fscSchedule) || !fscSchedule.length) throw new Error('FSC schedule is required');
-  if (!['zero', 'clamp'].includes(outOfRange)) throw new Error('Invalid out-of-range policy');
+  if (outOfRange !== 'clamp') throw new Error('Invalid out-of-range policy');
   const schedule = [...fscSchedule].sort((a, b) => a.minPrice - b.minPrice);
   schedule.forEach((b, i) => {
     nonNegativeNumber(b.minPrice, 'Minimum fuel price');
@@ -39,12 +41,13 @@ export function calcFSC(
     if (i && schedule[i - 1].maxPrice > b.minPrice) throw new Error('Overlapping FSC brackets');
   });
   let bracket = schedule.find(b => price >= b.minPrice && price < b.maxPrice);
-  if (!bracket && outOfRange === 'clamp') {
-    if (price < schedule[0].minPrice) bracket = schedule[0];
-    else if (price >= schedule[schedule.length - 1].maxPrice) bracket = schedule[schedule.length - 1];
-    else throw new Error('DOE price falls in an FSC schedule gap');
+  if (!bracket) {
+    // Clamp below, above, or inside a gap. Equal-distance ties select the lower bracket.
+    bracket = schedule.reduce((nearest, candidate) => {
+      const gap = (b: FSCBracket): number => price < b.minPrice ? b.minPrice - price : Math.max(0, price - b.maxPrice);
+      return gap(candidate) < gap(nearest) ? candidate : nearest;
+    });
   }
-  if (!bracket) return 0;
   // Miles × cents/mile already gives cents. Do not round to whole dollars.
   return safeCents(Math.round(distance * bracket.centsPerMile), 'FSC');
 }

@@ -451,7 +451,7 @@ Be thorough and conservative. Flag any missing info or concerns.`,
           {currentStep === 5 && (
             <div className="space-y-4">
               <div className="p-5 bg-gradient-to-r from-emerald-50 to-green-50 rounded-xl border-2 border-emerald-300">
-                <h3 className="font-bold text-emerald-900 mb-4 text-lg">Application Summary</h3>
+                <h3 className="text-lg font-semibold leading-snug text-emerald-900 mb-4">Application Summary</h3>
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
                     <p className="text-xs text-slate-600 mb-1">Company</p>

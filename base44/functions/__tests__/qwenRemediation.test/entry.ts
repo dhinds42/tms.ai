@@ -23,19 +23,21 @@ describe('Qwen financial boundary regressions', () => {
   });
   const brackets = [{ minPrice: 3, maxPrice: 3.5, centsPerMile: 35 }, { minPrice: 3.5, maxPrice: 4, centsPerMile: 40 }];
   test('FSC preserves cents that uploaded formula would round to dollars', () => expect(calcFSC(1.25, 3.75, brackets)).toBe(50));
-  test('FSC keeps contract-compatible zero default and explicit clamping', () => {
-    expect(calcFSC(100, 5, brackets)).toBe(0);
+  test('FSC clamps outside brackets by default', () => {
+    expect(calcFSC(100, 5, brackets)).toBe(4000);
     expect(calcFSC(100, 5, [...brackets].reverse(), 'clamp')).toBe(4000);
     expect(calcFSC(100, 2, brackets, 'clamp')).toBe(3500);
     expect(calcFSC(100, 3.5, brackets)).toBe(4000);
     expect(calcFSC(100, 4, brackets, 'clamp')).toBe(4000);
   });
-  test('FSC rejects empty, overlapping, invalid and ambiguous-gap schedules', () => {
+  test('FSC rejects invalid schedules and clamps schedule gaps', () => {
     expect(() => calcFSC(10, 3, [])).toThrow();
     expect(() => calcFSC(10, NaN, brackets)).toThrow();
     expect(() => calcFSC(10, 3, [{ minPrice: 3, maxPrice: 2, centsPerMile: 1 }])).toThrow();
     expect(() => calcFSC(10, 3, [brackets[0], { minPrice: 3.25, maxPrice: 4, centsPerMile: 20 }])).toThrow();
-    expect(() => calcFSC(10, 3.75, [brackets[0], { minPrice: 4, maxPrice: 5, centsPerMile: 20 }], 'clamp')).toThrow();
+    expect(calcFSC(10, 3.75, [brackets[0], { minPrice: 4, maxPrice: 5, centsPerMile: 20 }])).toBe(350);
+    expect(calcFSC(0, 3.75, brackets)).toBe(0);
+    expect(calcFSC(-10, 3.75, brackets)).toBe(0);
   });
   test('settlement validation enforces a zero negative-net threshold', () => {
     const result = calculateSettlement({ loadPays: [100], advances: [101] });
@@ -121,10 +123,11 @@ describe('Explicit backfill preview and apply', () => {
 
 describe('Narrow public tracking and upload resilience', () => {
   const token = 'a'.repeat(48), time = Date.parse('2026-12-06T00:00:00Z');
-  function client(extra = {}) { return { asServiceRole: { entities: { Load: { filter: jest.fn().mockResolvedValue([{ org_id: 'org-a', status: 'in_transit', reference_number: 'LD-1', tracking_expires_at: '2026-12-07T00:00:00Z', customer_rate: 100000, driver_phone: 'private', current_lat: 41, current_lng: -82, ...extra }]) } } } }; }
+  function client(extra = {}) { return { asServiceRole: { entities: { Load: { filter: jest.fn().mockResolvedValue([{ org_id: 'org-a', status: 'in_transit', reference_number: 'LD-1', tracking_expires_at: '2026-12-07T00:00:00Z', customer_rate: 100000, driver_phone: 'private', current_lat: 41, current_lng: -82, customer_id: 'private', carrier_id: 'private', carrier_rate: 2000, current_location: { address: 'private' }, ...extra }]) } } } }; }
   test('rejects empty tokens before querying; returns only projection', async () => {
     const c = client();expect((await getPublicTracking(c, '')).found).toBe(false);expect(c.asServiceRole.entities.Load.filter).not.toHaveBeenCalled();
     const r = await getPublicTracking(c, token, time);expect(r.found).toBe(true);expect(r.data.customer_rate).toBeUndefined();expect(r.data.driver_phone).toBeUndefined();expect(r.data.current_lat).toBeUndefined();
+    expect(Object.keys(r.data).some(k => ['customer_id', 'carrier_id', 'carrier_rate', 'current_location'].includes(k))).toBe(false);
     expect(c.asServiceRole.entities.Load.filter).toHaveBeenCalledWith({ tracking_token: token }, undefined, 2);
   });
   test.each([{ tracking_expires_at: null }, { tracking_expires_at: '2026-12-05' }, { tracking_revoked_at: '2026-12-05' }, { org_id: null }])('rejects expired/revoked/unowned link %p', async extra => expect((await getPublicTracking(client(extra), token, time)).found).toBe(false));

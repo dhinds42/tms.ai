@@ -93,7 +93,7 @@ export default function Carriers() {
       
       <div className="max-w-7xl mx-auto p-6 space-y-6">
         {/* Stats Cards */}
-        <CarrierStats carriers={carriers ?? []} />
+        <CarrierStats carriers={carriers ?? []} isLoading={isLoading} onCreate={() => createModal.open()} />
 
         {/* Enhanced Carrier Vetting */}
         {vettingModal.isOpen && (

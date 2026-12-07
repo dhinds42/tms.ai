@@ -67,7 +67,7 @@ function RecommendationCard(props: AIRecommendationCardProps): ReactElement {
   const button = 'inline-flex min-h-10 items-center justify-center rounded-md px-4 py-2 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:cursor-not-allowed disabled:opacity-50';
   return (
     <section aria-labelledby={headingId} aria-busy={busy} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-      <h3 id={headingId} className="text-lg font-semibold text-slate-950">🤖 AI Dispatch Suggestion</h3>
+      <h3 id={headingId} className="text-lg font-semibold leading-snug text-slate-950">🤖 AI Dispatch Suggestion</h3>
       <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-3">
         <div><dt className="text-slate-500">Load</dt><dd className="break-all font-medium">{props.loadId || 'Unavailable'}</dd></div>
         <div><dt className="text-slate-500">Truck ID</dt><dd className="break-all font-medium">{props.suggestedTruckId || 'Unavailable'}</dd></div>

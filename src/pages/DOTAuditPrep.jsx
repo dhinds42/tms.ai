@@ -11,7 +11,7 @@ export default function DOTAuditPrep() {
       <div className="max-w-7xl mx-auto space-y-6">
         
         <div>
-          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 bg-clip-text text-transparent">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 bg-clip-text text-transparent">
             DOT Audit Preparation
           </h1>
           <p className="text-slate-600 mt-2">Compliance readiness and audit documentation</p>
@@ -69,7 +69,7 @@ export default function DOTAuditPrep() {
 
         <Card className="border-0 shadow-xl bg-white">
           <CardContent className="p-8">
-            <h3 className="text-xl font-bold text-slate-900 mb-6">Audit Checklist</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-6">Audit Checklist</h3>
             <div className="space-y-4">
               <div className="flex items-center justify-between p-4 bg-emerald-50 rounded-lg">
                 <div className="flex items-center gap-3">

@@ -102,7 +102,7 @@ export default function PolicyAlertsDashboard({ carrierId }) {
             <div className="flex items-start gap-3">
               {getAlertIcon(alert.alert_type)}
               <div>
-                <h3 className="font-semibold text-slate-900 capitalize">
+                <h3 className="text-lg font-semibold leading-snug text-slate-900 capitalize">
                   {alert.alert_type.replace(/_/g, ' ')}
                 </h3>
                 <p className="text-xs text-slate-500 mt-1">
@@ -291,7 +291,7 @@ export default function PolicyAlertsDashboard({ carrierId }) {
       {/* New Alerts */}
       {newAlerts.length > 0 && (
         <div>
-          <h2 className="text-xl font-bold text-slate-900 mb-4">New Alerts Require Action</h2>
+          <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900 mb-4">New Alerts Require Action</h2>
           <div className="space-y-4">
             {newAlerts.map(alert => (
               <AlertCard key={alert.id} alert={alert} />
@@ -303,7 +303,7 @@ export default function PolicyAlertsDashboard({ carrierId }) {
       {/* Acknowledged Alerts */}
       {acknowledgedAlerts.length > 0 && (
         <div>
-          <h2 className="text-xl font-bold text-slate-900 mb-4">Acknowledged Alerts</h2>
+          <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900 mb-4">Acknowledged Alerts</h2>
           <div className="space-y-3">
             {acknowledgedAlerts.map(alert => (
               <Card key={alert.id} className="border border-amber-200">
@@ -338,7 +338,7 @@ export default function PolicyAlertsDashboard({ carrierId }) {
         <Card className="bg-green-50 border-green-200">
           <CardContent className="p-8 text-center">
             <CheckCircle className="w-12 h-12 text-green-600 mx-auto mb-3" />
-            <h3 className="font-semibold text-green-900 text-lg">All Clear</h3>
+            <h3 className="text-lg font-semibold leading-snug text-green-900">All Clear</h3>
             <p className="text-green-700">No policy alerts at this time. Your feature gating policies are operating within healthy parameters.</p>
           </CardContent>
         </Card>

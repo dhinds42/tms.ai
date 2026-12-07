@@ -26,7 +26,7 @@ export default function CostOptimization({ analysis }) {
           <div>
             <div className="flex items-center gap-2 mb-4">
               <TrendingUp className="w-4 h-4 text-emerald-600" />
-              <h3 className="font-semibold text-slate-900">Revenue Growth</h3>
+              <h3 className="text-lg font-semibold leading-snug text-slate-900">Revenue Growth</h3>
             </div>
             <ul className="space-y-3">
               {analysis.revenue_opportunities?.map((opp, index) => (
@@ -41,7 +41,7 @@ export default function CostOptimization({ analysis }) {
           <div>
             <div className="flex items-center gap-2 mb-4">
               <Zap className="w-4 h-4 text-amber-600" />
-              <h3 className="font-semibold text-slate-900">Cost Reduction</h3>
+              <h3 className="text-lg font-semibold leading-snug text-slate-900">Cost Reduction</h3>
             </div>
             <ul className="space-y-3">
               {analysis.cost_reduction_opportunities?.map((opp, index) => (
@@ -56,7 +56,7 @@ export default function CostOptimization({ analysis }) {
 
         {/* Margin Improvement Strategies */}
         <div className="mt-6">
-          <h3 className="font-semibold text-slate-900 mb-4">Margin Improvement Strategies</h3>
+          <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4">Margin Improvement Strategies</h3>
           <div className="space-y-3">
             {analysis.margin_improvement_strategies?.map((strategy, index) => (
               <div key={index} className="p-4 bg-white rounded-lg border border-purple-200">

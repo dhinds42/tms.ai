@@ -185,7 +185,7 @@ Make it realistic based on typical ${formData.mode} freight rates for this route
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-blue-900 to-cyan-900 bg-clip-text text-transparent">
+            <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-blue-900 to-cyan-900 bg-clip-text text-transparent">
               International Freight Rate Estimator
             </h1>
             <p className="text-slate-600 mt-2">
@@ -214,7 +214,7 @@ Make it realistic based on typical ${formData.mode} freight rates for this route
             <div className="flex items-start gap-3">
               <Info className="w-5 h-5 text-blue-600 mt-0.5" />
               <div>
-                <h3 className="font-bold text-blue-900 mb-2">Important Notice:</h3>
+                <h3 className="text-lg font-semibold leading-snug text-blue-900 mb-2">Important Notice:</h3>
                 <ul className="text-sm text-blue-800 space-y-1">
                   <li>• These are <strong>estimates only</strong> for indicative or educational purposes</li>
                   <li>• Actual rates may vary based on market conditions, carriers, and booking time</li>
@@ -457,7 +457,7 @@ Make it realistic based on typical ${formData.mode} freight rates for this route
                       <CardContent className="p-6">
                         <div className="flex items-center gap-2 mb-3">
                           <Clock className="w-5 h-5 text-blue-600" />
-                          <h3 className="font-bold text-slate-900">Transit Time</h3>
+                          <h3 className="text-lg font-semibold leading-snug text-slate-900">Transit Time</h3>
                         </div>
                         <p className="text-2xl font-bold text-slate-900">
                           {estimate.transit_time?.average_days} days

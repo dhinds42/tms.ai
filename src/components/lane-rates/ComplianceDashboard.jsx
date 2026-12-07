@@ -66,7 +66,7 @@ export default function ComplianceDashboard({ laneRates }) {
       
       {/* Pending Approval */}
       <div>
-        <h3 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
+        <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4 flex items-center gap-2">
           <AlertTriangle className="w-5 h-5 text-amber-600" />
           Pending Compliance Approval ({pendingApproval.length})
         </h3>
@@ -127,7 +127,7 @@ export default function ComplianceDashboard({ laneRates }) {
 
       {/* Flagged Rates */}
       <div>
-        <h3 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
+        <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4 flex items-center gap-2">
           <AlertTriangle className="w-5 h-5 text-orange-600" />
           Flagged Rates ({flaggedRates.length})
         </h3>
@@ -158,7 +158,7 @@ export default function ComplianceDashboard({ laneRates }) {
 
       {/* Approved Rates */}
       <div>
-        <h3 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
+        <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4 flex items-center gap-2">
           <CheckCircle className="w-5 h-5 text-emerald-600" />
           Approved & Active ({approvedRates.length})
         </h3>

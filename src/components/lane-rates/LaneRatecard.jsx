@@ -65,7 +65,7 @@ export default function LaneRatecard({ lanes, rates }) {
                       <div>
                         <div className="flex items-center gap-2 mb-1">
                           <MapPin className="w-4 h-4 text-slate-600" />
-                          <h3 className="font-bold text-slate-900">
+                          <h3 className="text-lg font-semibold leading-snug text-slate-900">
                             {lane.origin_city}, {lane.origin_state} → {lane.dest_city}, {lane.dest_state}
                           </h3>
                         </div>

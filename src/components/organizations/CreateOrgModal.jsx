@@ -67,7 +67,7 @@ export default function CreateOrgModal({ isOpen, onClose, onSave, isLoading, org
         <DialogHeader>
           <DialogTitle>{organization ? 'Edit Organization' : 'Create Organization'}</DialogTitle>
         </DialogHeader>
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="p-4 space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <FormField label="Organization Name" required>
               <Input

@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -174,7 +175,7 @@ export default function Shippers() {
             <div className="bg-white rounded-2xl shadow-xl p-6 border border-slate-200">
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
-                <Input
+                <DebouncedSearchInput
                   placeholder="Search shippers by name, contact, or email..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}

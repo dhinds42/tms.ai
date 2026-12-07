@@ -309,7 +309,7 @@ Provide comprehensive relationship analysis including:
             
             {/* Shipper List */}
             <div className="md:col-span-1 space-y-3">
-              <h3 className="font-semibold text-slate-900 mb-4">Customer Directory</h3>
+              <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-4">Customer Directory</h3>
               <div className="space-y-2 max-h-[600px] overflow-y-auto">
                 {shippers.map(shipper => (
                   <button
@@ -352,7 +352,7 @@ Provide comprehensive relationship analysis including:
                         <Building2 className="w-8 h-8 text-white" />
                       </div>
                       <div>
-                        <h2 className="text-2xl font-bold text-slate-900 mb-1">
+                        <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900 mb-1">
                           {selectedShipper.company_name}
                         </h2>
                         <p className="text-slate-600 mb-2">{selectedShipper.contact_name}</p>
@@ -757,7 +757,7 @@ Provide comprehensive relationship analysis including:
               <div className="md:col-span-2 flex items-center justify-center py-20 text-center">
                 <div>
                   <Users className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-                  <h3 className="text-xl font-semibold text-slate-900 mb-2">
+                  <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">
                     Select a Customer
                   </h3>
                   <p className="text-slate-600">

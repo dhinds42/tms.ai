@@ -1,3 +1,5 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
+import LoadingSkeleton from '@/components/design-system/LoadingSkeleton';
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { toLoadCreatePayload } from "@/components/utils/loadFieldMapper";
@@ -270,7 +272,7 @@ export default function LTLManagement() {
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-purple-900 to-indigo-900 bg-clip-text text-transparent">
+            <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-purple-900 to-indigo-900 bg-clip-text text-transparent">
               LTL Order Management
             </h1>
             <p className="text-slate-600 mt-2">
@@ -356,7 +358,7 @@ export default function LTLManagement() {
         <div className="bg-white rounded-2xl shadow-xl p-6 border border-slate-200">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
-            <Input
+            <DebouncedSearchInput
               placeholder="Search orders by number, commodity, or location..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -385,14 +387,11 @@ export default function LTLManagement() {
           {/* Tab Content */}
           <TabsContent value={activeTab} className="mt-6">
             {isLoading ? (
-              <div className="text-center py-12">
-                <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600"></div>
-                <p className="mt-4 text-slate-600">Loading LTL orders...</p>
-              </div>
+              <LoadingSkeleton />
             ) : currentOrders.length === 0 ? (
               <div className="bg-white rounded-2xl shadow-xl p-12 text-center border border-slate-200">
                 <Package className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-                <h3 className="text-xl font-semibold text-slate-900 mb-2">
+                <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">
                   {activeTab === 'open' && 'No open orders'}
                   {activeTab === 'on_load' && 'No orders on loads'}
                   {activeTab === 'archived' && 'No archived orders'}

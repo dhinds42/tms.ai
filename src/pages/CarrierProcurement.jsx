@@ -61,7 +61,7 @@ Provide 5 qualified carrier recommendations with vetting details.`,
           <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-purple-600 to-indigo-600 rounded-2xl mb-4">
             <Brain className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-purple-900 to-indigo-900 bg-clip-text text-transparent">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-purple-900 to-indigo-900 bg-clip-text text-transparent">
             Carrier Procurement Engine
           </h1>
           <p className="text-slate-600 mt-2">AI-powered carrier sourcing and vetting at scale</p>
@@ -93,7 +93,7 @@ Provide 5 qualified carrier recommendations with vetting details.`,
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between mb-3">
                     <div>
-                      <h3 className="text-xl font-bold text-slate-900">{carrier.name}</h3>
+                      <h3 className="text-lg font-semibold leading-snug text-slate-900">{carrier.name}</h3>
                       <p className="text-sm text-slate-600">DOT: {carrier.dot_number}</p>
                     </div>
                     <Badge className="bg-emerald-600">Score: {carrier.safety_score}</Badge>

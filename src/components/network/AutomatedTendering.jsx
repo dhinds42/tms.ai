@@ -124,7 +124,7 @@ export default function AutomatedTendering() {
           <div className="space-y-4 p-4 bg-slate-50 rounded-lg">
             <div className="flex items-center gap-2 mb-3">
               <Settings className="w-4 h-4 text-slate-600" />
-              <h3 className="font-semibold text-slate-900">Tendering Rules</h3>
+              <h3 className="text-lg font-semibold leading-snug text-slate-900">Tendering Rules</h3>
             </div>
             
             <div className="grid grid-cols-2 gap-4">
@@ -186,7 +186,7 @@ export default function AutomatedTendering() {
 
           {/* Pending Loads */}
           <div className="space-y-3">
-            <h3 className="font-semibold text-slate-900">Pending Loads ({loads.length})</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900">Pending Loads ({loads.length})</h3>
             <div className="space-y-2 max-h-64 overflow-y-auto">
               {loads.slice(0, 5).map(load => (
                 <div key={load.id} className="flex items-center justify-between p-3 bg-white border border-slate-200 rounded-lg hover:border-indigo-300 transition-colors">

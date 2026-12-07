@@ -32,7 +32,7 @@ export default function TemplateCard({ template, shippers, onUse, onEdit, onDele
         <div className="flex items-start justify-between">
           <div className="flex-1">
             <div className="flex items-center gap-2 mb-2">
-              <h3 className="text-lg font-bold text-slate-900">{template.template_name}</h3>
+              <h3 className="text-lg font-semibold leading-snug text-slate-900">{template.template_name}</h3>
               {template.is_favorite && (
                 <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
               )}
@@ -46,7 +46,7 @@ export default function TemplateCard({ template, shippers, onUse, onEdit, onDele
           <div className="flex items-center gap-2">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="h-8 w-8">
+                <Button aria-label="More actions" variant="ghost" size="icon" className="h-8 w-8">
                   <MoreVertical className="h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>

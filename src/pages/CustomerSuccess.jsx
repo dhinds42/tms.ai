@@ -18,7 +18,7 @@ export default function CustomerSuccess() {
       <div className="max-w-7xl mx-auto space-y-6">
         
         <div className="text-center mb-8">
-          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-pink-900 to-rose-900 bg-clip-text text-transparent">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-pink-900 to-rose-900 bg-clip-text text-transparent">
             Customer Success Management
           </h1>
           <p className="text-slate-600 mt-2">Retention tracking, NPS scoring, and growth opportunities</p>

@@ -1,0 +1,261 @@
+{
+  "changes": [
+    {
+      "file": "src/components/accounting/APDashboard.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/components/accounting/ARDashboard.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/components/accounting/CommissionsManagement.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/components/accounting/CreditManagement.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/components/analytics/AdvancedAnalyticsFilters.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/components/assets/FuelCardManager.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/components/assets/TransponderManager.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/components/carriers/CarrierSearchBar.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/components/hr/EmployeesTab.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/components/hr/RecruitingTab.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/components/hr/TrainingTab.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/components/load-management/QuickActionsBar.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/components/loadboard/modals/AssignCarrierModal.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/components/loadboard/modals/AssignDriverModal.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/components/procurement/CarrierSourcing.jsx",
+      "inputs": 2
+    },
+    {
+      "file": "src/components/settings/RolePermissionsTab.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/components/settings/UserManagementTab.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/components/trip-planner/ActivityAuditLog.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/components/truckload/CarrierLaneManagement.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/APIEndpointDesign.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/Accessorials.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/ActivityPlanning.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/AppointmentBooking.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/AppointmentsBook.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/AuditTrail.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/BrokerNetwork.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/CarrierPerformanceScorecards.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/CommissionManagement.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/CompanyLoadboard.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/ContainerTracking.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/CreditHoldManagement.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/CustomerManagement.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/DataArchive.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/DetentionDemurrage.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/DispatchConsole.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/Documents.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/DriverCompliance.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/Drivers.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/EquipmentManagement.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/FleetManagement.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/FreightAudit.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/Invoicing.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/LTLManagement.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/LoadConsolidation.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/LoadTemplates.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/LoadTendering.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/MemberManagement.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/MultiModalOrchestration.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/OpendockLoadBrowser.jsx",
+      "inputs": 2
+    },
+    {
+      "file": "src/pages/OrganizationAdmin.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/OwnerOperatorCompliance.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/OwnerOperators.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/QuoteManagement.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/SettlementManagement.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/ShipmentVisibilityHub.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/Shippers.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/TMSBDocuments.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/TMSBLoadBoard.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/TMSMarketplace.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/Tariffs.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/UniversalSearch.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/UserRoles.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/UserTrainingManual.jsx",
+      "inputs": 1
+    },
+    {
+      "file": "src/pages/VendorManagement.jsx",
+      "inputs": 1
+    }
+  ],
+  "unparsed": []
+}

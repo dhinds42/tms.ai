@@ -146,7 +146,7 @@ export default function DataImport() {
               <FileSpreadsheet className="w-8 h-8 text-indigo-600" />
             </div>
             <div>
-              <h1 className="text-3xl font-bold text-slate-900">CSV Data Import</h1>
+              <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight text-slate-900">CSV Data Import</h1>
               <p className="text-slate-600">Bulk import carriers, customers, drivers, and loads</p>
             </div>
           </div>
@@ -184,7 +184,7 @@ export default function DataImport() {
                     <EntityIcon className={`w-8 h-8 mb-2 ${
                       selectedEntity === key ? 'text-indigo-600' : 'text-slate-400'
                     }`} />
-                    <h3 className="font-semibold text-slate-900">{cfg.label}</h3>
+                    <h3 className="text-lg font-semibold leading-snug text-slate-900">{cfg.label}</h3>
                     <p className="text-xs text-slate-500 mt-1">{cfg.description}</p>
                   </button>
                 );
@@ -424,7 +424,7 @@ export default function DataImport() {
               {/* Errors */}
               {results.errors && results.errors.length > 0 && (
                 <div>
-                  <h3 className="font-semibold text-red-700 mb-3 flex items-center gap-2">
+                  <h3 className="text-lg font-semibold leading-snug text-red-700 mb-3 flex items-center gap-2">
                     <AlertCircle className="w-5 h-5" />
                     Errors ({results.errors.length})
                   </h3>
@@ -449,7 +449,7 @@ export default function DataImport() {
               {/* Warnings */}
               {results.warnings && results.warnings.length > 0 && (
                 <div>
-                  <h3 className="font-semibold text-amber-700 mb-3">
+                  <h3 className="text-lg font-semibold leading-snug text-amber-700 mb-3">
                     Warnings ({results.warnings.length})
                   </h3>
                   <div className="max-h-48 overflow-y-auto space-y-2">

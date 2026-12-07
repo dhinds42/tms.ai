@@ -116,7 +116,7 @@ Return structured JSON.`,
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-50 to-purple-50 p-6">
         <div className="max-w-7xl mx-auto">
-          <h1 className="text-3xl font-bold mb-6">Predictive Analytics Dashboard</h1>
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight mb-6">Predictive Analytics Dashboard</h1>
           <div className="text-center py-20">
             <Brain className="w-16 h-16 text-purple-600 mx-auto mb-4 animate-pulse" />
             <p className="text-lg text-slate-600">AI analyzing your data...</p>
@@ -132,7 +132,7 @@ Return structured JSON.`,
         
         <div className="flex justify-between items-start">
           <div>
-            <h1 className="text-3xl font-bold bg-gradient-to-r from-slate-900 to-purple-900 bg-clip-text text-transparent">
+            <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 to-purple-900 bg-clip-text text-transparent">
               Predictive Analytics Dashboard
             </h1>
             <p className="text-slate-600 mt-2">AI-powered forecasts and strategic insights</p>

@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -131,7 +132,7 @@ export default function MemberManagement() {
           <form onSubmit={(e) => {
             e.preventDefault();
             inviteMutation.mutate(formData);
-          }} className="space-y-4">
+          }} className="p-4 space-y-4">
             
             <FormField label="Email Address" required>
               <Input type="email" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} required />
@@ -242,7 +243,7 @@ export default function MemberManagement() {
                   <div className="flex gap-3 mb-4">
                     <div className="relative flex-1">
                       <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-4 h-4" />
-                      <Input 
+                      <DebouncedSearchInput
                         placeholder="Search members..." 
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
@@ -320,10 +321,10 @@ export default function MemberManagement() {
                           <div className="flex gap-2">
                             {member.status === 'active' && (
                               <>
-                                <Button size="sm" variant="outline" onClick={() => handleLockMember(member)}>
+                                <Button aria-label="Lock" size="sm" variant="outline" onClick={() => handleLockMember(member)}>
                                   <Lock className="w-3 h-3" />
                                 </Button>
-                                <Button size="sm" variant="outline" className="text-red-600" onClick={() => handleOffboardMember(member)}>
+                                <Button aria-label="Log Out" size="sm" variant="outline" className="text-red-600" onClick={() => handleOffboardMember(member)}>
                                   <LogOut className="w-3 h-3" />
                                 </Button>
                               </>

@@ -1,3 +1,5 @@
+import FocusManagedDialog from '@/components/ui/FocusManagedDialog';
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -26,16 +28,16 @@ export default function AssignCarrierModal({ load, carriers, onClose, onAssign }
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+    <FocusManagedDialog title="Assign Carrier" onClose={onClose}><div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-hidden flex flex-col">
         <div className="border-b border-slate-200 p-6 flex items-center justify-between">
           <div>
-            <h2 className="text-2xl font-bold text-slate-900">Assign Carrier</h2>
+            <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900">Assign Carrier</h2>
             <p className="text-slate-600 mt-1">
               {load.load_number || `LOAD-${load.id.slice(0, 8)}`}
             </p>
           </div>
-          <button onClick={onClose} className="p-2 hover:bg-slate-100 rounded-lg">
+          <button aria-label="Close" onClick={onClose} className="p-2 hover:bg-slate-100 rounded-lg">
             <X className="w-5 h-5 text-slate-500" />
           </button>
         </div>
@@ -44,7 +46,7 @@ export default function AssignCarrierModal({ load, carriers, onClose, onAssign }
           {/* Search */}
           <div className="relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
-            <Input
+            <DebouncedSearchInput
               placeholder="Search carriers by name, MC, or DOT..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -116,6 +118,6 @@ export default function AssignCarrierModal({ load, carriers, onClose, onAssign }
           </Button>
         </div>
       </div>
-    </div>
+    </div></FocusManagedDialog>
   );
 }

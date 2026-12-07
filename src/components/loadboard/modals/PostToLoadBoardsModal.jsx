@@ -1,3 +1,4 @@
+import FocusManagedDialog from '@/components/ui/FocusManagedDialog';
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -34,11 +35,11 @@ export default function PostToLoadBoardsModal({ load, onClose, onPost }) {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+    <FocusManagedDialog title="Post To Load Boards" onClose={onClose}><div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full">
         <div className="border-b border-slate-200 p-6 flex items-center justify-between">
-          <h2 className="text-2xl font-bold text-slate-900">Post Load to Load Boards</h2>
-          <button onClick={onClose} className="p-2 hover:bg-slate-100 rounded-lg">
+          <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900">Post Load to Load Boards</h2>
+          <button aria-label="Close" onClick={onClose} className="p-2 hover:bg-slate-100 rounded-lg">
             <X className="w-5 h-5 text-slate-500" />
           </button>
         </div>
@@ -116,6 +117,6 @@ export default function PostToLoadBoardsModal({ load, onClose, onPost }) {
           </Button>
         </div>
       </div>
-    </div>
+    </div></FocusManagedDialog>
   );
 }

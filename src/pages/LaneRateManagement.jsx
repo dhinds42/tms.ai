@@ -86,7 +86,7 @@ export default function LaneRateManagement() {
             </p>
           </DialogHeader>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="p-4 space-y-6">
             
             {/* Base Rate Section */}
             <Card>
@@ -324,7 +324,7 @@ export default function LaneRateManagement() {
                             </div>
                           </div>
                           
-                          <Button 
+                          <Button aria-label="Edit"
                             variant="outline" 
                             size="sm" 
                             onClick={() => {

@@ -1,3 +1,4 @@
+import { canTransition } from '../../../../../shared/statusTransitions.ts';
 /**
  * Load - Before Update Hook
  * Enforce credit holds on dispatch/award + generate accruals on delivery
@@ -17,6 +18,9 @@ export default async function beforeUpdate({ id, data, existingData, user, base4
       return isolationCheck;
     }
     data = isolationCheck.data;
+    if (Object.prototype.hasOwnProperty.call(data, 'status') && data.status !== existingData.status && !canTransition(existingData.status, data.status)) {
+      return { ok: false, errors: [{ field: 'status', code: 'INVALID_STATUS_TRANSITION', message: 'Load status transition is not permitted' }] };
+    }
     // Check if status is changing to dispatched or assigned (SOFT_HOLD blocks here)
     if (data.status && ['dispatched', 'assigned'].includes(data.status) && existingData.status !== data.status) {
       if (existingData.customer_id) {

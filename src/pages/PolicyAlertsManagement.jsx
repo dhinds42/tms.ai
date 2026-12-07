@@ -1,3 +1,4 @@
+import LoadingSkeleton from '@/components/design-system/LoadingSkeleton';
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -123,14 +124,14 @@ export default function PolicyAlertsManagement() {
         <div className="p-6">
           <div className="flex justify-between items-start mb-6">
             <div>
-              <h2 className="text-2xl font-bold text-slate-900 capitalize">
+              <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900 capitalize">
                 {alert.alert_type.replace(/_/g, ' ')}
               </h2>
               <p className="text-sm text-slate-600">
                 {carrier?.company_name || alert.carrier_type} • {alert.time_window}
               </p>
             </div>
-            <Button variant="ghost" onClick={() => setSelectedAlert(null)}>
+            <Button aria-label="Cancel" variant="ghost" onClick={() => setSelectedAlert(null)}>
               <XCircle className="w-5 h-5" />
             </Button>
           </div>
@@ -313,7 +314,7 @@ export default function PolicyAlertsManagement() {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-slate-900 mb-2">Policy Alerts Management</h1>
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight text-slate-900 mb-2">Policy Alerts Management</h1>
           <p className="text-slate-600">KPI-driven alerts for carrier driver policy adjustments</p>
         </div>
 
@@ -437,9 +438,7 @@ export default function PolicyAlertsManagement() {
           </CardHeader>
           <CardContent>
             {isLoading ? (
-              <div className="text-center py-8">
-                <Loader2 className="w-8 h-8 animate-spin mx-auto text-slate-400" />
-              </div>
+              <LoadingSkeleton />
             ) : filteredAlerts.length === 0 ? (
               <div className="text-center py-12">
                 <CheckCircle className="w-12 h-12 text-green-600 mx-auto mb-3" />
@@ -462,7 +461,7 @@ export default function PolicyAlertsManagement() {
                             {getAlertIcon(alert.alert_type)}
                             <div className="flex-1">
                               <div className="flex items-center gap-2 mb-2">
-                                <h3 className="font-semibold text-slate-900 capitalize">
+                                <h3 className="text-lg font-semibold leading-snug text-slate-900 capitalize">
                                   {alert.alert_type.replace(/_/g, ' ')}
                                 </h3>
                                 <Badge className={getSeverityColor(alert.severity)}>

@@ -58,7 +58,7 @@ export default function ProspectCard({ prospect, onView, onStatusChange }) {
                 </Badge>
               )}
             </div>
-            <h3 className="text-lg font-bold text-slate-900 mb-1">
+            <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-1">
               {prospect.company_name || 'Unknown Company'}
             </h3>
             <p className="text-sm text-slate-600">

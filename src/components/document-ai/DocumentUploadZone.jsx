@@ -33,7 +33,7 @@ export default function DocumentUploadZone({ onUpload, processing }) {
           {processing ? (
             <div>
               <Loader2 className="w-16 h-16 text-purple-600 mx-auto mb-4 animate-spin" />
-              <h3 className="text-xl font-bold text-purple-900 mb-2">Processing Document...</h3>
+              <h3 className="text-lg font-semibold leading-snug text-purple-900 mb-2">Processing Document...</h3>
               <p className="text-sm text-purple-700">
                 AI is classifying and extracting data from your document
               </p>
@@ -41,7 +41,7 @@ export default function DocumentUploadZone({ onUpload, processing }) {
           ) : (
             <>
               <Upload className="w-16 h-16 text-purple-600 mx-auto mb-4" />
-              <h3 className="text-xl font-bold text-purple-900 mb-2">
+              <h3 className="text-lg font-semibold leading-snug text-purple-900 mb-2">
                 Upload Document for AI Processing
               </h3>
               <p className="text-sm text-purple-700 mb-4">

@@ -27,7 +27,7 @@ export default function FinancialInsights({ analysis }) {
         <CardContent className="p-8">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h2 className="text-2xl font-bold text-slate-900 mb-1">Financial Health Score</h2>
+              <h2 className="text-xl md:text-2xl font-semibold leading-tight tracking-tight text-slate-900 mb-1">Financial Health Score</h2>
               <p className="text-slate-600">AI-powered comprehensive business analysis</p>
             </div>
             <div className="text-center">

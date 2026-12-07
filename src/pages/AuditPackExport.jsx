@@ -202,7 +202,7 @@ export default function AuditPackExport() {
                     <div className="flex items-start justify-between mb-2">
                       <div>
                         <div className="flex items-center gap-2 mb-1">
-                          <h3 className="font-semibold text-slate-900">{pack.pack_number}</h3>
+                          <h3 className="text-lg font-semibold leading-snug text-slate-900">{pack.pack_number}</h3>
                           <Badge className={
                             pack.status === 'READY' ? 'bg-emerald-100 text-emerald-800' :
                             pack.status === 'GENERATING' ? 'bg-blue-100 text-blue-800' :

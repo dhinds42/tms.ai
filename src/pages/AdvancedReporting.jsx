@@ -116,7 +116,7 @@ export default function AdvancedReporting() {
         
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-slate-900">Advanced Reporting</h1>
+            <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight text-slate-900">Advanced Reporting</h1>
             <p className="text-slate-600 mt-1">Strategic insights for data-driven decisions</p>
           </div>
           <Button className="bg-indigo-600">

@@ -60,7 +60,7 @@ export default function TMSBSettings() {
           <div className="flex items-center gap-4">
             <Settings className="w-12 h-12" />
             <div>
-              <h1 className="text-4xl font-bold">Settings</h1>
+              <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight">Settings</h1>
               <p className="text-indigo-100 mt-1">Manage your profile and preferences</p>
             </div>
           </div>
@@ -74,7 +74,7 @@ export default function TMSBSettings() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="p-4 space-y-6">
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label>First Name</Label>

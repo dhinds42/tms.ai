@@ -1,3 +1,4 @@
+import { Table as VirtualizedTable, TableBody as VirtualizedTableBody } from '@/components/ui/table';
 import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -144,7 +145,7 @@ export default function GLReport({ loads, shippers, carriers, operatingMode }) {
         </CardHeader>
         <CardContent>
           <div className="overflow-x-auto">
-            <table className="w-full">
+            <VirtualizedTable className="w-full">
               <thead>
                 <tr className="border-b border-slate-200">
                   <th className="text-left p-3 font-semibold text-slate-900">Account</th>
@@ -154,7 +155,7 @@ export default function GLReport({ loads, shippers, carriers, operatingMode }) {
                   <th className="text-right p-3 font-semibold text-slate-900">Balance</th>
                 </tr>
               </thead>
-              <tbody>
+              <VirtualizedTableBody>
                 {glAccounts.map((gl, idx) => (
                   <tr key={idx} className="border-b border-slate-100 hover:bg-slate-50">
                     <td className="p-3 font-mono text-sm">{gl.account}</td>
@@ -170,8 +171,8 @@ export default function GLReport({ loads, shippers, carriers, operatingMode }) {
                     </td>
                   </tr>
                 ))}
-              </tbody>
-            </table>
+              </VirtualizedTableBody>
+            </VirtualizedTable>
           </div>
         </CardContent>
       </Card>

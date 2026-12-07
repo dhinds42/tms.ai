@@ -1,3 +1,4 @@
+import LoadingSkeleton from '@/components/design-system/LoadingSkeleton';
 import React from "react";
 import { Plus, Truck } from "lucide-react";
 import { EmptyState } from "@/components/design-system";
@@ -16,20 +17,13 @@ export default function LoadBoardGrid({
   operatingMode,
   shortcuts
 }) {
-  if (isLoading) {
-    return (
-      <div className="text-center py-12">
-        <div className="inline-block animate-spin rounded-full h-10 w-10 border-b-2 border-indigo-600"></div>
-        <p className="mt-3 text-sm" style={{ color: 'var(--text-primary)' }}>Loading loads...</p>
-      </div>
-    );
-  }
+  if (isLoading) return <LoadingSkeleton layout="card" />;
 
   if (loads.length === 0) {
     return (
       <EmptyState
         icon={Truck}
-        title="No loads found"
+        title={searchTerm || equipmentFilter !== 'all' ? 'No matching loads' : 'No loads yet'}
         description={searchTerm || equipmentFilter !== 'all'
           ? 'Try adjusting your filters'
           : 'Create your first load to get started'}
@@ -49,6 +43,7 @@ export default function LoadBoardGrid({
         <div className="flex items-center gap-2">
           <input
             type="checkbox"
+            aria-label="Select all visible loads"
             checked={selectedLoads.length === loads.length && loads.length > 0}
             onChange={onSelectAll}
             className="w-4 h-4 rounded border-slate-300"

@@ -413,7 +413,7 @@ export default function LoadManagementQA() {
           <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-2xl mb-4">
             <Truck className="w-10 h-10 text-white" />
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 bg-clip-text text-transparent">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 bg-clip-text text-transparent">
             Load Management QA Validation
           </h1>
           <p className="text-slate-600 mt-2 text-lg">
@@ -521,7 +521,7 @@ export default function LoadManagementQA() {
             <div className="space-y-4">
               
               <div className="p-4 bg-white rounded-lg border-2 border-emerald-500">
-                <h3 className="font-bold text-emerald-900 text-lg mb-2">✅ LOAD MANAGEMENT MODULE - FUNCTIONAL</h3>
+                <h3 className="text-lg font-semibold leading-snug text-emerald-900 mb-2">✅ LOAD MANAGEMENT MODULE - FUNCTIONAL</h3>
                 <p className="text-emerald-800 text-sm leading-relaxed">
                   The Load Management module is <strong>fully functional</strong> with all core workflows operational:
                 </p>
@@ -567,7 +567,7 @@ export default function LoadManagementQA() {
               </div>
 
               <div className="p-4 bg-white rounded-lg border-2 border-indigo-500">
-                <h3 className="font-bold text-indigo-900 mb-2">📋 QA Sign-Off Summary:</h3>
+                <h3 className="text-lg font-semibold leading-snug text-indigo-900 mb-2">📋 QA Sign-Off Summary:</h3>
                 <div className="grid md:grid-cols-3 gap-3 text-sm">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-5 h-5 text-emerald-600" />

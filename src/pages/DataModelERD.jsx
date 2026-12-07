@@ -424,7 +424,7 @@ export default function DataModelERD() {
           <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-2xl mb-4 shadow-lg shadow-indigo-500/30">
             <Database className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent mb-2">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent mb-2">
             TMS Data Model - Complete ERD
           </h1>
           <p className="text-slate-600 text-lg mb-4">
@@ -485,7 +485,7 @@ export default function DataModelERD() {
                   <div key={tIdx} className="border border-slate-200 rounded-xl p-5 hover:shadow-lg transition-shadow bg-gradient-to-br from-white to-slate-50">
                     <div className="flex items-start justify-between mb-4">
                       <div>
-                        <h3 className="font-mono font-bold text-lg text-indigo-700">
+                        <h3 className="text-lg font-semibold leading-snug font-mono text-indigo-700">
                           <Table className="w-5 h-5 inline mr-2" />
                           {table.name}
                         </h3>

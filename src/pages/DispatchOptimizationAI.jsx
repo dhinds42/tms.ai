@@ -192,7 +192,7 @@ Return optimized assignments with detailed reasoning.`,
                 <Brain className="w-6 h-6 text-white" />
               </div>
               <div>
-                <h1 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-slate-900 via-emerald-900 to-green-900 bg-clip-text text-transparent">
+                <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-emerald-900 to-green-900 bg-clip-text text-transparent">
                   Dispatch Optimization AI
                 </h1>
                 <p className="text-slate-500 text-sm">Auto-assign loads based on location, HOS & efficiency</p>
@@ -407,7 +407,7 @@ Return optimized assignments with detailed reasoning.`,
                                 <>
                                   <Tooltip>
                                     <TooltipTrigger asChild>
-                                      <Button 
+                                      <Button aria-label="Close"
                                         size="sm" 
                                         variant="ghost"
                                         className="h-8 w-8 p-0 text-red-500 hover:text-red-700 hover:bg-red-50"

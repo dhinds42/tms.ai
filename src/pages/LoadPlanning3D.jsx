@@ -111,7 +111,7 @@ export default function LoadPlanning3D() {
                   <Box className="w-8 h-8 text-white" />
                 </div>
                 <div>
-                  <h1 className="text-3xl md:text-4xl font-bold text-white tracking-tight">3D Load Planning</h1>
+                  <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight text-white">3D Load Planning</h1>
                   <p className="text-purple-200 text-base mt-1">Visual cube & weight optimization for maximum trailer utilization</p>
                 </div>
               </div>
@@ -360,7 +360,7 @@ export default function LoadPlanning3D() {
                         <div className="flex items-center gap-2">
                           {item.fragile && <Badge variant="outline" className="text-red-600 border-red-200">Fragile</Badge>}
                           {item.stackable && <Badge variant="outline" className="text-emerald-600 border-emerald-200">Stackable</Badge>}
-                          <Button variant="ghost" size="sm" onClick={() => removeItem(item.id)} className="text-red-500 hover:text-red-700">
+                          <Button aria-label="Delete" variant="ghost" size="sm" onClick={() => removeItem(item.id)} className="text-red-500 hover:text-red-700">
                             <Trash2 className="w-4 h-4" />
                           </Button>
                         </div>

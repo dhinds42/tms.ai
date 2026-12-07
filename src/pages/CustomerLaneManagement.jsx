@@ -97,7 +97,7 @@ export default function CustomerLaneManagement() {
             <DialogTitle>{lane ? 'Edit Lane' : 'Create New Lane'}</DialogTitle>
           </DialogHeader>
           
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="p-4 space-y-4">
             <div>
               <Label>Customer</Label>
               <Select value={formData.customer_id} onValueChange={(val) => setFormData({...formData, customer_id: val})}>
@@ -173,7 +173,7 @@ export default function CustomerLaneManagement() {
         
         <div className="flex justify-between items-center">
           <div>
-            <h1 className="text-3xl font-bold text-slate-900">Customer Lane Management</h1>
+            <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight text-slate-900">Customer Lane Management</h1>
             <p className="text-slate-600 mt-1">Manage customer shipping lanes and routes</p>
           </div>
           <Button onClick={() => setShowCreateModal(true)} className="bg-indigo-600 hover:bg-indigo-700">
@@ -192,7 +192,7 @@ export default function CustomerLaneManagement() {
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-2">
-                        <h3 className="font-semibold text-slate-900">
+                        <h3 className="text-lg font-semibold leading-snug text-slate-900">
                           {lane.origin_city}, {lane.origin_state} → {lane.dest_city}, {lane.dest_state}
                         </h3>
                         <Badge className="bg-indigo-600">{lane.transport_mode}</Badge>
@@ -207,10 +207,10 @@ export default function CustomerLaneManagement() {
                     </div>
                   </div>
                   <div className="flex gap-2">
-                    <Button variant="outline" size="sm" onClick={() => setEditingLane(lane)}>
+                    <Button aria-label="Edit" variant="outline" size="sm" onClick={() => setEditingLane(lane)}>
                       <Edit className="w-4 h-4" />
                     </Button>
-                    <Button variant="destructive" size="sm" onClick={() => {
+                    <Button aria-label="Delete" variant="destructive" size="sm" onClick={() => {
                       if (confirm('Deactivate this lane?')) {
                         deleteLaneMutation.mutate(lane.id);
                       }

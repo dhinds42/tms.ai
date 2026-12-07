@@ -80,7 +80,7 @@ export default function InvoiceCard({ load, shipper, onUpdateStatus, onEdit }) {
 
   return (
     <>
-      <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-300 bg-white overflow-hidden">
+      <Card className="border-0 shadow-xl hover:bg-gray-50 transition-colors hover:shadow-2xl transition-all duration-300 bg-white overflow-hidden">
         <div className={`h-2 ${isOverdue ? 'bg-gradient-to-r from-red-600 to-orange-600' : 'bg-gradient-to-r from-emerald-600 to-green-600'}`}></div>
         <CardContent className="p-6">
           
@@ -92,7 +92,7 @@ export default function InvoiceCard({ load, shipper, onUpdateStatus, onEdit }) {
                   <DollarSign className={`w-5 h-5 ${isOverdue ? 'text-red-600' : 'text-emerald-600'}`} />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-slate-900">
+                  <h3 className="text-lg font-semibold leading-snug text-slate-900">
                     {load.invoice_number || 'No Invoice #'}
                   </h3>
                   <p className="text-sm text-slate-600">
@@ -115,7 +115,7 @@ export default function InvoiceCard({ load, shipper, onUpdateStatus, onEdit }) {
             
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="sm">
+                <Button aria-label="Edit" variant="outline" size="sm">
                   <Edit className="w-4 h-4" />
                 </Button>
               </DropdownMenuTrigger>

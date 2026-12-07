@@ -64,7 +64,7 @@ Forecast next 4 weeks of capacity needs by lane and identify shortages.`,
       <div className="max-w-7xl mx-auto space-y-6">
         
         <div className="text-center mb-8">
-          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent">
+          <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent">
             Capacity Planning & Forecasting
           </h1>
           <p className="text-slate-600 mt-2">Predict capacity needs and prevent shortages</p>

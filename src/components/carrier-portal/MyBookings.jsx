@@ -15,7 +15,7 @@ export default function MyBookings({ loads }) {
     return (
       <div className="text-center py-12">
         <Clock className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-        <h3 className="text-lg font-semibold text-slate-900 mb-2">No Active Bookings</h3>
+        <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">No Active Bookings</h3>
         <p className="text-slate-600">Book your first load to get started</p>
       </div>
     );
@@ -28,7 +28,7 @@ export default function MyBookings({ loads }) {
           
           <div className="flex items-start justify-between mb-4">
             <div>
-              <h3 className="font-bold text-slate-900 text-lg">
+              <h3 className="text-lg font-semibold leading-snug text-slate-900">
                 {load.load_number || `Load #${load.id.slice(0, 8)}`}
               </h3>
               <Badge variant="outline" className={`${statusColors[load.status]} border mt-2 capitalize`}>

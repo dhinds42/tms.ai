@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
@@ -71,7 +72,7 @@ export default function AppointmentBooking() {
                   <CalendarDays className="w-8 h-8 text-white" />
                 </div>
                 <div>
-                  <h1 className="text-3xl md:text-4xl font-bold text-white tracking-tight">Appointment Booking</h1>
+                  <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight text-white">Appointment Booking</h1>
                   <p className="text-cyan-200 text-base mt-1">Schedule pickup & delivery appointments from one unified interface</p>
                 </div>
               </div>
@@ -90,7 +91,7 @@ export default function AppointmentBooking() {
             <div className="flex flex-col md:flex-row gap-3">
               <div className="flex-1 relative">
                 <Search className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
-                <Input
+                <DebouncedSearchInput
                   placeholder="Search loads by number, origin, or destination..."
                   className="pl-12 h-12 text-base border-0 shadow-lg rounded-xl"
                 />
@@ -196,7 +197,7 @@ export default function AppointmentBooking() {
               <Card className="border-0 shadow-md bg-white">
                 <CardContent className="p-8 text-center">
                   <Package className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-                  <h3 className="text-lg font-semibold text-slate-900 mb-2">No Opendock Loads</h3>
+                  <h3 className="text-lg font-semibold leading-snug text-slate-900 mb-2">No Opendock Loads</h3>
                   <p className="text-sm text-slate-600">Accept loads from the Opendock Load Board</p>
                 </CardContent>
               </Card>

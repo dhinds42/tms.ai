@@ -86,7 +86,7 @@ function SearchCard({ search, onDelete }) {
       <div className="flex items-start justify-between">
         <div className="flex-1">
           <div className="flex items-center gap-2 mb-2">
-            <h3 className="font-semibold text-slate-900">{search.search_name}</h3>
+            <h3 className="text-lg font-semibold leading-snug text-slate-900">{search.search_name}</h3>
             <Badge variant="outline">{search.entity_type}</Badge>
             {search.is_shared && (
               <Badge className="bg-blue-100 text-blue-700">Shared</Badge>
@@ -103,10 +103,10 @@ function SearchCard({ search, onDelete }) {
           </div>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline" size="sm">
+          <Button aria-label="Play" variant="outline" size="sm">
             <Play className="w-4 h-4" />
           </Button>
-          <Button variant="outline" size="sm" onClick={onDelete}>
+          <Button aria-label="Delete" variant="outline" size="sm" onClick={onDelete}>
             <Trash2 className="w-4 h-4 text-red-600" />
           </Button>
         </div>

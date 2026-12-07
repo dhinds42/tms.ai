@@ -1,3 +1,4 @@
+import { Table as VirtualizedTable, TableBody as VirtualizedTableBody } from '@/components/ui/table';
 import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -102,7 +103,7 @@ export default function APIDocumentation() {
             <CardContent className="space-y-4">
               {apiEndpoints.map(category => (
                 <div key={category.category}>
-                  <h3 className="font-semibold text-sm text-slate-700 mb-2">
+                  <h3 className="text-lg font-semibold leading-snug text-slate-700 mb-2">
                     {category.category}
                   </h3>
                   <div className="space-y-1">
@@ -171,18 +172,18 @@ export default function APIDocumentation() {
 
                     <TabsContent value="description" className="space-y-4">
                       <div>
-                        <h3 className="font-semibold mb-2">Authentication</h3>
+                        <h3 className="text-lg font-semibold leading-snug mb-2">Authentication</h3>
                         <p className="text-sm text-slate-600">{selectedEndpoint.auth}</p>
                       </div>
                       <div>
-                        <h3 className="font-semibold mb-2">Description</h3>
+                        <h3 className="text-lg font-semibold leading-snug mb-2">Description</h3>
                         <p className="text-sm text-slate-600">{selectedEndpoint.description}</p>
                       </div>
                     </TabsContent>
 
                     <TabsContent value="parameters">
                       {selectedEndpoint.params ? (
-                        <table className="w-full text-sm">
+                        <VirtualizedTable className="w-full text-sm">
                           <thead>
                             <tr className="border-b">
                               <th className="text-left py-2">Name</th>
@@ -191,7 +192,7 @@ export default function APIDocumentation() {
                               <th className="text-left py-2">Description</th>
                             </tr>
                           </thead>
-                          <tbody>
+                          <VirtualizedTableBody>
                             {selectedEndpoint.params.map((param, idx) => (
                               <tr key={idx} className="border-b">
                                 <td className="py-2 font-mono">{param.name}</td>
@@ -208,8 +209,8 @@ export default function APIDocumentation() {
                                 <td className="py-2 text-slate-600">{param.description}</td>
                               </tr>
                             ))}
-                          </tbody>
-                        </table>
+                          </VirtualizedTableBody>
+                        </VirtualizedTable>
                       ) : (
                         <p className="text-slate-500">No parameters</p>
                       )}
@@ -219,8 +220,8 @@ export default function APIDocumentation() {
                       {selectedEndpoint.body ? (
                         <div>
                           <div className="flex items-center justify-between mb-2">
-                            <h3 className="font-semibold">Request Body</h3>
-                            <Button
+                            <h3 className="text-lg font-semibold leading-snug">Request Body</h3>
+                            <Button aria-label="Copy"
                               size="sm"
                               variant="ghost"
                               onClick={() => copyCode(JSON.stringify(selectedEndpoint.body, null, 2))}
@@ -239,8 +240,8 @@ export default function APIDocumentation() {
 
                     <TabsContent value="response">
                       <div className="flex items-center justify-between mb-2">
-                        <h3 className="font-semibold">Response (200 OK)</h3>
-                        <Button
+                        <h3 className="text-lg font-semibold leading-snug">Response (200 OK)</h3>
+                        <Button aria-label="Copy"
                           size="sm"
                           variant="ghost"
                           onClick={() => copyCode(JSON.stringify(selectedEndpoint.response, null, 2))}

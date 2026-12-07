@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { toLoadCreatePayload } from "@/components/utils/loadFieldMapper";
@@ -395,7 +396,7 @@ export default function QuoteManagement() {
               <CardContent className="p-2.5">
                 <div className="relative">
                   <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 transform -translate-y-1/2 text-slate-400" />
-                  <Input
+                  <DebouncedSearchInput
                     placeholder="Search quotes..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
@@ -521,7 +522,7 @@ export default function QuoteManagement() {
                     <CardContent className="p-3">
                       <div className="flex items-start justify-between mb-2">
                         <div className="flex items-center gap-2">
-                          <h3 className="text-sm font-bold text-slate-900">{quote.quote_number || `Q-${quote.id.slice(0, 6)}`}</h3>
+                          <h3 className="text-lg font-semibold leading-snug text-slate-900">{quote.quote_number || `Q-${quote.id.slice(0, 6)}`}</h3>
                           <Badge className={`text-xs px-1.5 py-0 h-5 ${
                             quote.status === 'pending' ? 'bg-blue-100 text-blue-700' :
                             quote.status === 'accepted' ? 'bg-emerald-100 text-emerald-700' :

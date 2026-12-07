@@ -178,7 +178,7 @@ export default function CreateInvoiceModal({ invoice, loads, shippers, onSave, o
           {/* Load Details Preview */}
           {selectedLoad && (
             <div className="p-4 bg-gradient-to-r from-emerald-50 to-green-50 rounded-xl border border-emerald-200">
-              <h3 className="font-semibold text-emerald-900 mb-3">Load Details</h3>
+              <h3 className="text-lg font-semibold leading-snug text-emerald-900 mb-3">Load Details</h3>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <p className="text-xs text-emerald-700 font-medium">Customer</p>

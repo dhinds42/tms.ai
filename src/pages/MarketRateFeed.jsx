@@ -184,7 +184,7 @@ Base analysis on real-world freight market dynamics, fuel costs, capacity, and s
                   <DollarSign className="w-8 h-8 text-white" />
                 </div>
                 <div>
-                  <h1 className="text-3xl md:text-4xl font-bold text-white tracking-tight">Market Rate Feed</h1>
+                  <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight text-white">Market Rate Feed</h1>
                   <p className="text-emerald-200 text-base mt-1">Real-time spot & contract rate intelligence</p>
                 </div>
               </div>
@@ -498,7 +498,7 @@ Base analysis on real-world freight market dynamics, fuel costs, capacity, and s
               <div className="w-16 h-16 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-4">
                 <DollarSign className="w-8 h-8 text-emerald-400" />
               </div>
-              <h3 className="text-lg font-semibold text-slate-700 mb-2">Get Market Rates</h3>
+              <h3 className="text-lg font-semibold leading-snug text-slate-700 mb-2">Get Market Rates</h3>
               <p className="text-sm text-slate-500">Enter origin, destination, and equipment type above</p>
             </CardContent>
           </Card>

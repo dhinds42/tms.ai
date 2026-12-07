@@ -1,3 +1,4 @@
+import DebouncedSearchInput from '@/components/ui/DebouncedSearchInput';
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -67,12 +68,12 @@ Provide carrier recommendations with:
       <CardContent className="space-y-4">
         
         <div className="space-y-3">
-          <Input
+          <DebouncedSearchInput
             placeholder="Origin city, state"
             value={searchParams.origin}
             onChange={(e) => setSearchParams({...searchParams, origin: e.target.value})}
           />
-          <Input
+          <DebouncedSearchInput
             placeholder="Destination city, state"
             value={searchParams.destination}
             onChange={(e) => setSearchParams({...searchParams, destination: e.target.value})}

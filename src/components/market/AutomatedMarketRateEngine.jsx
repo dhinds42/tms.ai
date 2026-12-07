@@ -1,3 +1,4 @@
+import LoadingSkeleton from '@/components/design-system/LoadingSkeleton';
 import React, { useEffect, useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -43,12 +44,7 @@ export default function AutomatedMarketRateEngine({ origin, destination, equipme
   
   if (loading) {
     return (
-      <Card className="border-indigo-200 bg-indigo-50">
-        <CardContent className="p-6 text-center">
-          <RefreshCw className="w-8 h-8 text-indigo-600 mx-auto mb-2 animate-spin" />
-          <p className="text-sm text-slate-600">Analyzing market rates...</p>
-        </CardContent>
-      </Card>
+      <LoadingSkeleton />
     );
   }
   
