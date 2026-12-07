@@ -1,0 +1,15 @@
+{
+  "baseline_review_tests": 347,
+  "passed_suites": 50,
+  "passed_tests": 408,
+  "new_cases": 61,
+  "failed_tests": 0,
+  "strict_typescript": "passed: tsconfig.enterprise.json",
+  "vite_build": "passed",
+  "legacy_excluded_suite_patterns": 33,
+  "live_deployment": false,
+  "live_fmcsa_provider": false,
+  "entity_schema_applied": false,
+  "all_existing_AI_calls_metered": false,
+  "browser_interaction_acceptance": "not run"
+}
