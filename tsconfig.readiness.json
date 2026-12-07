@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.enterprise.json",
+  "include": [
+    "docs/enterprise/base44-sdk.d.ts",
+    "docs/readiness/base44-runtime.d.ts",
+    "base44/functions/api/testRLS/entry.ts",
+    "base44/shared/security/rlsVerification.ts",
+    "base44/shared/security/webhookSignatures.ts",
+    "base44/functions/__tests__/readinessSecurity.test/entry.ts",
+    "src/components/settings/ServerIntegrationNotice.tsx",
+    "base44/functions/__tests__/dependencyCompatibility.test/entry.ts"
+  ]
+}

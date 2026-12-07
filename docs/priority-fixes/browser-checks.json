@@ -1,1 +1,15 @@
-{"passed":false,"status":"blocked","reason":"Playwright is installed but the Chromium launcher points to a missing /usr/lib/chromium/chromium binary; browser interaction acceptance was not completed."}
+{
+  "environment": "local isolated Chromium harness; synthetic data; no Base44 login",
+  "checks": [
+    "Radix forward focus trap",
+    "Radix reverse focus trap",
+    "Escape dismissal and trigger focus restoration",
+    "Debounced input updates draft immediately and commits delayed value",
+    "Error boundary catches render failure and retries same page",
+    "Skip link focuses main landmark",
+    "Explicit rejection callback, blank-reason rejection and HOS approval block",
+    "1000-row virtualization, final-row scrolling, complete keyboard mode and print expansion",
+    "390px mobile-viewport modal dismissal"
+  ],
+  "passed": true
+}

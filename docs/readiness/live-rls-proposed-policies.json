@@ -1,0 +1,252 @@
+[
+  {
+    "entity_name": "Load",
+    "proposed_rls": {
+      "read": {
+        "$or": [
+          {
+            "user_condition": {
+              "role": "admin"
+            }
+          },
+          {
+            "$and": [
+              {
+                "data.org_id": "{{user.data.org_id}}"
+              },
+              {
+                "data.org_id": {
+                  "$ne": null
+                }
+              },
+              {
+                "data.org_id": {
+                  "$ne": ""
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "create": {
+        "$or": [
+          {
+            "user_condition": {
+              "role": "admin"
+            }
+          },
+          {
+            "$and": [
+              {
+                "data.org_id": "{{user.data.org_id}}"
+              },
+              {
+                "data.org_id": {
+                  "$ne": null
+                }
+              },
+              {
+                "data.org_id": {
+                  "$ne": ""
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "update": {
+        "$or": [
+          {
+            "user_condition": {
+              "role": "admin"
+            }
+          },
+          {
+            "$and": [
+              {
+                "data.org_id": "{{user.data.org_id}}"
+              },
+              {
+                "data.org_id": {
+                  "$ne": null
+                }
+              },
+              {
+                "data.org_id": {
+                  "$ne": ""
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "delete": {
+        "$or": [
+          {
+            "user_condition": {
+              "role": "admin"
+            }
+          },
+          {
+            "$and": [
+              {
+                "data.org_id": "{{user.data.org_id}}"
+              },
+              {
+                "data.org_id": {
+                  "$ne": null
+                }
+              },
+              {
+                "data.org_id": {
+                  "$ne": ""
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "entity_name": "Document",
+    "proposed_rls": {
+      "read": {
+        "$or": [
+          {
+            "user_condition": {
+              "role": "admin"
+            }
+          },
+          {
+            "$and": [
+              {
+                "data.org_id": "{{user.data.org_id}}"
+              },
+              {
+                "data.org_id": {
+                  "$ne": null
+                }
+              },
+              {
+                "data.org_id": {
+                  "$ne": ""
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "create": {
+        "$or": [
+          {
+            "user_condition": {
+              "role": "admin"
+            }
+          },
+          {
+            "$and": [
+              {
+                "data.org_id": "{{user.data.org_id}}"
+              },
+              {
+                "data.org_id": {
+                  "$ne": null
+                }
+              },
+              {
+                "data.org_id": {
+                  "$ne": ""
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "update": {
+        "$or": [
+          {
+            "user_condition": {
+              "role": "admin"
+            }
+          },
+          {
+            "$and": [
+              {
+                "data.org_id": "{{user.data.org_id}}"
+              },
+              {
+                "data.org_id": {
+                  "$ne": null
+                }
+              },
+              {
+                "data.org_id": {
+                  "$ne": ""
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "delete": {
+        "$or": [
+          {
+            "user_condition": {
+              "role": "admin"
+            }
+          },
+          {
+            "$and": [
+              {
+                "data.org_id": "{{user.data.org_id}}"
+              },
+              {
+                "data.org_id": {
+                  "$ne": null
+                }
+              },
+              {
+                "data.org_id": {
+                  "$ne": ""
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "entity_name": "Membership",
+    "proposed_rls": {
+      "read": {
+        "$or": [
+          {
+            "user_condition": {
+              "role": "admin"
+            }
+          },
+          {
+            "data.user_id": "{{user.id}}"
+          }
+        ]
+      },
+      "create": {
+        "user_condition": {
+          "role": "admin"
+        }
+      },
+      "update": {
+        "user_condition": {
+          "role": "admin"
+        }
+      },
+      "delete": {
+        "user_condition": {
+          "role": "admin"
+        }
+      }
+    }
+  }
+]

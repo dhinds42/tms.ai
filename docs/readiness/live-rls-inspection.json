@@ -1,0 +1,36 @@
+{
+  "app_id": "690ad9e79a3ab2ecec0ce973",
+  "framework": "vite_spa",
+  "backend": "Base44 entities",
+  "branches": [
+    "main"
+  ],
+  "inspection": "read-only platform schema inspection",
+  "checks": [
+    {
+      "name": "load_public_read_policy",
+      "status": "FAIL",
+      "detail": "Non-null tracking token is a whole-record read grant, without matching the presented token"
+    },
+    {
+      "name": "membership_write_policy",
+      "status": "FAIL",
+      "detail": "Membership has no explicit RLS policy"
+    },
+    {
+      "name": "document_owner_bypass",
+      "status": "FAIL",
+      "detail": "Creator-based access can bypass organization matching"
+    },
+    {
+      "name": "signed_tenant_runtime_tests",
+      "status": "BLOCKED",
+      "detail": "Two regular tenant sessions and synthetic fixtures are not provisioned"
+    },
+    {
+      "name": "document_creation_inheritance",
+      "status": "BLOCKED",
+      "detail": "No real creation/readback test performed; a source hook is not proof of a registered trigger"
+    }
+  ]
+}

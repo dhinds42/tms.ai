@@ -1,0 +1,56 @@
+{
+  "baseline_commit": "3034d72ba29f34c229d0cf279b956b84620323ee",
+  "audit_before": {
+    "info": 0,
+    "low": 1,
+    "moderate": 28,
+    "high": 22,
+    "critical": 2,
+    "total": 53
+  },
+  "audit_after": {
+    "info": 0,
+    "low": 0,
+    "moderate": 23,
+    "high": 0,
+    "critical": 0,
+    "total": 23
+  },
+  "update_test_checkpoints": {
+    "cross-spawn": {
+      "passed": 430,
+      "failed": 0
+    },
+    "jspdf": {
+      "passed": 430,
+      "failed": 0
+    },
+    "compatible": {
+      "passed": 430,
+      "failed": 0
+    },
+    "zod": {
+      "passed": 430,
+      "failed": 0
+    },
+    "ws": {
+      "passed": 430,
+      "failed": 0
+    }
+  },
+  "passed_suites": 54,
+  "passed_tests": 455,
+  "failed_tests": 0,
+  "strict_types": [
+    "readiness",
+    "priority-fixes",
+    "enterprise"
+  ],
+  "browser_harness": "passed - isolated desktop and 390px viewport",
+  "live_RLS_policy_inspection": "FAIL",
+  "signed_tenant_acceptance": "BLOCKED",
+  "main_merged": false,
+  "production_released": false,
+  "provider_receivers_enabled": false,
+  "new_readiness_test_cases": 25
+}

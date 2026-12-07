@@ -1,3 +1,4 @@
+import ServerIntegrationNotice from '@/components/settings/ServerIntegrationNotice';
 import React, { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
@@ -11,94 +12,15 @@ import UserManagementTab from "../components/settings/UserManagementTab";
 import { PageHeader, StandardTabs, FormField, ActionButton } from "@/components/design-system";
 
 // Inline credential manager to avoid import issues
-const CREDENTIAL_KEYS = {
-  BROKER: {
-    DAT_123_API_KEY: 'broker_123loadboard_api_key',
-    DAT_API_KEY: 'broker_dat_api_key',
-    DAT_USERNAME: 'broker_dat_username',
-    DAT_PASSWORD: 'broker_dat_password',
-    TRUCKSTOP_API_KEY: 'broker_truckstop_api_key',
-    TRUCKSTOP_USERNAME: 'broker_truckstop_username',
-    TRUCKSTOP_PASSWORD: 'broker_truckstop_password',
-    TRUCKER_TOOLS_API_KEY: 'broker_truckertools_api_key',
-    HIGHWAY_API_KEY: 'broker_highway_api_key',
-    MYCARRIERPORTAL_API_KEY: 'broker_mycarrierportal_api_key',
-    RMIS_API_KEY: 'broker_rmis_api_key',
-    CARRIER411_API_KEY: 'broker_carrier411_api_key',
-    SONAR_API_KEY: 'broker_sonar_api_key',
-    FEDEX_API_KEY: 'broker_fedex_api_key',
-    FEDEX_ACCOUNT: 'broker_fedex_account',
-    AVERITT_API_KEY: 'broker_averitt_api_key',
-    FREIGHTOS_API_KEY: 'broker_freightos_api_key',
-  },
-  CARRIER: {
-    BREAKTHROUGH_FUEL_API_KEY: 'carrier_breakthrough_fuel_api_key',
-    BREAKTHROUGH_FUEL_ACCOUNT: 'carrier_breakthrough_fuel_account',
-    KEEPTRUCKIN_API_KEY: 'carrier_keeptruckin_api_key',
-    SAMSARA_API_KEY: 'carrier_samsara_api_key',
-    GEOTAB_API_KEY: 'carrier_geotab_api_key',
-    BRANCH_API_KEY: 'carrier_branch_api_key',
-    FLEETIO_API_KEY: 'carrier_fleetio_api_key',
-  },
-  SHARED: {
-    EPAY_API_KEY: 'shared_epay_api_key',
-    EPAY_COMPANY_ID: 'shared_epay_company_id',
-    ROADSYNC_API_KEY: 'shared_roadsync_api_key',
-    TRIUMPH_API_KEY: 'shared_triumph_api_key',
-    QUICKBOOKS_API_KEY: 'shared_quickbooks_api_key',
-    XERO_API_KEY: 'shared_xero_api_key',
-    PROJECT44_API_KEY: 'shared_project44_api_key',
-    FOURKITES_API_KEY: 'shared_fourkites_api_key',
-    MACROPOINT_API_KEY: 'shared_macropoint_api_key',
-    MACROPOINT_USERNAME: 'shared_macropoint_username',
-    MACROPOINT_PASSWORD: 'shared_macropoint_password',
-    TRANSPOREON_API_KEY: 'shared_transporeon_api_key',
-    USPS_CLIENT_ID: 'shared_usps_client_id',
-    USPS_CLIENT_SECRET: 'shared_usps_client_secret',
-    GOOGLE_MAPS_API_KEY: 'shared_google_maps_api_key',
-    DOCUSIGN_API_KEY: 'shared_docusign_api_key',
-  },
-};
 
-const encryptValue = (value) => {
-  if (!value) return '';
-  let encKey = localStorage.getItem('_enc_key');
-  if (!encKey) {
-    encKey = Math.random().toString(36).substring(2) + Date.now().toString(36);
-    localStorage.setItem('_enc_key', encKey);
-  }
-  let encrypted = '';
-  for (let i = 0; i < value.length; i++) {
-    encrypted += String.fromCharCode(value.charCodeAt(i) ^ encKey.charCodeAt(i % encKey.length));
-  }
-  return btoa(encrypted);
-};
 
-const decryptValue = (encrypted) => {
-  if (!encrypted) return '';
-  try {
-    const encKey = localStorage.getItem('_enc_key');
-    if (!encKey) return '';
-    const decoded = atob(encrypted);
-    let decrypted = '';
-    for (let i = 0; i < decoded.length; i++) {
-      decrypted += String.fromCharCode(decoded.charCodeAt(i) ^ encKey.charCodeAt(i % encKey.length));
-    }
-    return decrypted;
-  } catch {
-    return '';
-  }
-};
 
-const setCredential = (key, value) => {
-  const encrypted = encryptValue(value);
-  localStorage.setItem(key, encrypted);
-};
 
-const getCredential = (key) => {
-  const encrypted = localStorage.getItem(key);
-  return decryptValue(encrypted) || null;
-};
+
+
+
+
+
 
 export default function Settings() {
   const [activeTab, setActiveTab] = useState("users");
@@ -161,161 +83,27 @@ export default function Settings() {
   const [uspsClientSecret, setUspsClientSecret] = useState('');
 
   // Load credentials on mount
-  useEffect(() => {
-    // Shared credentials
-    setEpayKey(getCredential(CREDENTIAL_KEYS.SHARED.EPAY_API_KEY) || '');
-    setEpayCompanyId(getCredential(CREDENTIAL_KEYS.SHARED.EPAY_COMPANY_ID) || '');
-    setRoadsyncKey(getCredential(CREDENTIAL_KEYS.SHARED.ROADSYNC_API_KEY) || '');
-    setTriumphKey(getCredential(CREDENTIAL_KEYS.SHARED.TRIUMPH_API_KEY) || '');
-    setQuickbooksKey(getCredential(CREDENTIAL_KEYS.SHARED.QUICKBOOKS_API_KEY) || '');
-    setProject44Key(getCredential(CREDENTIAL_KEYS.SHARED.PROJECT44_API_KEY) || '');
-    setFourkitesKey(getCredential(CREDENTIAL_KEYS.SHARED.FOURKITES_API_KEY) || '');
-    setMacropointKey(getCredential(CREDENTIAL_KEYS.SHARED.MACROPOINT_API_KEY) || '');
-    setMacropointUsername(getCredential(CREDENTIAL_KEYS.SHARED.MACROPOINT_USERNAME) || '');
-    setMacropointPassword(getCredential(CREDENTIAL_KEYS.SHARED.MACROPOINT_PASSWORD) || '');
-    setTransporeonKey(getCredential(CREDENTIAL_KEYS.SHARED.TRANSPOREON_API_KEY) || '');
-    setUspsClientId(getCredential(CREDENTIAL_KEYS.SHARED.USPS_CLIENT_ID) || '');
-    setUspsClientSecret(getCredential(CREDENTIAL_KEYS.SHARED.USPS_CLIENT_SECRET) || '');
 
-    // Broker-only credentials
-    if (operatingMode === 'broker') {
-      setDat123Key(getCredential(CREDENTIAL_KEYS.BROKER.DAT_123_API_KEY) || '');
-      setDatKey(getCredential(CREDENTIAL_KEYS.BROKER.DAT_API_KEY) || '');
-      setDatUsername(getCredential(CREDENTIAL_KEYS.BROKER.DAT_USERNAME) || '');
-      setDatPassword(getCredential(CREDENTIAL_KEYS.BROKER.DAT_PASSWORD) || '');
-      setTruckstopKey(getCredential(CREDENTIAL_KEYS.BROKER.TRUCKSTOP_API_KEY) || '');
-      setTruckstopUsername(getCredential(CREDENTIAL_KEYS.BROKER.TRUCKSTOP_USERNAME) || '');
-      setTruckstopPassword(getCredential(CREDENTIAL_KEYS.BROKER.TRUCKSTOP_PASSWORD) || '');
-      setTruckerToolsKey(getCredential(CREDENTIAL_KEYS.BROKER.TRUCKER_TOOLS_API_KEY) || '');
-      setHighwayKey(getCredential(CREDENTIAL_KEYS.BROKER.HIGHWAY_API_KEY) || '');
-      setMycarrierKey(getCredential(CREDENTIAL_KEYS.BROKER.MYCARRIERPORTAL_API_KEY) || '');
-      setRmisKey(getCredential(CREDENTIAL_KEYS.BROKER.RMIS_API_KEY) || '');
-      setSonarKey(getCredential(CREDENTIAL_KEYS.BROKER.SONAR_API_KEY) || '');
-      setFedexKey(getCredential(CREDENTIAL_KEYS.BROKER.FEDEX_API_KEY) || '');
-      setFedexAccount(getCredential(CREDENTIAL_KEYS.BROKER.FEDEX_ACCOUNT) || '');
-      setAverittKey(getCredential(CREDENTIAL_KEYS.BROKER.AVERITT_API_KEY) || '');
-      setFreightosKey(getCredential(CREDENTIAL_KEYS.BROKER.FREIGHTOS_API_KEY) || '');
-    }
 
-    // Carrier-only credentials
-    if (operatingMode === 'carrier') {
-      setBreakthroughKey(getCredential(CREDENTIAL_KEYS.CARRIER.BREAKTHROUGH_FUEL_API_KEY) || '');
-      setBreakthroughAccount(getCredential(CREDENTIAL_KEYS.CARRIER.BREAKTHROUGH_FUEL_ACCOUNT) || '');
-      setKeeptruckinKey(getCredential(CREDENTIAL_KEYS.CARRIER.KEEPTRUCKIN_API_KEY) || '');
-    }
-  }, [operatingMode]);
 
-  const handleSavePayments = () => {
-    try {
-      setCredential(CREDENTIAL_KEYS.SHARED.EPAY_API_KEY, epayKey);
-      setCredential(CREDENTIAL_KEYS.SHARED.EPAY_COMPANY_ID, epayCompanyId);
-      setCredential(CREDENTIAL_KEYS.SHARED.ROADSYNC_API_KEY, roadsyncKey);
-      setCredential(CREDENTIAL_KEYS.SHARED.TRIUMPH_API_KEY, triumphKey);
-      alert('✅ Payment integration settings saved securely!');
-    } catch (error) {
-      alert(`❌ Error saving payment settings: ${error.message}`);
-    }
-  };
 
-  const handleSaveAccounting = () => {
-    try {
-      setCredential(CREDENTIAL_KEYS.SHARED.QUICKBOOKS_API_KEY, quickbooksKey);
-      alert('✅ Accounting integration settings saved securely!');
-    } catch (error) {
-      alert(`❌ Error saving accounting settings: ${error.message}`);
-    }
-  };
 
-  const handleSaveFuel = () => {
-    try {
-      setCredential(CREDENTIAL_KEYS.CARRIER.BREAKTHROUGH_FUEL_API_KEY, breakthroughKey);
-      setCredential(CREDENTIAL_KEYS.CARRIER.BREAKTHROUGH_FUEL_ACCOUNT, breakthroughAccount);
-      setCredential(CREDENTIAL_KEYS.CARRIER.KEEPTRUCKIN_API_KEY, keeptruckinKey);
-      alert('✅ Fuel & ELD integration settings saved securely!');
-    } catch (error) {
-      alert(`❌ Error saving fuel & ELD settings: ${error.message}`);
-    }
-  };
 
-  const handleSaveCompliance = () => {
-    try {
-      setCredential(CREDENTIAL_KEYS.BROKER.HIGHWAY_API_KEY, highwayKey);
-      setCredential(CREDENTIAL_KEYS.BROKER.MYCARRIERPORTAL_API_KEY, mycarrierKey);
-      setCredential(CREDENTIAL_KEYS.BROKER.RMIS_API_KEY, rmisKey);
-      alert('✅ Compliance integration settings saved securely!');
-    } catch (error) {
-      alert(`❌ Error saving compliance settings: ${error.message}`);
-    }
-  };
 
-  const handleSaveLoadboards = () => {
-    try {
-      setCredential(CREDENTIAL_KEYS.BROKER.DAT_123_API_KEY, dat123Key);
-      setCredential(CREDENTIAL_KEYS.BROKER.DAT_API_KEY, datKey);
-      setCredential(CREDENTIAL_KEYS.BROKER.DAT_USERNAME, datUsername);
-      setCredential(CREDENTIAL_KEYS.BROKER.DAT_PASSWORD, datPassword);
-      setCredential(CREDENTIAL_KEYS.BROKER.TRUCKER_TOOLS_API_KEY, truckerToolsKey);
-      setCredential(CREDENTIAL_KEYS.BROKER.TRUCKSTOP_API_KEY, truckstopKey);
-      setCredential(CREDENTIAL_KEYS.BROKER.TRUCKSTOP_USERNAME, truckstopUsername);
-      setCredential(CREDENTIAL_KEYS.BROKER.TRUCKSTOP_PASSWORD, truckstopPassword);
-      alert('✅ Loadboard integration settings saved securely!');
-    } catch (error) {
-      alert(`❌ Error saving loadboard settings: ${error.message}`);
-    }
-  };
 
-  const handleSaveLTL = () => {
-    try {
-      setCredential(CREDENTIAL_KEYS.BROKER.FEDEX_API_KEY, fedexKey);
-      setCredential(CREDENTIAL_KEYS.BROKER.FEDEX_ACCOUNT, fedexAccount);
-      setCredential(CREDENTIAL_KEYS.BROKER.AVERITT_API_KEY, averittKey);
-      alert('✅ LTL Rating integration settings saved securely!');
-    } catch (error) {
-      alert(`❌ Error saving LTL rating settings: ${error.message}`);
-    }
-  };
 
-  const handleSaveRateIntel = () => {
-    try {
-      setCredential(CREDENTIAL_KEYS.BROKER.SONAR_API_KEY, sonarKey);
-      alert('✅ Rate Intelligence integration settings saved securely!');
-    } catch (error) {
-      alert(`❌ Error saving rate intelligence settings: ${error.message}`);
-    }
-  };
 
-  const handleSaveTracking = () => {
-    try {
-      setCredential(CREDENTIAL_KEYS.SHARED.PROJECT44_API_KEY, project44Key);
-      setCredential(CREDENTIAL_KEYS.SHARED.FOURKITES_API_KEY, fourkitesKey);
-      setCredential(CREDENTIAL_KEYS.SHARED.MACROPOINT_API_KEY, macropointKey);
-      setCredential(CREDENTIAL_KEYS.SHARED.MACROPOINT_USERNAME, macropointUsername);
-      setCredential(CREDENTIAL_KEYS.SHARED.MACROPOINT_PASSWORD, macropointPassword);
-      setCredential(CREDENTIAL_KEYS.SHARED.TRANSPOREON_API_KEY, transporeonKey);
-      alert('✅ Tracking/Visibility integration settings saved securely!');
-    } catch (error) {
-      alert(`❌ Error saving tracking/visibility settings: ${error.message}`);
-    }
-  };
 
-  const handleSaveFreightos = () => {
-    try {
-      setCredential(CREDENTIAL_KEYS.BROKER.FREIGHTOS_API_KEY, freightosKey);
-      alert('✅ Freightos integration settings saved securely!');
-    } catch (error) {
-      alert(`❌ Error saving Freightos settings: ${error.message}`);
-    }
-  };
 
-  const handleSaveUSPS = () => {
-    try {
-      setCredential(CREDENTIAL_KEYS.SHARED.USPS_CLIENT_ID, uspsClientId);
-      setCredential(CREDENTIAL_KEYS.SHARED.USPS_CLIENT_SECRET, uspsClientSecret);
-      alert('✅ USPS integration settings saved securely!');
-    } catch (error) {
-      alert(`❌ Error saving USPS settings: ${error.message}`);
-    }
-  };
+
+
+
+
+
+
+
+
+
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -325,16 +113,16 @@ export default function Settings() {
         icon={SettingsIcon}
         modeBadge={operatingMode.toUpperCase()}
       />
-      
+
       <div className="max-w-6xl mx-auto p-6 space-y-6">
 
         {/* Security Notice */}
         <div className="p-4 bg-emerald-50 border-2 border-emerald-300 rounded-lg flex items-start gap-3">
           <Shield className="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0" />
           <div className="flex-1">
-            <h3 className="text-lg font-semibold leading-snug text-emerald-900 mb-1">🔐 Secure Credential Storage</h3>
+            <h3 className="text-lg font-semibold leading-snug text-emerald-900 mb-1">Server-side credential storage required</h3>
             <p className="text-sm text-emerald-800">
-              All credentials are encrypted and stored securely. Access is controlled by your operating mode.
+              Provider credentials belong in server-side Secrets. Browser credential storage has been disabled.
               <strong> {operatingMode === 'broker' ? 'Broker-only' : 'Carrier-only'}</strong> credentials are isolated from other roles.
             </p>
           </div>
@@ -375,14 +163,14 @@ export default function Settings() {
                 </div>
               </CardHeader>
               <CardContent className="space-y-6">
-                
+
                 {/* Production Mode Toggle */}
                 <div className="p-6 border-2 border-indigo-200 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl">
                   <div className="flex items-center justify-between">
                     <div className="flex-1">
                       <h3 className="text-lg font-semibold leading-snug text-indigo-900">Enable Production Mode</h3>
                       <p className="text-sm text-indigo-700 mt-1">
-                        Switch to production mode when your TMS is ready for live operations. 
+                        Switch to production mode when your TMS is ready for live operations.
                         This will hide example data indicators and enable production-ready features.
                       </p>
                     </div>
@@ -414,7 +202,7 @@ export default function Settings() {
                         {productionMode ? '✓ Production Ready' : '⚠️ Demo/Development Mode'}
                       </h4>
                       <p className={`text-sm mt-1 ${productionMode ? 'text-emerald-800' : 'text-amber-800'}`}>
-                        {productionMode 
+                        {productionMode
                           ? 'Your TMS is configured for live production use. All features are enabled for real operations.'
                           : 'Your TMS is in demo mode. Example data and development features are visible for testing purposes.'}
                       </p>
@@ -430,7 +218,7 @@ export default function Settings() {
                       <div className="flex-1">
                         <h4 className="font-bold text-red-900">Clear All Example Data</h4>
                         <p className="text-sm text-red-700 mt-1 mb-4">
-                          Remove all demo/sample data from the system before going live. 
+                          Remove all demo/sample data from the system before going live.
                           This action cannot be undone and will delete loads, carriers, drivers, shippers, and other sample records.
                         </p>
                         <Button
@@ -449,12 +237,12 @@ export default function Settings() {
                               alert('Data deletion cancelled.');
                               return;
                             }
-                            
+
                             setIsClearing(true);
                             try {
                               // Import base44 client
                               const { base44 } = await import('@/api/base44Client');
-                              
+
                               // List of entities to clear
                               const entitiesToClear = [
                                 'Load', 'Carrier', 'Driver', 'Shipper', 'OwnerOperator',
@@ -463,7 +251,7 @@ export default function Settings() {
                                 'MaintenanceRecord', 'FuelTransaction', 'GPSPing', 'TrackingEvent',
                                 'Notification', 'Task', 'LaneRate', 'Prospect'
                               ];
-                              
+
                               let deletedCount = 0;
                               for (const entityName of entitiesToClear) {
                                 try {
@@ -478,7 +266,7 @@ export default function Settings() {
                                   console.log(`Skipping ${entityName}: ${err.message}`);
                                 }
                               }
-                              
+
                               alert(`✅ Successfully cleared ${deletedCount} records from the system.\n\nYou can now enable Production Mode.`);
                               setProductionMode(true);
                               localStorage.setItem('tms_production_mode', 'true');
@@ -521,8 +309,8 @@ export default function Settings() {
                       { label: 'Backup procedures verified', key: 'backup' },
                     ].map((item) => (
                       <label key={item.key} className="flex items-center gap-3 cursor-pointer">
-                        <input 
-                          type="checkbox" 
+                        <input
+                          type="checkbox"
                           className="w-5 h-5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
                           onChange={(e) => {
                             const checklist = JSON.parse(localStorage.getItem('tms_production_checklist') || '{}');
@@ -547,681 +335,46 @@ export default function Settings() {
           </TabsContent>
 
           {/* Payments Tab (SHARED) */}
-          <TabsContent value="payments">
-            <Card className="border-0 shadow-xl bg-white">
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <CardTitle>Payment & Factoring Integrations</CardTitle>
-                  <Badge className="bg-green-500 text-white">SHARED - Both Modes</Badge>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                
-                {/* Epay Manager */}
-                <div className="p-4 border border-slate-200 rounded-lg">
-                  <h3 className="text-lg font-semibold leading-snug mb-4">Epay Manager</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <FormField label="API Key">
-                      <Input
-                        type="password"
-                        value={epayKey}
-                        onChange={(e) => setEpayKey(e.target.value)}
-                        placeholder="Enter Epay Manager API key"
-                      />
-                    </FormField>
-                    <FormField label="Company ID">
-                      <Input
-                        value={epayCompanyId}
-                        onChange={(e) => setEpayCompanyId(e.target.value)}
-                        placeholder="Enter Company ID"
-                      />
-                    </FormField>
-                  </div>
-                </div>
-
-                {/* RoadSync Pay */}
-                <div className="p-4 border border-slate-200 rounded-lg">
-                  <h3 className="text-lg font-semibold leading-snug mb-4">RoadSync Pay</h3>
-                  <FormField label="API Key">
-                    <Input
-                      type="password"
-                      value={roadsyncKey}
-                      onChange={(e) => setRoadsyncKey(e.target.value)}
-                      placeholder="Enter RoadSync API key"
-                    />
-                  </FormField>
-                </div>
-
-                {/* TriumphPay */}
-                <div className="p-4 border border-slate-200 rounded-lg">
-                  <h3 className="text-lg font-semibold leading-snug mb-4">TriumphPay</h3>
-                  <FormField label="API Key">
-                    <Input
-                      type="password"
-                      value={triumphKey}
-                      onChange={(e) => setTriumphKey(e.target.value)}
-                      placeholder="Enter TriumphPay API key"
-                    />
-                  </FormField>
-                </div>
-
-                <ActionButton onClick={handleSavePayments} variant="primary" icon={Save} className="w-full">
-                  Save Payment Settings
-                </ActionButton>
-              </CardContent>
-            </Card>
-          </TabsContent>
+          <TabsContent value="payments"><ServerIntegrationNotice name="Payments" /></TabsContent>
 
           {/* Accounting Tab (SHARED) */}
-          <TabsContent value="accounting">
-            <Card className="border-0 shadow-xl bg-white">
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <CardTitle>Accounting Integrations</CardTitle>
-                  <Badge className="bg-green-500 text-white">SHARED - Both Modes</Badge>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                
-                <div className="p-4 border border-slate-200 rounded-lg">
-                  <h3 className="text-lg font-semibold leading-snug mb-4">QuickBooks Online</h3>
-                  <FormField label="API Key / OAuth Token">
-                    <Input
-                      type="password"
-                      value={quickbooksKey}
-                      onChange={(e) => setQuickbooksKey(e.target.value)}
-                      placeholder="Enter QuickBooks API key"
-                    />
-                  </FormField>
-                </div>
-
-                <ActionButton onClick={handleSaveAccounting} variant="primary" icon={Save} className="w-full">
-                  Save Accounting Settings
-                </ActionButton>
-              </CardContent>
-            </Card>
-          </TabsContent>
+          <TabsContent value="accounting"><ServerIntegrationNotice name="Accounting" /></TabsContent>
 
           {/* Fuel & ELD Tab (CARRIER ONLY) */}
           {operatingMode === 'carrier' && (
-            <TabsContent value="fuel">
-              <Card className="border-0 shadow-xl bg-white">
-                <CardHeader>
-                  <div className="flex items-center justify-between">
-                    <CardTitle>Fuel & ELD Management</CardTitle>
-                    <Badge className="bg-blue-600 text-white">CARRIER ONLY</Badge>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  
-                  <div className="p-4 border border-slate-200 rounded-lg">
-                    <h3 className="text-lg font-semibold leading-snug mb-4">Breakthrough Fuel</h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div>
-                        <Label>API Key</Label>
-                        <Input
-                          type="password"
-                          value={breakthroughKey}
-                          onChange={(e) => setBreakthroughKey(e.target.value)}
-                          placeholder="Enter Breakthrough Fuel API key"
-                          className="mt-2"
-                        />
-                      </div>
-                      <div>
-                        <Label>Account Number</Label>
-                        <Input
-                          value={breakthroughAccount}
-                          onChange={(e) => setBreakthroughAccount(e.target.value)}
-                          placeholder="Enter Account Number"
-                          className="mt-2"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="p-4 border border-slate-200 rounded-lg">
-                    <h3 className="text-lg font-semibold leading-snug mb-4">KeepTruckin ELD</h3>
-                    <div>
-                      <Label>API Key</Label>
-                      <Input
-                        type="password"
-                        value={keeptruckinKey}
-                        onChange={(e) => setKeeptruckinKey(e.target.value)}
-                        placeholder="Enter KeepTruckin API key"
-                        className="mt-2"
-                      />
-                    </div>
-                  </div>
-
-                  <ActionButton onClick={handleSaveFuel} variant="primary" icon={Save} className="w-full">
-                    Save Fuel & ELD Settings
-                  </ActionButton>
-                </CardContent>
-              </Card>
-            </TabsContent>
+            <TabsContent value="fuel"><ServerIntegrationNotice name="Fuel" /></TabsContent>
           )}
 
           {/* Compliance Tab (BROKER ONLY) */}
           {operatingMode === 'broker' && (
-            <TabsContent value="compliance">
-              <Card className="border-0 shadow-xl bg-white">
-                <CardHeader>
-                  <div className="flex items-center justify-between">
-                    <CardTitle>Carrier Compliance Integrations</CardTitle>
-                    <Badge className="bg-indigo-600 text-white">BROKER ONLY</Badge>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  
-                  <div className="p-4 border border-slate-200 rounded-lg">
-                    <h3 className="text-lg font-semibold leading-snug mb-4">Highway</h3>
-                    <div>
-                      <Label>API Key</Label>
-                      <Input
-                        type="password"
-                        value={highwayKey}
-                        onChange={(e) => setHighwayKey(e.target.value)}
-                        placeholder="Enter Highway API key"
-                        className="mt-2"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="p-4 border border-slate-200 rounded-lg">
-                    <h3 className="text-lg font-semibold leading-snug mb-4">MyCarrierPortal</h3>
-                    <div>
-                      <Label>API Key</Label>
-                      <Input
-                        type="password"
-                        value={mycarrierKey}
-                        onChange={(e) => setMycarrierKey(e.target.value)}
-                        placeholder="Enter MyCarrierPortal API key"
-                        className="mt-2"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="p-4 border border-slate-200 rounded-lg">
-                    <h3 className="text-lg font-semibold leading-snug mb-4">RMIS</h3>
-                    <div>
-                      <Label>API Key</Label>
-                      <Input
-                        type="password"
-                        value={rmisKey}
-                        onChange={(e) => setRmisKey(e.target.value)}
-                        placeholder="Enter RMIS API key"
-                        className="mt-2"
-                      />
-                    </div>
-                  </div>
-
-                  <ActionButton onClick={handleSaveCompliance} variant="primary" icon={Save} className="w-full">
-                    Save Compliance Settings
-                  </ActionButton>
-                </CardContent>
-              </Card>
-            </TabsContent>
+            <TabsContent value="compliance"><ServerIntegrationNotice name="Compliance" /></TabsContent>
           )}
 
           {/* Loadboards Tab (BROKER ONLY) */}
           {operatingMode === 'broker' && (
-            <TabsContent value="loadboards">
-              <Card className="border-0 shadow-xl bg-white">
-                <CardHeader>
-                  <div className="flex items-center justify-between">
-                    <CardTitle>Loadboard Integrations</CardTitle>
-                    <Badge className="bg-indigo-600 text-white">BROKER ONLY</Badge>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  
-                  <div className="p-4 border border-slate-200 rounded-lg">
-                    <h3 className="text-lg font-semibold leading-snug mb-4">123 Loadboard</h3>
-                    <div>
-                      <Label>API Key</Label>
-                      <Input
-                        type="password"
-                        value={dat123Key}
-                        onChange={(e) => setDat123Key(e.target.value)}
-                        placeholder="Enter 123 Loadboard API key"
-                        className="mt-2"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="p-4 border border-slate-200 rounded-lg">
-                    <h3 className="text-lg font-semibold leading-snug mb-4">DAT</h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div>
-                        <Label>Username</Label>
-                        <Input
-                          value={datUsername}
-                          onChange={(e) => setDatUsername(e.target.value)}
-                          placeholder="DAT Username"
-                          className="mt-2"
-                        />
-                      </div>
-                      <div>
-                        <Label>Password</Label>
-                        <Input
-                          type="password"
-                          value={datPassword}
-                          onChange={(e) => setDatPassword(e.target.value)}
-                          placeholder="DAT Password"
-                          className="mt-2"
-                        />
-                      </div>
-                    </div>
-                    <div className="mt-4">
-                      <Label>REST API Key (Optional)</Label>
-                      <Input
-                        type="password"
-                        value={datKey}
-                        onChange={(e) => setDatKey(e.target.value)}
-                        placeholder="Enter DAT REST API key"
-                        className="mt-2"
-                      />
-                    </div>
-                  </div>
-                  
-                  <div className="p-4 border border-slate-200 rounded-lg">
-                    <h3 className="text-lg font-semibold leading-snug mb-4">Trucker Tools</h3>
-                    <div>
-                      <Label>API Key</Label>
-                      <Input
-                        type="password"
-                        value={truckerToolsKey}
-                        onChange={(e) => setTruckerToolsKey(e.target.value)}
-                        placeholder="Enter Trucker Tools API key"
-                        className="mt-2"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="p-4 border border-slate-200 rounded-lg">
-                    <h3 className="text-lg font-semibold leading-snug mb-4">Truckstop.com</h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div>
-                        <Label>Username</Label>
-                        <Input
-                          value={truckstopUsername}
-                          onChange={(e) => setTruckstopUsername(e.target.value)}
-                          placeholder="Truckstop Username"
-                          className="mt-2"
-                        />
-                      </div>
-                      <div>
-                        <Label>Password</Label>
-                        <Input
-                          type="password"
-                          value={truckstopPassword}
-                          onChange={(e) => setTruckstopPassword(e.target.value)}
-                          placeholder="Truckstop Password"
-                          className="mt-2"
-                        />
-                      </div>
-                    </div>
-                    <div className="mt-4">
-                      <Label>API Key (Optional)</Label>
-                      <Input
-                        type="password"
-                        value={truckstopKey}
-                        onChange={(e) => setTruckstopKey(e.target.value)}
-                        placeholder="Enter Truckstop API key"
-                        className="mt-2"
-                      />
-                    </div>
-                  </div>
-
-                  <ActionButton onClick={handleSaveLoadboards} variant="primary" icon={Save} className="w-full">
-                    Save Loadboard Settings
-                  </ActionButton>
-                </CardContent>
-              </Card>
-            </TabsContent>
+            <TabsContent value="loadboards"><ServerIntegrationNotice name="Loadboards" /></TabsContent>
           )}
 
           {/* LTL Rating Tab (BROKER ONLY) */}
           {operatingMode === 'broker' && (
-            <TabsContent value="ltl">
-              <Card className="border-0 shadow-xl bg-white">
-                <CardHeader>
-                  <div className="flex items-center justify-between">
-                    <CardTitle>LTL Rating Integrations</CardTitle>
-                    <Badge className="bg-indigo-600 text-white">BROKER ONLY</Badge>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  
-                  <div className="p-4 border border-slate-200 rounded-lg">
-                    <h3 className="text-lg font-semibold leading-snug mb-4">FedEx Express</h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div>
-                        <Label>API Key</Label>
-                        <Input
-                          type="password"
-                          value={fedexKey}
-                          onChange={(e) => setFedexKey(e.target.value)}
-                          placeholder="Enter FedEx API key"
-                          className="mt-2"
-                        />
-                      </div>
-                      <div>
-                        <Label>Account Number</Label>
-                        <Input
-                          value={fedexAccount}
-                          onChange={(e) => setFedexAccount(e.target.value)}
-                          placeholder="FedEx Account Number"
-                          className="mt-2"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="p-4 border border-slate-200 rounded-lg">
-                    <h3 className="text-lg font-semibold leading-snug mb-4">Averitt Rating API</h3>
-                    <div>
-                      <Label>API Key</Label>
-                      <Input
-                        type="password"
-                        value={averittKey}
-                        onChange={(e) => setAverittKey(e.target.value)}
-                        placeholder="Enter Averitt API key"
-                        className="mt-2"
-                      />
-                    </div>
-                  </div>
-
-                  <ActionButton onClick={handleSaveLTL} variant="primary" icon={Save} className="w-full">
-                    Save LTL Settings
-                  </ActionButton>
-                </CardContent>
-              </Card>
-            </TabsContent>
+            <TabsContent value="ltl"><ServerIntegrationNotice name="Ltl" /></TabsContent>
           )}
 
           {/* Rate Intelligence Tab (BROKER ONLY) */}
           {operatingMode === 'broker' && (
-            <TabsContent value="rateintel">
-              <Card className="border-0 shadow-xl bg-white">
-                <CardHeader>
-                  <div className="flex items-center justify-between">
-                    <CardTitle>Rate Intelligence Integrations</CardTitle>
-                    <Badge className="bg-indigo-600 text-white">BROKER ONLY</Badge>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  
-                  <div className="p-4 border border-slate-200 rounded-lg">
-                    <h3 className="text-lg font-semibold leading-snug mb-4">FreightWaves SONAR</h3>
-                    <div>
-                      <Label>API Key</Label>
-                      <Input
-                        type="password"
-                        value={sonarKey}
-                        onChange={(e) => setSonarKey(e.target.value)}
-                        placeholder="Enter FreightWaves SONAR API key"
-                        className="mt-2"
-                      />
-                    </div>
-                  </div>
-
-                  <ActionButton onClick={handleSaveRateIntel} variant="primary" icon={Save} className="w-full">
-                    Save Rate Intel Settings
-                  </ActionButton>
-                </CardContent>
-              </Card>
-            </TabsContent>
+            <TabsContent value="rateintel"><ServerIntegrationNotice name="Rateintel" /></TabsContent>
           )}
 
           {/* Tracking/Visibility Tab (SHARED) */}
-          <TabsContent value="tracking">
-            <Card className="border-0 shadow-xl bg-white">
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <CardTitle>Tracking & Visibility Integrations</CardTitle>
-                  <Badge className="bg-green-500 text-white">SHARED - Both Modes</Badge>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                
-                <div className="p-4 border border-slate-200 rounded-lg">
-                  <h3 className="text-lg font-semibold leading-snug mb-4">Project 44</h3>
-                  <div>
-                    <Label>API Key</Label>
-                    <Input
-                      type="password"
-                      value={project44Key}
-                      onChange={(e) => setProject44Key(e.target.value)}
-                      placeholder="Enter Project 44 API key"
-                      className="mt-2"
-                    />
-                  </div>
-                </div>
-
-                <div className="p-4 border border-slate-200 rounded-lg">
-                  <h3 className="text-lg font-semibold leading-snug mb-4">FourKites</h3>
-                  <div>
-                    <Label>API Key</Label>
-                    <Input
-                      type="password"
-                      value={fourkitesKey}
-                      onChange={(e) => setFourkitesKey(e.target.value)}
-                      placeholder="Enter FourKites API key"
-                      className="mt-2"
-                    />
-                  </div>
-                </div>
-
-                <div className="p-4 border border-slate-200 rounded-lg">
-                  <h3 className="text-lg font-semibold leading-snug mb-4">MacroPoint</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                      <Label>Username</Label>
-                      <Input
-                        value={macropointUsername}
-                        onChange={(e) => setMacropointUsername(e.target.value)}
-                        placeholder="MacroPoint Username"
-                        className="mt-2"
-                      />
-                    </div>
-                    <div>
-                      <Label>Password</Label>
-                      <Input
-                        type="password"
-                        value={macropointPassword}
-                        onChange={(e) => setMacropointPassword(e.target.value)}
-                        placeholder="MacroPoint Password"
-                        className="mt-2"
-                      />
-                    </div>
-                  </div>
-                  <div className="mt-4">
-                    <Label>API Key (Optional)</Label>
-                    <Input
-                      type="password"
-                      value={macropointKey}
-                      onChange={(e) => setMacropointKey(e.target.value)}
-                      placeholder="Enter MacroPoint API key"
-                      className="mt-2"
-                    />
-                  </div>
-                </div>
-
-                <div className="p-4 border border-slate-200 rounded-lg">
-                  <h3 className="text-lg font-semibold leading-snug mb-4">Transporeon</h3>
-                  <div>
-                    <Label>API Key</Label>
-                    <Input
-                      type="password"
-                      value={transporeonKey}
-                      onChange={(e) => setTransporeonKey(e.target.value)}
-                      placeholder="Enter Transporeon API key"
-                      className="mt-2"
-                    />
-                  </div>
-                </div>
-
-                <ActionButton onClick={handleSaveTracking} variant="primary" icon={Save} className="w-full">
-                  Save Tracking Settings
-                </ActionButton>
-              </CardContent>
-            </Card>
-          </TabsContent>
+          <TabsContent value="tracking"><ServerIntegrationNotice name="Tracking" /></TabsContent>
 
           {/* International Tab (BROKER ONLY) */}
           {operatingMode === 'broker' && (
-            <TabsContent value="international">
-              <Card className="border-0 shadow-xl bg-white">
-                <CardHeader>
-                  <div className="flex items-center justify-between">
-                    <CardTitle>International Freight Integrations</CardTitle>
-                    <Badge className="bg-indigo-600 text-white">BROKER ONLY</Badge>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  
-                  <div className="p-4 border border-slate-200 rounded-lg">
-                    <h3 className="text-lg font-semibold leading-snug mb-4">Freightos Freight Rate Estimator</h3>
-                    <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded">
-                      <p className="text-sm text-blue-800">
-                        <strong>API Endpoint:</strong> https://sandbox.freightos.com/api/v1<br/>
-                        <strong>Purpose:</strong> Get instant estimates for Air & Ocean freight rates worldwide<br/>
-                        <strong>Status:</strong> Beta - Free API for estimates only
-                      </p>
-                    </div>
-                    <div>
-                      <Label>API Key *</Label>
-                      <Input
-                        type="password"
-                        value={freightosKey}
-                        onChange={(e) => setFreightosKey(e.target.value)}
-                        placeholder="Enter Freightos API key"
-                        className="mt-2"
-                      />
-                      <p className="text-xs text-slate-500 mt-2">
-                        Get your API key from <a href="https://www.freightos.com/freight-api/" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">Freightos Developer Portal</a>
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="p-4 bg-amber-50 border border-amber-200 rounded-lg">
-                    <h4 className="font-semibold text-amber-900 mb-2">⚠️ Important Notice:</h4>
-                    <ul className="text-sm text-amber-800 space-y-1">
-                      <li>• Freightos API is in Beta and provided free, as-is</li>
-                      <li>• Estimates are for indicative/educational purposes only</li>
-                      <li>• Actual rates may vary - book through Freightos Marketplace for accurate quotes</li>
-                      <li>• Subject to Freightos WebCargo Terms of Service (Annex D)</li>
-                    </ul>
-                  </div>
-
-                  <ActionButton onClick={handleSaveFreightos} variant="primary" icon={Save} className="w-full">
-                    Save Freightos Settings
-                  </ActionButton>
-                </CardContent>
-              </Card>
-            </TabsContent>
+            <TabsContent value="international"><ServerIntegrationNotice name="International" /></TabsContent>
           )}
 
           {/* USPS Validation Tab (SHARED) */}
-          <TabsContent value="usps">
-            <Card className="border-0 shadow-xl bg-white">
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <CardTitle>USPS Address Validation Integration</CardTitle>
-                  <Badge className="bg-green-500 text-white">SHARED - Both Modes</Badge>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                
-                <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                  <div className="flex items-start gap-3">
-                    <Info className="w-5 h-5 text-blue-600 mt-0.5" />
-                    <div>
-                      <h4 className="font-semibold text-blue-900 mb-2">USPS Addresses API v3</h4>
-                      <p className="text-sm text-blue-800 mb-2">
-                        <strong>Production Endpoint:</strong> https://apis.usps.com/addresses/v3/address<br/>
-                        <strong>Testing Endpoint:</strong> https://apis-tem.usps.com/addresses/v3/address
-                      </p>
-                      <p className="text-sm text-blue-800">
-                        <strong>Purpose:</strong> Validates and standardizes USPS® domestic addresses, provides ZIP+4® codes, 
-                        and confirms delivery points in accordance with USPS® addressing standards.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="p-4 border border-slate-200 rounded-lg">
-                  <h3 className="text-lg font-semibold leading-snug mb-4">OAuth 2.0 Credentials</h3>
-                  
-                  <div className="space-y-4">
-                    <div>
-                      <Label>Client ID *</Label>
-                      <Input
-                        type="text"
-                        value={uspsClientId}
-                        onChange={(e) => setUspsClientId(e.target.value)}
-                        placeholder="Enter USPS Client ID"
-                        className="mt-2"
-                      />
-                    </div>
-
-                    <div>
-                      <Label>Client Secret *</Label>
-                      <Input
-                        type="password"
-                        value={uspsClientSecret}
-                        onChange={(e) => setUspsClientSecret(e.target.value)}
-                        placeholder="Enter USPS Client Secret"
-                        className="mt-2"
-                      />
-                    </div>
-
-                    <div className="p-3 bg-slate-50 rounded border border-slate-200">
-                      <p className="text-xs text-slate-600">
-                        <strong>How to get credentials:</strong><br/>
-                        1. Register at <a href="https://www.usps.com/business/web-tools-apis/" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">USPS Business Portal</a><br/>
-                        2. Create an application in the developer console<br/>
-                        3. Generate OAuth 2.0 credentials<br/>
-                        4. Copy Client ID and Client Secret here
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-lg">
-                  <h4 className="font-semibold text-emerald-900 mb-2">✅ Integration Benefits:</h4>
-                  <ul className="text-sm text-emerald-800 space-y-1">
-                    <li>• <strong>Validates</strong> addresses against official USPS database</li>
-                    <li>• <strong>Standardizes</strong> street names and city abbreviations</li>
-                    <li>• <strong>Provides</strong> accurate ZIP+4® codes automatically</li>
-                    <li>• <strong>Confirms</strong> deliverability (DPV confirmation)</li>
-                    <li>• <strong>Reduces</strong> shipping errors and returns</li>
-                    <li>• <strong>Improves</strong> delivery success rates</li>
-                  </ul>
-                </div>
-
-                <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
-                  <h4 className="font-semibold text-purple-900 mb-2">🔧 Auto-Validation Features:</h4>
-                  <p className="text-sm text-purple-800 mb-2">
-                    Once configured, USPS validation will automatically work in:
-                  </p>
-                  <ul className="text-sm text-purple-800 space-y-1">
-                    <li>✓ Load creation forms (pickup & delivery addresses)</li>
-                    <li>✓ Shipper/Customer address entry</li>
-                    <li>✓ Carrier profile management</li>
-                    <li>✓ Quote generation</li>
-                    <li>✓ Standalone validation tool</li>
-                  </ul>
-                </div>
-
-                <ActionButton onClick={handleSaveUSPS} variant="primary" icon={Save} className="w-full">
-                  Save USPS Settings
-                </ActionButton>
-
-              </CardContent>
-            </Card>
-          </TabsContent>
+          <TabsContent value="usps"><ServerIntegrationNotice name="Usps" /></TabsContent>
 
         </StandardTabs>
 

@@ -1,0 +1,5 @@
+const {spawn}=require('child_process');const path=require('path');const fs=require('fs');
+(async()=>{const root=path.resolve(__dirname,'..');const server=spawn(process.execPath,[path.join(root,'node_modules/vite/bin/vite.js'),'--host','127.0.0.1','--port','5175','--strictPort'],{cwd:root,stdio:['ignore','pipe','pipe']});
+try{await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('Local Vite startup timed out')),20000);const output=data=>{fs.appendFileSync(path.join(root,'../readiness-browser-vite.log'),data);if(String(data).includes('Local:')){clearTimeout(timer);resolve();}};server.stdout.on('data',output);server.stderr.on('data',output);server.on('error',reject);server.on('exit',code=>{clearTimeout(timer);reject(new Error(`Vite exited ${code}`));});});
+await new Promise((resolve,reject)=>{const test=spawn(process.execPath,[path.join(__dirname,'qa-browser-check.cjs')],{cwd:root,env:process.env,stdio:'inherit'});test.on('exit',code=>code===0?resolve():reject(new Error(`Browser checks exited ${code}`)));test.on('error',reject);});
+}finally{server.kill('SIGTERM');}})().catch(error=>{console.error(error);process.exitCode=1;});
